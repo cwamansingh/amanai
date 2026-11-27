@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentPulse AI — Placement & Bulk CV Screener</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- PDF.js for in-browser PDF text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Mammoth.js for in-browser DOCX text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <!-- SheetJS (xlsx) for Excel (.xlsx) & CSV Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-indigo-950 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+                <!-- Brand Logo & Subtitle -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center shadow-md shrink-0">
+                            <i class="fa-solid fa-briefcase text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight flex items-center gap-2">
+                                TalentPulse AI
+                                <span class="text-[11px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">India Recruiter</span>
+                            </h1>
+                            <p class="text-xs text-indigo-200/80 hidden sm:block">WorkIndia • Job Hai • Apna • Gemini AI Bulk CV Screener</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workflow Tab Switcher -->
+                <nav class="flex bg-indigo-900/70 p-1 rounded-xl border border-indigo-800/80 w-full md:w-auto">
+                    <button id="tabBtnLauncher" onclick="switchTab('launcher')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-950 shadow-sm">
+                        <i class="fa-solid fa-rocket text-indigo-600"></i>
+                        <span>1. Criteria & Portal Launcher</span>
+                    </button>
+                    <button id="tabBtnScreener" onclick="switchTab('screener')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-indigo-200 hover:text-white">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>2. AI CV Screener & Shortlist</span>
+                        <span id="navCandidateBadge" class="ml-1 bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Active Criteria Synced Banner (Always visible summary) -->
+    <div class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2 text-slate-600">
+                <span class="font-semibold text-indigo-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-indigo-500"></i> Active Criteria:
+                </span>
+                <span id="bannerDesignations" class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-0.5 rounded-full font-medium">Accountant, Internal Auditor, MBA Finance</span>
+                <span id="bannerLocation" class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full font-medium">
+                    <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>PAN India
+                </span>
+                <span id="bannerExp" class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full font-medium">Exp: Any</span>
+            </div>
+            <button onclick="switchTab('launcher')" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs flex items-center gap-1">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Criteria
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- =================================================================== -->
+        <!-- SECTION 1: JOB CRITERIA & MULTI-PORTAL SMART LAUNCHER               -->
+        <!-- =================================================================== -->
+        <section id="sectionLauncher" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Column: Job Criteria Configuration Form -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                    <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye text-indigo-600"></i>
+                                Set Hiring Criteria
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ek baar criteria set karo — portals par search aur AI CV scoring dono isi ke hisab se chalenge.</p>
+                        </div>
+                    </div>
+
+                    <!-- Target Designations -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            Target Designations / Roles <span class="text-rose-500">*</span>
+                        </label>
+                        <!-- Selected Tags Container -->
+                        <div id="selectedDesignationsList" class="flex flex-wrap gap-2 mb-2.5 min-h-[34px] p-2 bg-slate-50 rounded-xl border border-slate-200">
+                            <!-- Rendered dynamically -->
+                        </div>
+                        <!-- Custom Designation Input -->
+                        <div class="flex gap-2 mb-3">
+                            <input type="text" id="customDesignationInput" placeholder="Add custom role (e.g., Senior Accountant, Finance Manager)..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <button type="button" onclick="addCustomDesignation()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition shadow-sm shrink-0">
+                                <i class="fa-solid fa-plus mr-1"></i> Add
+                            </button>
+                        </div>
+                        <!-- Quick-Add Preset Chips -->
+                        <div>
+                            <span class="text-xs font-medium text-slate-500 block mb-1.5">Quick-Add Presets:</span>
+                            <div id="presetDesignationChips" class="flex flex-wrap gap-1.5">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location (PAN India Toggle + City Input + Google Maps Button) -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <label class="text-sm font-semibold text-slate-700">Target Location</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-100">
+                                <input type="checkbox" id="panIndiaToggle" onchange="handleLocationChange()" checked class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span class="text-xs font-semibold text-indigo-900">PAN India (All Cities)</span>
+                            </label>
+                        </div>
+
+                        <div id="specificLocationWrapper" class="hidden space-y-2.5 mt-2">
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <div class="relative flex-1">
+                                    <i class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-slate-400"></i>
+                                    <input type="text" id="locationInput" oninput="handleLocationChange()" placeholder="Enter City / State (e.g., Kolkata, Mumbai, Delhi NCR)" class="w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <button type="button" onclick="openCriteriaLocationOnMaps()" class="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2 shrink-0">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                    <span>View on Google Maps</span>
+                                </button>
+                            </div>
+                            <!-- Quick City Pills -->
+                            <div class="flex flex-wrap gap-1.5 items-center">
+                                <span class="text-xs text-slate-500 mr-1">Popular:</span>
+                                <button type="button" onclick="setQuickCity('Kolkata')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Kolkata</button>
+                                <button type="button" onclick="setQuickCity('Mumbai')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Mumbai</button>
+                                <button type="button" onclick="setQuickCity('Delhi NCR')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Delhi NCR</button>
+                                <button type="button" onclick="setQuickCity('Bengaluru')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Bengaluru</button>
+                                <button type="button" onclick="setQuickCity('Pune')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Pune</button>
+                                <button type="button" onclick="setQuickCity('Hyderabad')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Hyderabad</button>
+                                <button type="button" onclick="setQuickCity('Ahmedabad')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Ahmedabad</button>
+                            </div>
+                        </div>
+
+                        <div id="panIndiaNotice" class="mt-2 flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-600">
+                            <span><i class="fa-solid fa-earth-asia text-indigo-500 mr-1.5"></i> Searching candidates across all states & cities in <strong>India</strong>.</span>
+                            <button type="button" onclick="openCriteriaLocationOnMaps()" class="text-emerald-700 hover:underline font-semibold flex items-center gap-1 shrink-0 ml-2">
+                                <i class="fa-solid fa-map-pin"></i> Maps
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Experience & Skills -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+                        <div class="sm:col-span-1">
+                            <label for="minExpSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Min Experience</label>
+                            <select id="minExpSelect" onchange="syncCriteria()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Any">Any Experience</option>
+                                <option value="Fresher">Fresher (0-1 Yr)</option>
+                                <option value="1+ Years">1+ Years</option>
+                                <option value="2+ Years" selected>2+ Years</option>
+                                <option value="3+ Years">3+ Years</option>
+                                <option value="5+ Years">5+ Years</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="skillsInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Key Skills / Keywords (comma-separated)</label>
+                            <input type="text" id="skillsInput" oninput="syncCriteria()" value="Tally Prime, GST, TDS, Internal Audit, Excel, Balance Sheet" placeholder="e.g., Tally Prime, GST, TDS, Audit, SAP, Excel" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Next Step CTA -->
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
+                        <div class="text-xs sm:text-sm text-indigo-950">
+                            <strong>Step 2 Ready?</strong> Portals se CVs download karne ke baad AI Screener mein bulk upload karo.
+                        </div>
+                        <button type="button" onclick="switchTab('screener')" class="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+                            <span>Go to AI CV Screener</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Multi-Portal Smart Launcher -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                        <div class="mb-4">
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-emerald-600"></i>
+                                Smart Portal Quick-Launcher
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Click karne par portal naye tab mein khulega aur tumhara formatted criteria automatically clipboard par copy ho jayega.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                            <!-- Card 1: WorkIndia -->
+                            <button type="button" onclick="launchPortal('WorkIndia', 'https://www.workindia.in/employers/')" class="group w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition-all flex items-center justify-between gap-3 shadow-sm">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">W</div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm group-hover:text-blue-700">WorkIndia Recruiter</h3>
+                                        <p class="text-xs text-slate-500">Open employer panel & copy criteria</p>
+                                    </div>
+                                </div>
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-blue-600 group-hover:text-white text-slate-500 flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                                </span>
+                            </button>
+
+                            <!-- Card 2: Job Hai -->
+                            <button type="button" onclick="launchPortal('Job Hai', 'https://www.jobhai.com/employer')" class="group w-full text-left p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all flex items-center justify-between gap-3 shadow-sm">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">JH</div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm group-hover:text-emerald-700">Job Hai Recruiter</h3>
+                                        <p class="text-xs text-slate-500">Open employer panel & copy criteria</p>
+                                    </div>
+                                </div>
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-600 group-hover:text-white text-slate-500 flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                                </span>
+                            </button>
+
+                            <!-- Card 3: Apna -->
+                            <button type="button" onclick="launchPortal('Apna', 'https://employer.apna.co/')" class="group w-full text-left p-4 rounded-xl border border-slate-200 hover:border-purple-400 hover:bg-purple-50/40 transition-all flex items-center justify-between gap-3 shadow-sm">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">A</div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm group-hover:text-purple-700">Apna Employer</h3>
+                                        <p class="text-xs text-slate-500">Open employer panel & copy criteria</p>
+                                    </div>
+                                </div>
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-purple-600 group-hover:text-white text-slate-500 flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                                </span>
+                            </button>
+
+                            <!-- Card 4: Google X-Ray Resume Search -->
+                            <button type="button" onclick="launchGoogleXRay()" class="group w-full text-left p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/50 hover:border-indigo-500 hover:bg-indigo-50 transition-all flex items-center justify-between gap-3 shadow-sm">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
+                                        <i class="fa-brands fa-google"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-indigo-950 text-sm flex items-center gap-1.5">
+                                            Google X-Ray Resume Search
+                                            <span class="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-md font-semibold">FREE CVs</span>
+                                        </h3>
+                                        <p class="text-xs text-indigo-700/80">Find public PDF resumes & LinkedIn profiles</p>
+                                    </div>
+                                </div>
+                                <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Generated X-Ray Boolean Query Preview -->
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-code text-indigo-500"></i> Generated X-Ray Boolean Query
+                                </span>
+                                <button type="button" onclick="copyXRayQuery()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg transition">
+                                    <i class="fa-regular fa-copy"></i> Copy Query
+                                </button>
+                            </div>
+                            <div id="xrayQueryPreview" class="bg-slate-900 text-emerald-300 font-mono text-[11px] p-3 rounded-xl overflow-x-auto leading-relaxed break-words select-all">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECTION 2: AI BULK RESUME SCREENER & SHORTLIST TABLE                -->
+        <!-- =================================================================== -->
+        <section id="sectionScreener" class="hidden space-y-6">
+
+            <!-- Upload & Quick Actions Panel -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-up text-indigo-600"></i>
+                            AI Bulk Resume Screener
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">WorkIndia, Job Hai, ya Apna se downloaded PDF/DOCX resumes ek saath upload karo. Gemini AI sabki details extract karke score dega.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                            <label for="defaultUploadPortal" class="text-xs font-semibold text-slate-600">Source:</label>
+                            <select id="defaultUploadPortal" class="bg-transparent text-xs font-bold text-indigo-900 focus:outline-none">
+                                <option value="Uploaded CV">Uploaded CV</option>
+                                <option value="WorkIndia">WorkIndia</option>
+                                <option value="Job Hai">Job Hai</option>
+                                <option value="Apna">Apna</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="openPasteModal()" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-clipboard"></i> Paste Profile Text
+                        </button>
+                        <button type="button" onclick="loadSampleCVs()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-flask"></i> Load 3 Sample CVs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drag & Drop Zone -->
+                <div id="dropZone" class="border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/30 hover:bg-indigo-50/60 rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer">
+                    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt" class="hidden">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-3 shadow-sm">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-800">Drop multiple CVs here or <span class="text-indigo-600 underline">Browse Files</span></p>
+                    <p class="text-xs text-slate-500 mt-1">Supports <strong>PDF (.pdf)</strong>, <strong>Word (.docx)</strong>, and <strong>Text (.txt)</strong> • Bulk upload supported</p>
+                </div>
+
+                <!-- AI Processing Progress Bar -->
+                <div id="progressContainer" class="hidden mt-4 bg-slate-900 text-white rounded-xl p-4 shadow-md">
+                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                        <span id="progressStatusText" class="font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-spinner fa-spin text-emerald-400"></i>
+                            Analyzing resumes with Gemini AI...
+                        </span>
+                        <span id="progressPercentText" class="font-bold text-emerald-400">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                        <div id="progressBarFill" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Summary Bar -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Total Screened</p>
+                        <p id="kpiTotal" class="text-2xl font-extrabold text-slate-900">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Strong Matches (80%+)</p>
+                        <p id="kpiStrong" class="text-2xl font-extrabold text-emerald-600">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Shortlisted</p>
+                        <p id="kpiShortlisted" class="text-2xl font-extrabold text-amber-600">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Unique Cities</p>
+                        <p id="kpiCities" class="text-2xl font-extrabold text-sky-600">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar & Export Controls -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 space-y-3">
+                    <!-- Top Row: Filters -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                        <div class="lg:col-span-4 relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                            <input type="text" id="searchFilterInput" oninput="renderCandidatesTable()" placeholder="Search name, skill, city, role..." class="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="lg:col-span-2">
+                            <select id="scoreFilterSelect" onchange="renderCandidatesTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="0">All Scores</option>
+                                <option value="80">80%+ (Strong)</option>
+                                <option value="60">60%+ (Good)</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-3">
+                            <select id="statusFilterSelect" onchange="renderCandidatesTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="All">All Statuses</option>
+                                <option value="New">New</option>
+                                <option value="Shortlisted">Shortlisted</option>
+                                <option value="Called">Called</option>
+                                <option value="Interview Scheduled">Interview Scheduled</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-3">
+                            <select id="sortSelect" onchange="renderCandidatesTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="scoreDesc">Sort: Match Score (High to Low)</option>
+                                <option value="scoreAsc">Sort: Match Score (Low to High)</option>
+                                <option value="newest">Sort: Recently Added</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Export & Clear Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                        <p id="tableCountInfo" class="text-xs font-medium text-slate-500">Showing 0 candidates</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="exportToExcel()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-excel"></i> Export Excel (.xlsx)
+                            </button>
+                            <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                            <button type="button" onclick="openClearConfirmModal()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash-can"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidates Data Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[960px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-semibold">Candidate & Contact</th>
+                                <th class="py-3.5 px-4 font-semibold">Designation & Qualification</th>
+                                <th class="py-3.5 px-4 font-semibold">Exp</th>
+                                <th class="py-3.5 px-4 font-semibold">Location & Maps</th>
+                                <th class="py-3.5 px-4 font-semibold">Key Skills</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">AI Match</th>
+                                <th class="py-3.5 px-4 font-semibold">Status</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidatesTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyTableState" class="py-14 px-6 text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-3">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800">No Candidates Screened Yet</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                        Upar PDF/DOCX resumes drop karo, profile text paste karo, ya test karne ke liye <strong>"Load 3 Sample CVs"</strong> par click karo.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: PASTE PROFILE TEXT (WorkIndia / Job Hai / Apna)            -->
+    <!-- =================================================================== -->
+    <div id="pasteModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 bg-indigo-950 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-regular fa-clipboard text-emerald-400"></i>
+                    Paste Candidate Profile Text
+                </h3>
+                <button type="button" onclick="closePasteModal()" class="text-indigo-200 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 overflow-y-auto">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    WorkIndia, Job Hai, ya Apna ke recruiter page se candidate ka profile text copy karke yahan paste kar do. Gemini AI usse structured table row bana dega.
+                </p>
+                <div>
+                    <label for="pasteSourceSelect" class="block text-xs font-semibold text-slate-700 mb-1">Source Portal</label>
+                    <select id="pasteSourceSelect" class="w-full sm:w-56 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="WorkIndia">WorkIndia</option>
+                        <option value="Job Hai">Job Hai</option>
+                        <option value="Apna">Apna</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="pasteTextArea" class="block text-xs font-semibold text-slate-700 mb-1">Candidate Resume / Profile Text</label>
+                    <textarea id="pasteTextArea" rows="9" placeholder="Paste candidate name, phone, email, experience, city, skills, education here..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+                <button type="button" onclick="closePasteModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-800 rounded-xl">Cancel</button>
+                <button type="button" onclick="processPastedProfile()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: CANDIDATE DETAILS & RESUME VIEWER                          -->
+    <!-- =================================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Modal Header -->
+            <div class="px-5 sm:px-6 py-4 bg-indigo-950 text-white flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h3 id="modalCandName" class="font-bold text-lg truncate">Candidate Name</h3>
+                    <p id="modalCandSubtitle" class="text-xs text-indigo-200 truncate">Designation • Location</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="modalMatchBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white">90% Match</span>
+                    <button type="button" onclick="closeDetailModal()" class="text-indigo-200 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (2-Column Split on Desktop) -->
+            <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                <!-- Left: AI Analysis, Contacts & Recruiter Notes -->
+                <div class="lg:col-span-5 p-5 space-y-4 bg-slate-50/50">
+                    <!-- Quick Action Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="modalWhatsappBtn" class="flex-1 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                        </button>
+                        <button type="button" id="modalMapsBtn" class="flex-1 px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                        </button>
+                    </div>
+
+                    <!-- AI Match Reason Box -->
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-indigo-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-robot text-indigo-600"></i> AI Screening Summary
+                        </p>
+                        <p id="modalMatchReason" class="text-xs sm:text-sm text-indigo-950 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Contact & Basic Info -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-500">Phone:</span>
+                            <div class="flex items-center gap-2 font-semibold text-slate-800">
+                                <span id="modalPhone">-</span>
+                                <button type="button" id="modalCopyPhoneBtn" class="text-indigo-600 hover:text-indigo-800" title="Copy Phone">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-500">Email:</span>
+                            <span id="modalEmail" class="font-medium text-slate-800 truncate">-</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-500">Experience:</span>
+                            <span id="modalExp" class="font-semibold text-slate-800">-</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-500">Qualification:</span>
+                            <span id="modalQual" class="font-medium text-slate-800 text-right">-</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                            <span class="text-slate-500">Source Portal:</span>
+                            <select id="modalSourceSelect" onchange="updateModalSource()" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800 bg-white">
+                                <option value="Uploaded CV">Uploaded CV</option>
+                                <option value="WorkIndia">WorkIndia</option>
+                                <option value="Job Hai">Job Hai</option>
+                                <option value="Apna">Apna</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div>
+                        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Extracted Skills</p>
+                        <div id="modalSkillsList" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <!-- Editable Recruiter Notes -->
+                    <div>
+                        <label for="modalNotesInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Recruiter Notes</label>
+                        <textarea id="modalNotesInput" rows="3" oninput="saveModalNotes()" placeholder="Add call feedback, expected CTC, notice period..." class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"></textarea>
+                    </div>
+                </div>
+
+                <!-- Right: Resume Preview (Embedded PDF or Extracted Text) -->
+                <div class="lg:col-span-7 p-5 flex flex-col bg-white min-h-[380px]">
+                    <div class="flex items-center justify-between mb-3">
+                        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-regular fa-file-lines text-indigo-600"></i>
+                            <span id="modalResumeTitle">Resume Preview</span>
+                        </p>
+                        <a id="modalOpenPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-semibold text-indigo-600 hover:underline flex items-center gap-1">
+                            Open PDF in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <!-- PDF Iframe Viewer -->
+                    <iframe id="modalPdfIframe" class="hidden w-full flex-1 min-h-[420px] rounded-xl border border-slate-200 bg-slate-100"></iframe>
+                    <!-- Fallback Text Viewer (DOCX / Pasted / Sample) -->
+                    <pre id="modalResumeText" class="hidden w-full flex-1 max-h-[460px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: CUSTOM CONFIRMATION MODAL (Clear All)                      -->
+    <!-- =================================================================== -->
+    <div id="clearConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Clear All Candidates?</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Ye action saare screened candidates ko table se remove kar dega. Ensure kar lo ki tumne Excel export kar liya hai.</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-2">
+                <button type="button" onclick="closeClearConfirmModal()" class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">Cancel</button>
+                <button type="button" onclick="confirmClearAll()" class="flex-1 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOAST NOTIFICATION CONTAINER                                        -->
+    <!-- =================================================================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION JAVASCRIPT                                              -->
+    <!-- =================================================================== -->
+    <script>
+        // Configure PDF.js worker
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        // =================================================================
+        // 1. APPLICATION STATE & PRESETS
+        // =================================================================
+        const PRESET_DESIGNATIONS = [
+            "Accountant",
+            "Internal Auditor",
+            "MBA Finance",
+            "Accounts Executive",
+            "GST & Tally Executive",
+            "Tax Consultant"
+        ];
+
+        const STATUS_OPTIONS = [
+            "New",
+            "Shortlisted",
+            "Called",
+            "Interview Scheduled",
+            "On Hold",
+            "Rejected"
+        ];
+
+        const STORAGE_KEY_CRITERIA = 'talentpulse_criteria_v1';
+        const STORAGE_KEY_CANDIDATES = 'talentpulse_candidates_v1';
+
+        let state = {
+            activeTab: 'launcher',
+            criteria: {
+                designations: ["Accountant", "Internal Auditor", "MBA Finance"],
+                panIndia: true,
+                location: "Kolkata",
+                minExperience: "2+ Years",
+                skills: "Tally Prime, GST, TDS, Internal Audit, Excel, Balance Sheet"
+            },
+            candidates: [],
+            activeModalCandidateId: null,
+            isProcessing: false
+        };
+
+        // =================================================================
+        // 2. INITIALIZATION & PERSISTENCE
+        // =================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPersistedState();
+            initCriteriaUI();
+            setupDragAndDrop();
+            syncCriteria();
+            renderCandidatesTable();
+
+            // Allow pressing Enter in custom designation input
+            document.getElementById('customDesignationInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addCustomDesignation();
+                }
+            });
+        });
+
+        function loadPersistedState() {
+            try {
+                const savedCriteria = localStorage.getItem(STORAGE_KEY_CRITERIA);
+                if (savedCriteria) {
+                    const parsed = JSON.parse(savedCriteria);
+                    if (parsed && Array.isArray(parsed.designations)) {
+                        state.criteria = { ...state.criteria, ...parsed };
+                    }
+                }
+                const savedCandidates = localStorage.getItem(STORAGE_KEY_CANDIDATES);
+                if (savedCandidates) {
+                    const parsedList = JSON.parse(savedCandidates);
+                    if (Array.isArray(parsedList)) {
+                        // Blob URLs don't survive page reloads, so clear stale pdfUrl on load
+                        state.candidates = parsedList.map(c => ({ ...c, pdfUrl: null }));
+                    }
+                }
+            } catch (err) {
+                console.warn('Could not load saved state:', err);
+            }
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CRITERIA, JSON.stringify(state.criteria));
+                // Strip transient blob URLs before saving
+                const serializableCandidates = state.candidates.map(({ pdfUrl, ...rest }) => rest);
+                localStorage.setItem(STORAGE_KEY_CANDIDATES, JSON.stringify(serializableCandidates));
+            } catch (err) {
+                // Ignore quota errors gracefully
+            }
+        }
+
+        // =================================================================
+        // 3. NAVIGATION & UTILITY HELPERS
+        // =================================================================
+        function switchTab(tab) {
+            state.activeTab = tab;
+            const launcherSec = document.getElementById('sectionLauncher');
+            const screenerSec = document.getElementById('sectionScreener');
+            const btnLauncher = document.getElementById('tabBtnLauncher');
+            const btnScreener = document.getElementById('tabBtnScreener');
+
+            if (tab === 'launcher') {
+                launcherSec.classList.remove('hidden');
+                screenerSec.classList.add('hidden');
+                btnLauncher.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-950 shadow-sm';
+                btnScreener.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-indigo-200 hover:text-white';
+            } else {
+                launcherSec.classList.add('hidden');
+                screenerSec.classList.remove('hidden');
+                btnScreener.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-950 shadow-sm';
+                btnLauncher.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-indigo-200 hover:text-white';
+            }
+        }
+
+        /**
+         * Copy text to clipboard reliably inside iframes using execCommand fallback.
+         */
+        function copyToClipboard(text, successMsg = 'Copied to clipboard!') {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.top = '-9999px';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (successful) {
+                    showToast(successMsg, 'success');
+                } else {
+                    showToast('Could not copy automatically. Please copy manually.', 'warning');
+                }
+            } catch (err) {
+                showToast('Clipboard copy failed.', 'error');
+            }
+        }
+
+        /**
+         * Display a clean, non-blocking toast notification.
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                warning: 'bg-amber-900 text-white border-amber-700',
+                info: 'bg-indigo-950 text-white border-indigo-800'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-indigo-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
+                <span class="leading-snug">${escapeHtml(message)}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // =================================================================
+        // 4. FEATURE 1: JOB CRITERIA & MULTI-PORTAL SMART LAUNCHER
+        // =================================================================
+        function initCriteriaUI() {
+            document.getElementById('panIndiaToggle').checked = state.criteria.panIndia;
+            document.getElementById('locationInput').value = state.criteria.location || '';
+            document.getElementById('minExpSelect').value = state.criteria.minExperience || 'Any';
+            document.getElementById('skillsInput').value = state.criteria.skills || '';
+
+            renderDesignationsUI();
+            handleLocationChange(false);
+        }
+
+        function renderDesignationsUI() {
+            const listEl = document.getElementById('selectedDesignationsList');
+            if (state.criteria.designations.length === 0) {
+                listEl.innerHTML = `<span class="text-xs text-slate-400 italic px-1 py-0.5">No roles selected. Click a preset below or add a custom role.</span>`;
+            } else {
+                listEl.innerHTML = state.criteria.designations.map(role => `
+                    <span class="inline-flex items-center gap-1.5 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-lg shadow-sm">
+                        ${escapeHtml(role)}
+                        <button type="button" onclick="removeDesignation('${escapeHtml(role).replace(/'/g, "\\'")}')" class="hover:text-rose-200 focus:outline-none ml-0.5" title="Remove">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `).join('');
+            }
+
+            // Render Preset Chips
+            const presetsEl = document.getElementById('presetDesignationChips');
+            presetsEl.innerHTML = PRESET_DESIGNATIONS.map(preset => {
+                const isSelected = state.criteria.designations.some(d => d.toLowerCase() === preset.toLowerCase());
+                return `
+                    <button type="button" onclick="togglePresetDesignation('${preset}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                        isSelected
+                            ? 'bg-indigo-100 text-indigo-800 border-indigo-300'
+                            : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'
+                    }">
+                        <i class="fa-solid ${isSelected ? 'fa-check text-indigo-600' : 'fa-plus text-slate-400'} mr-1"></i>${preset}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function togglePresetDesignation(role) {
+            const idx = state.criteria.designations.findIndex(d => d.toLowerCase() === role.toLowerCase());
+            if (idx >= 0) {
+                state.criteria.designations.splice(idx, 1);
+            } else {
+                state.criteria.designations.push(role);
+            }
+            renderDesignationsUI();
+            syncCriteria();
+        }
+
+        function addCustomDesignation() {
+            const input = document.getElementById('customDesignationInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!state.criteria.designations.some(d => d.toLowerCase() === val.toLowerCase())) {
+                state.criteria.designations.push(val);
+            }
+            input.value = '';
+            renderDesignationsUI();
+            syncCriteria();
+        }
+
+        function removeDesignation(role) {
+            state.criteria.designations = state.criteria.designations.filter(d => d !== role);
+            renderDesignationsUI();
+            syncCriteria();
+        }
+
+        function handleLocationChange(triggerSync = true) {
+            const isPanIndia = document.getElementById('panIndiaToggle').checked;
+            const specificWrapper = document.getElementById('specificLocationWrapper');
+            const panNotice = document.getElementById('panIndiaNotice');
+
+            if (isPanIndia) {
+                specificWrapper.classList.add('hidden');
+                panNotice.classList.remove('hidden');
+            } else {
+                specificWrapper.classList.remove('hidden');
+                panNotice.classList.add('hidden');
+            }
+
+            if (triggerSync) syncCriteria();
+        }
+
+        function setQuickCity(city) {
+            document.getElementById('panIndiaToggle').checked = false;
+            document.getElementById('locationInput').value = city;
+            handleLocationChange(true);
+        }
+
+        function syncCriteria() {
+            state.criteria.panIndia = document.getElementById('panIndiaToggle').checked;
+            state.criteria.location = document.getElementById('locationInput').value.trim();
+            state.criteria.minExperience = document.getElementById('minExpSelect').value;
+            state.criteria.skills = document.getElementById('skillsInput').value.trim();
+
+            // Update top synced banner
+            const rolesText = state.criteria.designations.length > 0
+                ? state.criteria.designations.join(', ')
+                : 'Any Role';
+            const locText = state.criteria.panIndia
+                ? 'PAN India'
+                : (state.criteria.location || 'India');
+
+            document.getElementById('bannerDesignations').textContent = rolesText;
+            document.getElementById('bannerLocation').innerHTML = `<i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${escapeHtml(locText)}`;
+            document.getElementById('bannerExp').textContent = `Exp: ${state.criteria.minExperience}`;
+
+            // Update X-Ray query preview
+            document.getElementById('xrayQueryPreview').textContent = buildXRayQuery();
+
+            persistState();
+        }
+
+        function getFormattedCriteriaString() {
+            const roles = state.criteria.designations.length > 0 ? state.criteria.designations.join(', ') : 'Any';
+            const loc = state.criteria.panIndia ? 'PAN India' : (state.criteria.location || 'India');
+            return `Roles: ${roles} | Location: ${loc} | Exp: ${state.criteria.minExperience} | Skills: ${state.criteria.skills || 'N/A'}`;
+        }
+
+        function buildXRayQuery() {
+            const roles = state.criteria.designations.length > 0 ? state.criteria.designations : ['Accountant'];
+            const rolePart = '(' + roles.map(r => `"${r}"`).join(' OR ') + ')';
+
+            const locPart = state.criteria.panIndia
+                ? '"India"'
+                : `("${state.criteria.location || 'India'}" AND "India")`;
+
+            const skillsArr = (state.criteria.skills || '')
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean)
+                .slice(0, 4); // Keep boolean query clean & within Google limits
+            const skillsPart = skillsArr.length > 0
+                ? ' (' + skillsArr.map(s => `"${s}"`).join(' OR ') + ')'
+                : '';
+
+            return `${rolePart} ${locPart}${skillsPart} (resume OR cv) (filetype:pdf OR site:linkedin.com/in)`;
+        }
+
+        function launchPortal(portalName, url) {
+            const formatted = getFormattedCriteriaString();
+            copyToClipboard(formatted, `${portalName} opened! Criteria copied to clipboard.`);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function launchGoogleXRay() {
+            const query = buildXRayQuery();
+            const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast('Launched Google X-Ray Resume Search!', 'info');
+        }
+
+        function copyXRayQuery() {
+            copyToClipboard(buildXRayQuery(), 'X-Ray Boolean query copied!');
+        }
+
+        function openCriteriaLocationOnMaps() {
+            const loc = state.criteria.panIndia ? 'India' : (state.criteria.location ? `${state.criteria.location}, India` : 'India');
+            const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // =================================================================
+        // 5. FEATURE 2: AI BULK RESUME SCREENER (PDF, DOCX, TXT, PASTE)
+        // =================================================================
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+
+            dropZone.addEventListener('click', () => fileInput.click());
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-indigo-600', 'bg-indigo-100/60');
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('border-indigo-600', 'bg-indigo-100/60');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-indigo-600', 'bg-indigo-100/60');
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    handleFilesUpload(Array.from(e.dataTransfer.files));
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                    handleFilesUpload(Array.from(e.target.files));
+                    fileInput.value = ''; // reset so same file can be uploaded again
+                }
+            });
+        }
+
+        /**
+         * Extract text from a PDF file using PDF.js
+         */
+        async function extractTextFromPDF(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+            const maxPages = Math.min(pdf.numPages, 6); // Read up to 6 pages
+            for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const textContent = await page.getTextContent();
+                const pageText = textContent.items.map(item => item.str).join(' ');
+                fullText += pageText + '\n';
+            }
+            return fullText.trim();
+        }
+
+        /**
+         * Extract text from a DOCX file using Mammoth.js
+         */
+        async function extractTextFromDOCX(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const result = await mammoth.extractRawText({ arrayBuffer });
+            return (result.value || '').trim();
+        }
+
+        /**
+         * Extract text from a TXT file
+         */
+        async function extractTextFromTXT(file) {
+            return (await file.text()).trim();
+        }
+
+        /**
+         * Sequentially process multiple uploaded resume files
+         */
+        async function handleFilesUpload(files) {
+            if (state.isProcessing) {
+                showToast('Please wait for the current batch to finish.', 'warning');
+                return;
+            }
+
+            const validFiles = files.filter(f => {
+                const name = f.name.toLowerCase();
+                return name.endsWith('.pdf') || name.endsWith('.docx') || name.endsWith('.txt');
+            });
+
+            if (validFiles.length === 0) {
+                showToast('Please upload .pdf, .docx, or .txt resume files only.', 'error');
+                return;
+            }
+
+            state.isProcessing = true;
+            const defaultPortal = document.getElementById('defaultUploadPortal').value || 'Uploaded CV';
+            showProgress(0, `Starting batch analysis of ${validFiles.length} file(s)...`);
+
+            let successCount = 0;
+            let scannedWarnings = 0;
+
+            for (let i = 0; i < validFiles.length; i++) {
+                const file = validFiles[i];
+                const pct = Math.round(((i) / validFiles.length) * 100);
+                showProgress(pct, `Reading & analyzing (${i + 1}/${validFiles.length}): ${file.name}`);
+
+                try {
+                    const lowerName = file.name.toLowerCase();
+                    let extractedText = '';
+                    let pdfUrl = null;
+
+                    if (lowerName.endsWith('.pdf')) {
+                        pdfUrl = URL.createObjectURL(file);
+                        extractedText = await extractTextFromPDF(file);
+                    } else if (lowerName.endsWith('.docx')) {
+                        extractedText = await extractTextFromDOCX(file);
+                    } else {
+                        extractedText = await extractTextFromTXT(file);
+                    }
+
+                    // Handle unreadable / scanned image-only PDFs gracefully
+                    if (!extractedText || extractedText.length < 30) {
+                        scannedWarnings++;
+                        state.candidates.unshift({
+                            id: generateId(),
+                            name: file.name.replace(/\.(pdf|docx|txt)$/i, ''),
+                            phone: 'Not Detected',
+                            email: 'Not Detected',
+                            currentDesignation: 'Scanned/Unreadable CV',
+                            totalExperience: 'Unknown',
+                            location: 'India',
+                            qualification: 'Check PDF Manually',
+                            skills: ['Manual Review Needed'],
+                            matchScore: 0,
+                            matchReason: 'This PDF appears to be a scanned image without selectable text. Click "View Resume" to inspect the original PDF directly.',
+                            sourcePortal: defaultPortal,
+                            status: 'New',
+                            notes: '',
+                            fileName: file.name,
+                            pdfUrl: pdfUrl,
+                            rawText: 'Scanned PDF — no selectable text found. Please view the original PDF.'
+                        });
+                        continue;
+                    }
+
+                    const aiData = await analyzeResumeWithGemini(extractedText, file.name);
+                    state.candidates.unshift({
+                        id: generateId(),
+                        ...aiData,
+                        sourcePortal: defaultPortal,
+                        status: aiData.matchScore >= 80 ? 'Shortlisted' : 'New',
+                        notes: '',
+                        fileName: file.name,
+                        pdfUrl: pdfUrl,
+                        rawText: extractedText
+                    });
+                    successCount++;
+                } catch (err) {
+                    showToast(`Error processing ${file.name}: ${err.message || 'API error'}`, 'error');
+                }
+            }
+
+            showProgress(100, 'Batch analysis complete!');
+            setTimeout(() => hideProgress(), 900);
+            state.isProcessing = false;
+
+            persistState();
+            renderCandidatesTable();
+
+            if (successCount > 0) {
+                showToast(`Successfully screened ${successCount} resume(s) with Gemini AI!`, 'success');
+            }
+            if (scannedWarnings > 0) {
+                showToast(`${scannedWarnings} PDF(s) looked like scanned images — added for manual PDF preview.`, 'warning');
+            }
+        }
+
+        // =================================================================
+        // 6. GEMINI API INTEGRATION (STRUCTURED JSON + EXPONENTIAL BACKOFF)
+        // =================================================================
+        async function fetchWithBackoff(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return response;
+                    }
+                    if (response.status === 429 || response.status >= 500) {
+                        if (attempt < maxRetries) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2;
+                            continue;
+                        }
+                    }
+                    const errBody = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errBody.slice(0, 120)}`);
+                } catch (err) {
+                    if (attempt < maxRetries) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+        }
+
+        /**
+         * Calls Gemini API (`gemini-3-flash-preview`) with Structured JSON Schema
+         * to extract candidate details and compute a match score against criteria.
+         */
+        async function analyzeResumeWithGemini(resumeText, fileName = 'Profile') {
+            const apiKey = ""; // Canvas provides the key automatically at runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const targetRoles = state.criteria.designations.length > 0 ? state.criteria.designations.join(', ') : 'Accountant, Finance';
+            const targetLocation = state.criteria.panIndia ? 'PAN India (Any city in India)' : (state.criteria.location || 'India');
+            const minExp = state.criteria.minExperience || 'Any';
+            const targetSkills = state.criteria.skills || 'Accounting, GST, Tally, Audit';
+
+            const systemPrompt = `You are an expert Indian HR & Placement Recruiter AI. Extract accurate structured candidate details from the provided resume text and evaluate how well the candidate matches the recruiter's hiring criteria.
+Rules:
+- Clean Indian phone numbers to a readable 10-digit format (or include +91) if found; otherwise return "Not Found".
+- For location, return "City, State" in India (e.g., "Kolkata, West Bengal" or "Mumbai, Maharashtra"). If only a city is found, infer the Indian state.
+- Calculate a realistic matchScore from 0 to 100 based on Target Designations, Experience, Skills, and Location (if PAN India is selected, any Indian location gets full location credit).
+- Keep matchReason concise (1-2 sentences) highlighting strengths and any missing criteria.`;
+
+            const userPrompt = `RECRUITER HIRING CRITERIA:
+- Target Designations: ${targetRoles}
+- Target Location: ${targetLocation}
+- Minimum Experience: ${minExp}
+- Key Skills: ${targetSkills}
+
+CANDIDATE RESUME / PROFILE (${fileName}):
+${resumeText.slice(0, 12000)}`;
+
+            const payload = {
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                contents: [{
+                    role: "user",
+                    parts: [{ text: userPrompt }]
+                }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            name: { type: "STRING" },
+                            phone: { type: "STRING" },
+                            email: { type: "STRING" },
+                            currentDesignation: { type: "STRING" },
+                            totalExperience: { type: "STRING" },
+                            location: { type: "STRING" },
+                            qualification: { type: "STRING" },
+                            skills: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            matchScore: { type: "NUMBER" },
+                            matchReason: { type: "STRING" }
+                        },
+                        required: [
+                            "name", "phone", "email", "currentDesignation",
+                            "totalExperience", "location", "qualification",
+                            "skills", "matchScore", "matchReason"
+                        ]
+                    }
+                }
+            };
+
+            const response = await fetchWithBackoff(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawJsonText) {
+                throw new Error('Empty response from Gemini AI.');
+            }
+
+            const parsed = JSON.parse(rawJsonText);
+            return {
+                name: parsed.name || fileName.replace(/\.(pdf|docx|txt)$/i, ''),
+                phone: parsed.phone || 'Not Found',
+                email: parsed.email || 'Not Found',
+                currentDesignation: parsed.currentDesignation || 'Not Specified',
+                totalExperience: parsed.totalExperience || 'Not Specified',
+                location: parsed.location || 'India',
+                qualification: parsed.qualification || 'Not Specified',
+                skills: Array.isArray(parsed.skills) ? parsed.skills.slice(0, 12) : [],
+                matchScore: Math.max(0, Math.min(100, Math.round(Number(parsed.matchScore) || 0))),
+                matchReason: parsed.matchReason || 'Evaluated against active hiring criteria.'
+            };
+        }
+
+        // =================================================================
+        // 7. PASTE PROFILE MODAL & SAMPLE DATA LOADER
+        // =================================================================
+        function openPasteModal() {
+            document.getElementById('pasteModal').classList.remove('hidden');
+            document.getElementById('pasteTextArea').focus();
+        }
+
+        function closePasteModal() {
+            document.getElementById('pasteModal').classList.add('hidden');
+        }
+
+        async function processPastedProfile() {
+            const text = document.getElementById('pasteTextArea').value.trim();
+            const sourcePortal = document.getElementById('pasteSourceSelect').value;
+
+            if (text.length < 25) {
+                showToast('Please paste a valid candidate profile (at least a few lines).', 'warning');
+                return;
+            }
+
+            closePasteModal();
+            state.isProcessing = true;
+            showProgress(35, `Analyzing pasted ${sourcePortal} profile with Gemini AI...`);
+
+            try {
+                const aiData = await analyzeResumeWithGemini(text, `${sourcePortal} Profile`);
+                state.candidates.unshift({
+                    id: generateId(),
+                    ...aiData,
+                    sourcePortal: sourcePortal,
+                    status: aiData.matchScore >= 80 ? 'Shortlisted' : 'New',
+                    notes: '',
+                    fileName: `${aiData.name} (${sourcePortal})`,
+                    pdfUrl: null,
+                    rawText: text
+                });
+
+                document.getElementById('pasteTextArea').value = '';
+                showProgress(100, 'Profile extracted!');
+                setTimeout(() => hideProgress(), 700);
+                persistState();
+                renderCandidatesTable();
+                showToast(`Extracted ${aiData.name} (${aiData.matchScore}% Match)!`, 'success');
+            } catch (err) {
+                hideProgress();
+                showToast(`AI Extraction Failed: ${err.message}`, 'error');
+            } finally {
+                state.isProcessing = false;
+            }
+        }
+
+        /**
+         * Load 3 realistic Indian Finance/Accounting sample candidates for instant testing
+         */
+        function loadSampleCVs() {
+            const samples = [
+                {
+                    id: generateId(),
+                    name: "Subham Chatterjee",
+                    phone: "9831456721",
+                    email: "subham.chatterjee.fin@gmail.com",
+                    currentDesignation: "Senior Accountant",
+                    totalExperience: "4.2 Years",
+                    location: "Salt Lake, Kolkata, West Bengal",
+                    qualification: "B.Com (Hons), CA Inter",
+                    skills: ["Tally Prime", "GST Return Filing", "TDS", "Balance Sheet Finalization", "Advanced Excel", "Zoho Books"],
+                    matchScore: 94,
+                    matchReason: "Strong match for Accountant role with 4+ years of hands-on experience in Tally Prime, GST, TDS, and Balance Sheet finalization.",
+                    sourcePortal: "WorkIndia",
+                    status: "Shortlisted",
+                    notes: "Immediate joiner. Current CTC: 4.2 LPA.",
+                    fileName: "Subham_Chatterjee_Accountant_CV.pdf",
+                    pdfUrl: null,
+                    rawText: `SUBHAM CHATTERJEE\nLocation: Sector V, Salt Lake, Kolkata, West Bengal\nPhone: +91 9831456721 | Email: subham.chatterjee.fin@gmail.com\n\nSUMMARY\nDetail-oriented Senior Accountant with 4.2 years of experience in statutory compliance, GST/TDS filings, ledger reconciliation, and financial reporting.\n\nEXPERIENCE\nSenior Accountant — Eastern Infra Pvt. Ltd., Kolkata (2022 - Present)\n- Managed monthly GSTR-1, GSTR-3B, GSTR-2B reconciliation and annual GST audits.\n- Finalized Balance Sheet and P&L statements in Tally Prime.\n\nAccounts Executive — Sengupta & Associates, Kolkata (2020 - 2022)\n- Handled TDS returns (24Q, 26Q), vendor payments, and bank reconciliations.\n\nEDUCATION\n- CA Intermediate (ICAI)\n- B.Com (Honours in Accounting & Finance), Calcutta University`
+                },
+                {
+                    id: generateId(),
+                    name: "Priya Deshmukh",
+                    phone: "9820784512",
+                    email: "priya.deshmukh.audit@outlook.com",
+                    currentDesignation: "Internal Auditor",
+                    totalExperience: "3.5 Years",
+                    location: "Andheri East, Mumbai, Maharashtra",
+                    qualification: "M.Com, Semi-Qualified CA",
+                    skills: ["Internal Audit", "Risk Assessment", "SAP FICO", "SOX Compliance", "GST Audit", "MIS Reporting"],
+                    matchScore: 89,
+                    matchReason: "Direct match for Internal Auditor requirement with 3.5 years of risk assessment, GST audit, and SAP FICO experience.",
+                    sourcePortal: "Apna",
+                    status: "Shortlisted",
+                    notes: "30 days notice period. Open to travel for branch audits.",
+                    fileName: "Priya_Deshmukh_Internal_Auditor.docx",
+                    pdfUrl: null,
+                    rawText: `PRIYA DESHMUKH\nLocation: Andheri East, Mumbai, Maharashtra\nMobile: +91 9820784512 | Email: priya.deshmukh.audit@outlook.com\n\nPROFESSIONAL EXPERIENCE\nInternal Auditor — Western Retail Logistics Ltd., Mumbai (2023 - Present)\n- Conducted operational and financial internal audits across 14 regional warehouses.\n- Identified process leakages and prepared audit committee MIS reports.\n\nAudit Associate — K. Mehta & Co. Chartered Accountants (2021 - 2023)\n- Executed statutory & internal audits for manufacturing and FMCG clients.\n\nQUALIFICATION\n- M.Com (Mumbai University)\n- Semi-Qualified Chartered Accountant`
+                },
+                {
+                    id: generateId(),
+                    name: "Arjun Nair",
+                    phone: "9901238745",
+                    email: "arjun.nair.mba@gmail.com",
+                    currentDesignation: "Financial Analyst (MBA Finance)",
+                    totalExperience: "1.8 Years",
+                    location: "Whitefield, Bengaluru, Karnataka",
+                    qualification: "MBA Finance, BBA",
+                    skills: ["Financial Modeling", "MIS", "Advanced Excel", "Budgeting", "Power BI", "Tally Prime"],
+                    matchScore: 76,
+                    matchReason: "Good match for MBA Finance criteria with strong Excel & MIS skills, though slightly below 2+ years experience and limited direct GST/TDS filing exposure.",
+                    sourcePortal: "Job Hai",
+                    status: "New",
+                    notes: "",
+                    fileName: "Arjun_Nair_MBA_Finance.pdf",
+                    pdfUrl: null,
+                    rawText: `ARJUN NAIR\nLocation: Whitefield, Bengaluru, Karnataka\nPhone: +91 9901238745 | Email: arjun.nair.mba@gmail.com\n\nEDUCATION\n- MBA in Finance, Christ University, Bengaluru (2023)\n- BBA (Finance), Bengaluru\n\nEXPERIENCE\nJunior Financial Analyst — FinEdge Solutions, Bengaluru (1.8 Years)\n- Built monthly MIS dashboards, variance analysis, and budgeting models in Excel & Power BI.\n- Assisted senior accounts team with Tally Prime entries and vendor reconciliations.`
+                }
+            ];
+
+            state.candidates = [...samples, ...state.candidates];
+            persistState();
+            renderCandidatesTable();
+            showToast('Loaded 3 sample Indian Finance/Accounts CVs!', 'success');
+        }
+
+        function showProgress(percent, text) {
+            document.getElementById('progressContainer').classList.remove('hidden');
+            document.getElementById('progressStatusText').innerHTML = `<i class="fa-solid fa-spinner fa-spin text-emerald-400"></i> ${escapeHtml(text)}`;
+            document.getElementById('progressPercentText').textContent = `${percent}%`;
+            document.getElementById('progressBarFill').style.width = `${percent}%`;
+        }
+
+        function hideProgress() {
+            document.getElementById('progressContainer').classList.add('hidden');
+        }
+
+        function generateId() {
+            return 'cand_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        }
+
+        // =================================================================
+        // 8. FEATURE 3: SHORTLISTED CANDIDATES TABLE, MAPS, WHATSAPP, EXPORT
+        // =================================================================
+        function getFilteredCandidates() {
+            const search = (document.getElementById('searchFilterInput').value || '').toLowerCase().trim();
+            const minScore = Number(document.getElementById('scoreFilterSelect').value || 0);
+            const statusFilter = document.getElementById('statusFilterSelect').value || 'All';
+            const sortBy = document.getElementById('sortSelect').value || 'scoreDesc';
+
+            let list = state.candidates.filter(c => {
+                if (c.matchScore < minScore) return false;
+                if (statusFilter !== 'All' && c.status !== statusFilter) return false;
+                if (search) {
+                    const haystack = [
+                        c.name, c.phone, c.email, c.currentDesignation,
+                        c.location, c.qualification, c.sourcePortal,
+                        ...(c.skills || [])
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(search)) return false;
+                }
+                return true;
+            });
+
+            if (sortBy === 'scoreDesc') {
+                list.sort((a, b) => b.matchScore - a.matchScore);
+            } else if (sortBy === 'scoreAsc') {
+                list.sort((a, b) => a.matchScore - b.matchScore);
+            }
+            // 'newest' preserves insertion order
+
+            return list;
+        }
+
+        function updateKPIs() {
+            const total = state.candidates.length;
+            const strong = state.candidates.filter(c => c.matchScore >= 80).length;
+            const shortlisted = state.candidates.filter(c => c.status === 'Shortlisted' || c.status === 'Interview Scheduled').length;
+            const uniqueCities = new Set(
+                state.candidates
+                    .map(c => (c.location || '').split(',')[0].trim().toLowerCase())
+                    .filter(city => city && city !== 'india')
+            ).size;
+
+            document.getElementById('kpiTotal').textContent = total;
+            document.getElementById('kpiStrong').textContent = strong;
+            document.getElementById('kpiShortlisted').textContent = shortlisted;
+            document.getElementById('kpiCities').textContent = uniqueCities;
+
+            const badge = document.getElementById('navCandidateBadge');
+            if (total > 0) {
+                badge.textContent = total;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function getScoreBadgeClasses(score) {
+            if (score >= 80) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            if (score >= 60) return 'bg-amber-100 text-amber-800 border-amber-200';
+            return 'bg-rose-100 text-rose-800 border-rose-200';
+        }
+
+        function getPortalBadgeClasses(portal) {
+            switch (portal) {
+                case 'WorkIndia': return 'bg-blue-50 text-blue-700 border-blue-200';
+                case 'Job Hai': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                case 'Apna': return 'bg-purple-50 text-purple-700 border-purple-200';
+                default: return 'bg-slate-100 text-slate-600 border-slate-200';
+            }
+        }
+
+        function renderCandidatesTable() {
+            updateKPIs();
+            const filtered = getFilteredCandidates();
+            const tbody = document.getElementById('candidatesTableBody');
+            const emptyState = document.getElementById('emptyTableState');
+
+            document.getElementById('tableCountInfo').textContent = `Showing ${filtered.length} of ${state.candidates.length} candidate(s)`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(c => {
+                const skillsHtml = (c.skills || []).slice(0, 3).map(s =>
+                    `<span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-medium px-2 py-0.5 rounded-md border border-slate-200">${escapeHtml(s)}</span>`
+                ).join(' ');
+                const extraSkills = (c.skills || []).length > 3
+                    ? `<span class="inline-block bg-indigo-50 text-indigo-700 text-[11px] font-semibold px-1.5 py-0.5 rounded-md">+${c.skills.length - 3}</span>`
+                    : '';
+
+                const statusOptionsHtml = STATUS_OPTIONS.map(st =>
+                    `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`
+                ).join('');
+
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((c.location || 'India') + ', India')}`;
+
+                return `
+                    <tr class="hover:bg-indigo-50/30 transition-colors">
+                        <!-- Candidate & Contact -->
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900">${escapeHtml(c.name)}</span>
+                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${getPortalBadgeClasses(c.sourcePortal)}">${escapeHtml(c.sourcePortal)}</span>
+                            </div>
+                            <div class="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
+                                <i class="fa-solid fa-phone text-slate-400 text-[10px]"></i>
+                                <span class="font-medium">${escapeHtml(c.phone)}</span>
+                                ${c.phone && c.phone !== 'Not Found' && c.phone !== 'Not Detected' ? `
+                                    <button type="button" onclick="copyToClipboard('${escapeHtml(c.phone)}', 'Phone number copied!')" class="text-indigo-500 hover:text-indigo-700 p-0.5" title="Copy Phone">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div class="text-[11px] text-slate-500 truncate max-w-[200px]" title="${escapeHtml(c.email)}">
+                                <i class="fa-regular fa-envelope text-slate-400 mr-1"></i>${escapeHtml(c.email)}
+                            </div>
+                        </td>
+
+                        <!-- Designation & Qualification -->
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-semibold text-slate-800">${escapeHtml(c.currentDesignation)}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(c.qualification)}</div>
+                        </td>
+
+                        <!-- Experience -->
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
+                                ${escapeHtml(c.totalExperience)}
+                            </span>
+                        </td>
+
+                        <!-- Location + Google Maps -->
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="text-xs font-medium text-slate-800 max-w-[160px]">${escapeHtml(c.location)}</div>
+                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-md transition">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                            </a>
+                        </td>
+
+                        <!-- Key Skills -->
+                        <td class="py-3.5 px-4 align-top max-w-[210px]">
+                            <div class="flex flex-wrap gap-1">
+                                ${skillsHtml} ${extraSkills}
+                            </div>
+                        </td>
+
+                        <!-- AI Match Score -->
+                        <td class="py-3.5 px-4 align-top text-center">
+                            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-xs font-extrabold border ${getScoreBadgeClasses(c.matchScore)}">
+                                ${c.matchScore}%
+                            </span>
+                        </td>
+
+                        <!-- Status Dropdown -->
+                        <td class="py-3.5 px-4 align-top">
+                            <select onchange="updateCandidateStatus('${c.id}', this.value)" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                ${statusOptionsHtml}
+                            </select>
+                        </td>
+
+                        <!-- Actions -->
+                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" onclick="openDetailModal('${c.id}')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg text-xs font-semibold transition" title="View Resume & AI Analysis">
+                                    <i class="fa-regular fa-eye mr-1"></i>Resume
+                                </button>
+                                <button type="button" onclick="openWhatsApp('${c.id}')" class="p-2 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-xs transition" title="Send WhatsApp Message">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                </button>
+                                <button type="button" onclick="deleteCandidate('${c.id}')" class="p-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-lg text-xs transition" title="Delete Candidate">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateCandidateStatus(id, newStatus) {
+            const cand = state.candidates.find(c => c.id === id);
+            if (cand) {
+                cand.status = newStatus;
+                persistState();
+                updateKPIs();
+                showToast(`Updated ${cand.name} status to "${newStatus}"`, 'info');
+            }
+        }
+
+        function deleteCandidate(id) {
+            const cand = state.candidates.find(c => c.id === id);
+            if (cand && cand.pdfUrl) {
+                URL.revokeObjectURL(cand.pdfUrl);
+            }
+            state.candidates = state.candidates.filter(c => c.id !== id);
+            persistState();
+            renderCandidatesTable();
+            showToast('Candidate removed from list.', 'info');
+        }
+
+        /**
+         * Open WhatsApp Web / App with a pre-filled polite Indian recruiter message
+         */
+        function openWhatsApp(id) {
+            const cand = state.candidates.find(c => c.id === id);
+            if (!cand) return;
+
+            const digits = (cand.phone || '').replace(/\D/g, '');
+            let clean10 = digits;
+            if (digits.length > 10) {
+                clean10 = digits.slice(-10);
+            }
+
+            if (clean10.length !== 10) {
+                showToast('Valid 10-digit Indian phone number not found for this candidate.', 'warning');
+                return;
+            }
+
+            const role = state.criteria.designations[0] || cand.currentDesignation || 'Finance/Accounts';
+            const message = `Hi ${cand.name}, I found your profile for the ${role} opportunity. Are you currently looking for a job change? Please let me know a good time to connect for a quick call.`;
+            const waUrl = `https://wa.me/91${clean10}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // =================================================================
+        // 9. CANDIDATE DETAIL & RESUME VIEWER MODAL
+        // =================================================================
+        function openDetailModal(id) {
+            const cand = state.candidates.find(c => c.id === id);
+            if (!cand) return;
+
+            state.activeModalCandidateId = id;
+
+            document.getElementById('modalCandName').textContent = cand.name;
+            document.getElementById('modalCandSubtitle').textContent = `${cand.currentDesignation} • ${cand.location}`;
+
+            const badge = document.getElementById('modalMatchBadge');
+            badge.textContent = `${cand.matchScore}% Match`;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold border ${getScoreBadgeClasses(cand.matchScore)}`;
+
+            document.getElementById('modalMatchReason').textContent = cand.matchReason;
+            document.getElementById('modalPhone').textContent = cand.phone;
+            document.getElementById('modalEmail').textContent = cand.email;
+            document.getElementById('modalExp').textContent = cand.totalExperience;
+            document.getElementById('modalQual').textContent = cand.qualification;
+            document.getElementById('modalSourceSelect').value = cand.sourcePortal || 'Uploaded CV';
+            document.getElementById('modalNotesInput').value = cand.notes || '';
+
+            document.getElementById('modalCopyPhoneBtn').onclick = () => copyToClipboard(cand.phone, 'Phone copied!');
+            document.getElementById('modalWhatsappBtn').onclick = () => openWhatsApp(cand.id);
+            document.getElementById('modalMapsBtn').onclick = () => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((cand.location || 'India') + ', India')}`;
+                window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+            };
+
+            document.getElementById('modalSkillsList').innerHTML = (cand.skills || []).map(s =>
+                `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-lg border border-slate-200">${escapeHtml(s)}</span>`
+            ).join('') || '<span class="text-xs text-slate-400">No skills extracted</span>';
+
+            // Resume Preview: Show PDF iframe if original PDF blob is available, else show extracted text
+            const iframe = document.getElementById('modalPdfIframe');
+            const textPre = document.getElementById('modalResumeText');
+            const pdfLink = document.getElementById('modalOpenPdfLink');
+            const resumeTitle = document.getElementById('modalResumeTitle');
+
+            if (cand.pdfUrl) {
+                resumeTitle.textContent = `Original PDF: ${cand.fileName || 'Resume.pdf'}`;
+                iframe.src = cand.pdfUrl;
+                iframe.classList.remove('hidden');
+                textPre.classList.add('hidden');
+                pdfLink.href = cand.pdfUrl;
+                pdfLink.classList.remove('hidden');
+            } else {
+                resumeTitle.textContent = `Extracted Resume Text: ${cand.fileName || 'Profile'}`;
+                iframe.src = '';
+                iframe.classList.add('hidden');
+                pdfLink.classList.add('hidden');
+                textPre.textContent = cand.rawText || 'No raw text available.';
+                textPre.classList.remove('hidden');
+            }
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.getElementById('modalPdfIframe').src = '';
+            state.activeModalCandidateId = null;
+        }
+
+        function saveModalNotes() {
+            if (!state.activeModalCandidateId) return;
+            const cand = state.candidates.find(c => c.id === state.activeModalCandidateId);
+            if (cand) {
+                cand.notes = document.getElementById('modalNotesInput').value;
+                persistState();
+            }
+        }
+
+        function updateModalSource() {
+            if (!state.activeModalCandidateId) return;
+            const cand = state.candidates.find(c => c.id === state.activeModalCandidateId);
+            if (cand) {
+                cand.sourcePortal = document.getElementById('modalSourceSelect').value;
+                persistState();
+                renderCandidatesTable();
+            }
+        }
+
+        // =================================================================
+        // 10. EXPORT TO EXCEL (.xlsx) & CSV + CLEAR ALL
+        // =================================================================
+        function buildExportRows() {
+            const list = getFilteredCandidates();
+            return list.map((c, idx) => ({
+                "S.No": idx + 1,
+                "Candidate Name": c.name,
+                "Phone": c.phone,
+                "Email": c.email,
+                "Current Designation": c.currentDesignation,
+                "Total Experience": c.totalExperience,
+                "Qualification": c.qualification,
+                "Location": c.location,
+                "Google Maps URL": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((c.location || 'India') + ', India')}`,
+                "Key Skills": (c.skills || []).join(', '),
+                "AI Match Score (%)": c.matchScore,
+                "AI Match Reason": c.matchReason,
+                "Status": c.status,
+                "Source Portal": c.sourcePortal,
+                "Recruiter Notes": c.notes || '',
+                "Resume File": c.fileName || ''
+            }));
+        }
+
+        function exportToExcel() {
+            const rows = buildExportRows();
+            if (rows.length === 0) {
+                showToast('No candidates available to export.', 'warning');
+                return;
+            }
+            try {
+                const worksheet = XLSX.utils.json_to_sheet(rows);
+                // Set readable column widths
+                worksheet['!cols'] = [
+                    { wch: 6 }, { wch: 22 }, { wch: 15 }, { wch: 26 },
+                    { wch: 22 }, { wch: 14 }, { wch: 22 }, { wch: 24 },
+                    { wch: 45 }, { wch: 35 }, { wch: 16 }, { wch: 45 },
+                    { wch: 18 }, { wch: 14 }, { wch: 28 }, { wch: 26 }
+                ];
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, 'Shortlisted Candidates');
+                const dateStr = new Date().toISOString().slice(0, 10);
+                XLSX.writeFile(workbook, `Placement_Shortlist_${dateStr}.xlsx`);
+                showToast(`Exported ${rows.length} candidate(s) to Excel (.xlsx)!`, 'success');
+            } catch (err) {
+                showToast('Excel export failed. Try CSV export.', 'error');
+            }
+        }
+
+        function exportToCSV() {
+            const rows = buildExportRows();
+            if (rows.length === 0) {
+                showToast('No candidates available to export.', 'warning');
+                return;
+            }
+            const headers = Object.keys(rows[0]);
+            const csvLines = [
+                headers.map(h => `"${h.replace(/"/g, '""')}"`).join(','),
+                ...rows.map(row =>
+                    headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(',')
+                )
+            ];
+            const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Placement_Shortlist_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Exported ${rows.length} candidate(s) to CSV!`, 'success');
+        }
+
+        function openClearConfirmModal() {
+            if (state.candidates.length === 0) {
+                showToast('List is already empty.', 'info');
+                return;
+            }
+            document.getElementById('clearConfirmModal').classList.remove('hidden');
+        }
+
+        function closeClearConfirmModal() {
+            document.getElementById('clearConfirmModal').classList.add('hidden');
+        }
+
+        function confirmClearAll() {
+            state.candidates.forEach(c => {
+                if (c.pdfUrl) URL.revokeObjectURL(c.pdfUrl);
+            });
+            state.candidates = [];
+            persistState();
+            renderCandidatesTable();
+            closeClearConfirmModal();
+            showToast('All candidates cleared.', 'info');
+        }
+    </script>
+</body>
+</html>
