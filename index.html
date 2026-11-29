@@ -1,1874 +1,2239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TalentPulse AI — Placement & Bulk CV Screener</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AS AI — Universal Intelligence</title>
+  <!-- Optional Free Zero-Key Cloud Engine (Puter.js) -->
+  <script src="https://js.puter.com/v2/" defer></script>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-sidebar: #0f1624;
+      --bg-surface: #172133;
+      --bg-hover: #213049;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #24324a;
+      --accent-1: #3b82f6;
+      --accent-2: #06b6d4;
+      --user-bubble: #1d4ed8;
+      --ai-bubble: #131c2e;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    body.light-mode {
+      --bg-main: #ffffff;
+      --bg-sidebar: #f1f5f9;
+      --bg-surface: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --user-bubble: #1e40af;
+      --ai-bubble: #f1f5f9;
+    }
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
 
-    <!-- FontAwesome Icons via CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    body {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      overflow: hidden;
+    }
 
-    <!-- PDF.js for in-browser PDF text extraction -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    /* Sidebar */
+    .sidebar {
+      width: 275px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      transition: transform 0.25s ease;
+      z-index: 25;
+      flex-shrink: 0;
+    }
 
-    <!-- Mammoth.js for in-browser DOCX text extraction -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+    }
 
-    <!-- SheetJS (xlsx) for Excel (.xlsx) & CSV Export -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .new-chat-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+
+    .new-chat-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .search-history {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .history-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      padding: 0 8px 6px;
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .history-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .history-item:hover,
+    .history-item.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .history-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .delete-chat {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      opacity: 0.65;
+    }
+
+    .delete-chat:hover {
+      color: var(--danger);
+      opacity: 1;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-action {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s;
+    }
+
+    .sidebar-action:hover {
+      background: var(--bg-hover);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .dot.live {
+      background: var(--success);
+    }
+
+    /* Main Area */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      min-width: 0;
+    }
+
+    .topbar {
+      min-height: 56px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px;
+      background: var(--bg-main);
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .engine-badge {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .engine-badge:hover {
+      border-color: var(--accent-1);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .top-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Chat Area */
+    .chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chat-inner {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: auto;
+      padding: 20px 10px;
+      max-width: 640px;
+    }
+
+    .welcome-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      font-weight: 800;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .welcome h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .quick-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .quick-card:hover {
+      border-color: var(--accent-1);
+      background: var(--bg-hover);
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .quick-card span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Messages */
+    .message-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-row.user {
+      justify-content: flex-end;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .avatar.ai {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      word-wrap: break-word;
+    }
+
+    .message-row.user .bubble {
+      background: var(--user-bubble);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-row.ai .bubble {
+      background: var(--ai-bubble);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-top-left-radius: 4px;
+    }
+
+    .msg-content h1, .msg-content h2, .msg-content h3 {
+      margin: 12px 0 6px;
+      font-size: 16px;
+    }
+
+    .msg-content ul, .msg-content ol {
+      margin: 6px 0 8px 20px;
+    }
+
+    .msg-content li {
+      margin-bottom: 4px;
+    }
+
+    .msg-content a {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+
+    .msg-content blockquote {
+      border-left: 3px solid var(--accent-1);
+      padding-left: 10px;
+      margin: 8px 0;
+      color: var(--text-secondary);
+    }
+
+    .md-table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .md-table th, .md-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .md-table th {
+      background: var(--bg-surface);
+      font-weight: 600;
+    }
+
+    .inline-code {
+      background: rgba(148, 163, 184, 0.18);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .code-block {
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #070a12;
+      color: #e2e8f0;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: #131b2e;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .copy-code-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11.5px;
+    }
+
+    .code-block pre {
+      padding: 12px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .sources-box {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .sources-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .source-chip {
+      font-size: 11.5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--accent-2);
+      padding: 3px 9px;
+      border-radius: 14px;
+      text-decoration: none;
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .source-chip:hover {
+      border-color: var(--accent-2);
+    }
+
+    .meta-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .msg-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .msg-btn {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .msg-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    /* Typing Dots */
+    .typing {
+      display: flex;
+      gap: 5px;
+      padding: 6px 4px;
+      align-items: center;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    .typing-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-left: 8px;
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Input Area */
+    .input-wrapper {
+      padding: 10px 16px 16px;
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .input-controls-bar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill.active {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+      background: rgba(6, 182, 212, 0.12);
+      font-weight: 600;
+    }
+
+    .attachment-preview {
+      width: 100%;
+      max-width: 820px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .attachment-preview.active {
+      display: flex;
+    }
+
+    .input-box {
+      width: 100%;
+      max-width: 820px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 8px 10px 8px 10px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--accent-1);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .icon-btn.recording {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    textarea#userInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      resize: none;
+      max-height: 150px;
+      line-height: 1.5;
+      padding: 5px 4px;
+    }
+
+    textarea#userInput::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-1);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .disclaimer {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 7px;
+      text-align: center;
+    }
+
+    /* Settings Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent-1);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .test-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      margin-top: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .test-box.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--success);
+      color: #6ee7b7;
+    }
+
+    .test-box.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    body.light-mode .test-box.ok { color: #065f46; }
+    body.light-mode .test-box.err { color: #991b1b; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent-1);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-accent {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-2);
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent-2);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 20;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .menu-btn {
+        display: inline-block;
+      }
+      .bubble {
+        max-width: 93%;
+      }
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body>
 
-    <!-- Top Navigation Header -->
-    <header class="bg-indigo-950 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
-                <!-- Brand Logo & Subtitle -->
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center shadow-md shrink-0">
-                            <i class="fa-solid fa-briefcase text-white text-lg"></i>
-                        </div>
-                        <div>
-                            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight flex items-center gap-2">
-                                TalentPulse AI
-                                <span class="text-[11px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">India Recruiter</span>
-                            </h1>
-                            <p class="text-xs text-indigo-200/80 hidden sm:block">WorkIndia • Job Hai • Apna • Gemini AI Bulk CV Screener</p>
-                        </div>
-                    </div>
-                </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
-                <!-- Workflow Tab Switcher -->
-                <nav class="flex bg-indigo-900/70 p-1 rounded-xl border border-indigo-800/80 w-full md:w-auto">
-                    <button id="tabBtnLauncher" onclick="switchTab('launcher')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-950 shadow-sm">
-                        <i class="fa-solid fa-rocket text-indigo-600"></i>
-                        <span>1. Criteria & Portal Launcher</span>
-                    </button>
-                    <button id="tabBtnScreener" onclick="switchTab('screener')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-indigo-200 hover:text-white">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <span>2. AI CV Screener & Shortlist</span>
-                        <span id="navCandidateBadge" class="ml-1 bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
-                    </button>
-                </nav>
-            </div>
-        </div>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">AS</div>
+      <div class="brand-text">
+        <div class="brand-name">AS AI</div>
+        <div class="brand-sub">Universal AI Assistant</div>
+      </div>
+    </div>
+
+    <button class="new-chat-btn" onclick="startNewChat()">
+      <span>+</span> <span>New Chat</span>
+    </button>
+
+    <input type="text" class="search-history" id="searchHistory" placeholder="Search chats..." oninput="renderHistory()" />
+
+    <div class="history-label">Recent Chats</div>
+    <div class="chat-history" id="chatHistory"></div>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-action" onclick="exportCurrentChat()">
+        <span>Export Chat (.md)</span>
+        <span>&#8681;</span>
+      </button>
+      <button class="sidebar-action" onclick="openSettings()">
+        <span>AI Engine &amp; Keys</span>
+        <span class="status-pill">
+          <span id="statusText">Ready</span>
+          <span class="dot live" id="statusDot"></span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Chat Area -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar(true)">&#9776;</button>
+        <button class="engine-badge" id="engineBadge" onclick="openSettings()" title="Click to change AI engine">
+          <span class="dot live" id="topDot"></span>
+          <span id="engineBadgeText">Free AI (No Key)</span>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button class="top-btn" onclick="openSettings()">Settings</button>
+        <button class="top-btn" id="themeBtn" onclick="toggleTheme()">Light</button>
+      </div>
     </header>
 
-    <!-- Active Criteria Synced Banner (Always visible summary) -->
-    <div class="bg-white border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <div class="flex flex-wrap items-center gap-2 text-slate-600">
-                <span class="font-semibold text-indigo-900 flex items-center gap-1.5">
-                    <i class="fa-solid fa-sliders text-indigo-500"></i> Active Criteria:
-                </span>
-                <span id="bannerDesignations" class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-0.5 rounded-full font-medium">Accountant, Internal Auditor, MBA Finance</span>
-                <span id="bannerLocation" class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full font-medium">
-                    <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>PAN India
-                </span>
-                <span id="bannerExp" class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full font-medium">Exp: Any</span>
-            </div>
-            <button onclick="switchTab('launcher')" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs flex items-center gap-1">
-                <i class="fa-solid fa-pen-to-square"></i> Edit Criteria
-            </button>
-        </div>
+    <div class="chat-container" id="chatContainer">
+      <div class="chat-inner" id="chatInner"></div>
     </div>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-        <!-- =================================================================== -->
-        <!-- SECTION 1: JOB CRITERIA & MULTI-PORTAL SMART LAUNCHER               -->
-        <!-- =================================================================== -->
-        <section id="sectionLauncher" class="space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left Column: Job Criteria Configuration Form -->
-                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
-                    <div class="flex items-start justify-between border-b border-slate-100 pb-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-bullseye text-indigo-600"></i>
-                                Set Hiring Criteria
-                            </h2>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ek baar criteria set karo — portals par search aur AI CV scoring dono isi ke hisab se chalenge.</p>
-                        </div>
-                    </div>
-
-                    <!-- Target Designations -->
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">
-                            Target Designations / Roles <span class="text-rose-500">*</span>
-                        </label>
-                        <!-- Selected Tags Container -->
-                        <div id="selectedDesignationsList" class="flex flex-wrap gap-2 mb-2.5 min-h-[34px] p-2 bg-slate-50 rounded-xl border border-slate-200">
-                            <!-- Rendered dynamically -->
-                        </div>
-                        <!-- Custom Designation Input -->
-                        <div class="flex gap-2 mb-3">
-                            <input type="text" id="customDesignationInput" placeholder="Add custom role (e.g., Senior Accountant, Finance Manager)..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                            <button type="button" onclick="addCustomDesignation()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition shadow-sm shrink-0">
-                                <i class="fa-solid fa-plus mr-1"></i> Add
-                            </button>
-                        </div>
-                        <!-- Quick-Add Preset Chips -->
-                        <div>
-                            <span class="text-xs font-medium text-slate-500 block mb-1.5">Quick-Add Presets:</span>
-                            <div id="presetDesignationChips" class="flex flex-wrap gap-1.5">
-                                <!-- Rendered dynamically -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Location (PAN India Toggle + City Input + Google Maps Button) -->
-                    <div class="pt-2 border-t border-slate-100">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <label class="text-sm font-semibold text-slate-700">Target Location</label>
-                            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-100">
-                                <input type="checkbox" id="panIndiaToggle" onchange="handleLocationChange()" checked class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
-                                <span class="text-xs font-semibold text-indigo-900">PAN India (All Cities)</span>
-                            </label>
-                        </div>
-
-                        <div id="specificLocationWrapper" class="hidden space-y-2.5 mt-2">
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <div class="relative flex-1">
-                                    <i class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-slate-400"></i>
-                                    <input type="text" id="locationInput" oninput="handleLocationChange()" placeholder="Enter City / State (e.g., Kolkata, Mumbai, Delhi NCR)" class="w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
-                                <button type="button" onclick="openCriteriaLocationOnMaps()" class="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2 shrink-0">
-                                    <i class="fa-solid fa-map-location-dot"></i>
-                                    <span>View on Google Maps</span>
-                                </button>
-                            </div>
-                            <!-- Quick City Pills -->
-                            <div class="flex flex-wrap gap-1.5 items-center">
-                                <span class="text-xs text-slate-500 mr-1">Popular:</span>
-                                <button type="button" onclick="setQuickCity('Kolkata')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Kolkata</button>
-                                <button type="button" onclick="setQuickCity('Mumbai')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Mumbai</button>
-                                <button type="button" onclick="setQuickCity('Delhi NCR')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Delhi NCR</button>
-                                <button type="button" onclick="setQuickCity('Bengaluru')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Bengaluru</button>
-                                <button type="button" onclick="setQuickCity('Pune')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Pune</button>
-                                <button type="button" onclick="setQuickCity('Hyderabad')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Hyderabad</button>
-                                <button type="button" onclick="setQuickCity('Ahmedabad')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-medium transition">Ahmedabad</button>
-                            </div>
-                        </div>
-
-                        <div id="panIndiaNotice" class="mt-2 flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-600">
-                            <span><i class="fa-solid fa-earth-asia text-indigo-500 mr-1.5"></i> Searching candidates across all states & cities in <strong>India</strong>.</span>
-                            <button type="button" onclick="openCriteriaLocationOnMaps()" class="text-emerald-700 hover:underline font-semibold flex items-center gap-1 shrink-0 ml-2">
-                                <i class="fa-solid fa-map-pin"></i> Maps
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Experience & Skills -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
-                        <div class="sm:col-span-1">
-                            <label for="minExpSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Min Experience</label>
-                            <select id="minExpSelect" onchange="syncCriteria()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="Any">Any Experience</option>
-                                <option value="Fresher">Fresher (0-1 Yr)</option>
-                                <option value="1+ Years">1+ Years</option>
-                                <option value="2+ Years" selected>2+ Years</option>
-                                <option value="3+ Years">3+ Years</option>
-                                <option value="5+ Years">5+ Years</option>
-                            </select>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label for="skillsInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Key Skills / Keywords (comma-separated)</label>
-                            <input type="text" id="skillsInput" oninput="syncCriteria()" value="Tally Prime, GST, TDS, Internal Audit, Excel, Balance Sheet" placeholder="e.g., Tally Prime, GST, TDS, Audit, SAP, Excel" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                    </div>
-
-                    <!-- Next Step CTA -->
-                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
-                        <div class="text-xs sm:text-sm text-indigo-950">
-                            <strong>Step 2 Ready?</strong> Portals se CVs download karne ke baad AI Screener mein bulk upload karo.
-                        </div>
-                        <button type="button" onclick="switchTab('screener')" class="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0">
-                            <span>Go to AI CV Screener</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Right Column: Multi-Portal Smart Launcher -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                        <div class="mb-4">
-                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-arrow-up-right-from-square text-emerald-600"></i>
-                                Smart Portal Quick-Launcher
-                            </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Click karne par portal naye tab mein khulega aur tumhara formatted criteria automatically clipboard par copy ho jayega.</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                            <!-- Card 1: WorkIndia -->
-                            <button type="button" onclick="launchPortal('WorkIndia', 'https://www.workindia.in/employers/')" class="group w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition-all flex items-center justify-between gap-3 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">W</div>
-                                    <div>
-                                        <h3 class="font-bold text-slate-900 text-sm group-hover:text-blue-700">WorkIndia Recruiter</h3>
-                                        <p class="text-xs text-slate-500">Open employer panel & copy criteria</p>
-                                    </div>
-                                </div>
-                                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-blue-600 group-hover:text-white text-slate-500 flex items-center justify-center transition shrink-0">
-                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
-                                </span>
-                            </button>
-
-                            <!-- Card 2: Job Hai -->
-                            <button type="button" onclick="launchPortal('Job Hai', 'https://www.jobhai.com/employer')" class="group w-full text-left p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all flex items-center justify-between gap-3 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">JH</div>
-                                    <div>
-                                        <h3 class="font-bold text-slate-900 text-sm group-hover:text-emerald-700">Job Hai Recruiter</h3>
-                                        <p class="text-xs text-slate-500">Open employer panel & copy criteria</p>
-                                    </div>
-                                </div>
-                                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-600 group-hover:text-white text-slate-500 flex items-center justify-center transition shrink-0">
-                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
-                                </span>
-                            </button>
-
-                            <!-- Card 3: Apna -->
-                            <button type="button" onclick="launchPortal('Apna', 'https://employer.apna.co/')" class="group w-full text-left p-4 rounded-xl border border-slate-200 hover:border-purple-400 hover:bg-purple-50/40 transition-all flex items-center justify-between gap-3 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">A</div>
-                                    <div>
-                                        <h3 class="font-bold text-slate-900 text-sm group-hover:text-purple-700">Apna Employer</h3>
-                                        <p class="text-xs text-slate-500">Open employer panel & copy criteria</p>
-                                    </div>
-                                </div>
-                                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-purple-600 group-hover:text-white text-slate-500 flex items-center justify-center transition shrink-0">
-                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
-                                </span>
-                            </button>
-
-                            <!-- Card 4: Google X-Ray Resume Search -->
-                            <button type="button" onclick="launchGoogleXRay()" class="group w-full text-left p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/50 hover:border-indigo-500 hover:bg-indigo-50 transition-all flex items-center justify-between gap-3 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
-                                        <i class="fa-brands fa-google"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-bold text-indigo-950 text-sm flex items-center gap-1.5">
-                                            Google X-Ray Resume Search
-                                            <span class="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-md font-semibold">FREE CVs</span>
-                                        </h3>
-                                        <p class="text-xs text-indigo-700/80">Find public PDF resumes & LinkedIn profiles</p>
-                                    </div>
-                                </div>
-                                <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center transition shrink-0">
-                                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
-                                </span>
-                            </button>
-                        </div>
-
-                        <!-- Generated X-Ray Boolean Query Preview -->
-                        <div class="mt-4 pt-4 border-t border-slate-100">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-code text-indigo-500"></i> Generated X-Ray Boolean Query
-                                </span>
-                                <button type="button" onclick="copyXRayQuery()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg transition">
-                                    <i class="fa-regular fa-copy"></i> Copy Query
-                                </button>
-                            </div>
-                            <div id="xrayQueryPreview" class="bg-slate-900 text-emerald-300 font-mono text-[11px] p-3 rounded-xl overflow-x-auto leading-relaxed break-words select-all">
-                                <!-- Populated dynamically -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================== -->
-        <!-- SECTION 2: AI BULK RESUME SCREENER & SHORTLIST TABLE                -->
-        <!-- =================================================================== -->
-        <section id="sectionScreener" class="hidden space-y-6">
-
-            <!-- Upload & Quick Actions Panel -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-file-arrow-up text-indigo-600"></i>
-                            AI Bulk Resume Screener
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">WorkIndia, Job Hai, ya Apna se downloaded PDF/DOCX resumes ek saath upload karo. Gemini AI sabki details extract karke score dega.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-                            <label for="defaultUploadPortal" class="text-xs font-semibold text-slate-600">Source:</label>
-                            <select id="defaultUploadPortal" class="bg-transparent text-xs font-bold text-indigo-900 focus:outline-none">
-                                <option value="Uploaded CV">Uploaded CV</option>
-                                <option value="WorkIndia">WorkIndia</option>
-                                <option value="Job Hai">Job Hai</option>
-                                <option value="Apna">Apna</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <button type="button" onclick="openPasteModal()" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
-                            <i class="fa-regular fa-clipboard"></i> Paste Profile Text
-                        </button>
-                        <button type="button" onclick="loadSampleCVs()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-flask"></i> Load 3 Sample CVs
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Drag & Drop Zone -->
-                <div id="dropZone" class="border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/30 hover:bg-indigo-50/60 rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer">
-                    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt" class="hidden">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-3 shadow-sm">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
-                    <p class="text-sm sm:text-base font-bold text-slate-800">Drop multiple CVs here or <span class="text-indigo-600 underline">Browse Files</span></p>
-                    <p class="text-xs text-slate-500 mt-1">Supports <strong>PDF (.pdf)</strong>, <strong>Word (.docx)</strong>, and <strong>Text (.txt)</strong> • Bulk upload supported</p>
-                </div>
-
-                <!-- AI Processing Progress Bar -->
-                <div id="progressContainer" class="hidden mt-4 bg-slate-900 text-white rounded-xl p-4 shadow-md">
-                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
-                        <span id="progressStatusText" class="font-medium flex items-center gap-2">
-                            <i class="fa-solid fa-spinner fa-spin text-emerald-400"></i>
-                            Analyzing resumes with Gemini AI...
-                        </span>
-                        <span id="progressPercentText" class="font-bold text-emerald-400">0%</span>
-                    </div>
-                    <div class="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
-                        <div id="progressBarFill" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- KPI Summary Bar -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg shrink-0">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Total Screened</p>
-                        <p id="kpiTotal" class="text-2xl font-extrabold text-slate-900">0</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Strong Matches (80%+)</p>
-                        <p id="kpiStrong" class="text-2xl font-extrabold text-emerald-600">0</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
-                        <i class="fa-solid fa-user-check"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Shortlisted</p>
-                        <p id="kpiShortlisted" class="text-2xl font-extrabold text-amber-600">0</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0">
-                        <i class="fa-solid fa-map-location-dot"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Unique Cities</p>
-                        <p id="kpiCities" class="text-2xl font-extrabold text-sky-600">0</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Filter Bar & Export Controls -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 space-y-3">
-                    <!-- Top Row: Filters -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-                        <div class="lg:col-span-4 relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                            <input type="text" id="searchFilterInput" oninput="renderCandidatesTable()" placeholder="Search name, skill, city, role..." class="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                        <div class="lg:col-span-2">
-                            <select id="scoreFilterSelect" onchange="renderCandidatesTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="0">All Scores</option>
-                                <option value="80">80%+ (Strong)</option>
-                                <option value="60">60%+ (Good)</option>
-                            </select>
-                        </div>
-                        <div class="lg:col-span-3">
-                            <select id="statusFilterSelect" onchange="renderCandidatesTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="All">All Statuses</option>
-                                <option value="New">New</option>
-                                <option value="Shortlisted">Shortlisted</option>
-                                <option value="Called">Called</option>
-                                <option value="Interview Scheduled">Interview Scheduled</option>
-                                <option value="On Hold">On Hold</option>
-                                <option value="Rejected">Rejected</option>
-                            </select>
-                        </div>
-                        <div class="lg:col-span-3">
-                            <select id="sortSelect" onchange="renderCandidatesTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="scoreDesc">Sort: Match Score (High to Low)</option>
-                                <option value="scoreAsc">Sort: Match Score (Low to High)</option>
-                                <option value="newest">Sort: Recently Added</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Row: Export & Clear Controls -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                        <p id="tableCountInfo" class="text-xs font-medium text-slate-500">Showing 0 candidates</p>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="exportToExcel()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-excel"></i> Export Excel (.xlsx)
-                            </button>
-                            <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-csv"></i> Export CSV
-                            </button>
-                            <button type="button" onclick="openClearConfirmModal()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-trash-can"></i> Clear All
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Candidates Data Table -->
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[960px]">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
-                                <th class="py-3.5 px-4 font-semibold">Candidate & Contact</th>
-                                <th class="py-3.5 px-4 font-semibold">Designation & Qualification</th>
-                                <th class="py-3.5 px-4 font-semibold">Exp</th>
-                                <th class="py-3.5 px-4 font-semibold">Location & Maps</th>
-                                <th class="py-3.5 px-4 font-semibold">Key Skills</th>
-                                <th class="py-3.5 px-4 font-semibold text-center">AI Match</th>
-                                <th class="py-3.5 px-4 font-semibold">Status</th>
-                                <th class="py-3.5 px-4 font-semibold text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="candidatesTableBody" class="divide-y divide-slate-100 text-sm">
-                            <!-- Rendered dynamically -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Empty State -->
-                <div id="emptyTableState" class="py-14 px-6 text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-3">
-                        <i class="fa-regular fa-folder-open"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-800">No Candidates Screened Yet</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                        Upar PDF/DOCX resumes drop karo, profile text paste karo, ya test karne ke liye <strong>"Load 3 Sample CVs"</strong> par click karo.
-                    </p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- =================================================================== -->
-    <!-- MODAL 1: PASTE PROFILE TEXT (WorkIndia / Job Hai / Apna)            -->
-    <!-- =================================================================== -->
-    <div id="pasteModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
-            <div class="px-6 py-4 bg-indigo-950 text-white flex items-center justify-between">
-                <h3 class="font-bold text-base flex items-center gap-2">
-                    <i class="fa-regular fa-clipboard text-emerald-400"></i>
-                    Paste Candidate Profile Text
-                </h3>
-                <button type="button" onclick="closePasteModal()" class="text-indigo-200 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4 overflow-y-auto">
-                <p class="text-xs sm:text-sm text-slate-600">
-                    WorkIndia, Job Hai, ya Apna ke recruiter page se candidate ka profile text copy karke yahan paste kar do. Gemini AI usse structured table row bana dega.
-                </p>
-                <div>
-                    <label for="pasteSourceSelect" class="block text-xs font-semibold text-slate-700 mb-1">Source Portal</label>
-                    <select id="pasteSourceSelect" class="w-full sm:w-56 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="WorkIndia">WorkIndia</option>
-                        <option value="Job Hai">Job Hai</option>
-                        <option value="Apna">Apna</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="pasteTextArea" class="block text-xs font-semibold text-slate-700 mb-1">Candidate Resume / Profile Text</label>
-                    <textarea id="pasteTextArea" rows="9" placeholder="Paste candidate name, phone, email, experience, city, skills, education here..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-                </div>
-            </div>
-            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
-                <button type="button" onclick="closePasteModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-800 rounded-xl">Cancel</button>
-                <button type="button" onclick="processPastedProfile()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI
-                </button>
-            </div>
+    <div class="input-wrapper">
+      <div class="input-controls-bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="toggle-pill active" id="webSearchToggle" onclick="toggleWebSearch()" title="Live Google Search Grounding (Works automatically with Gemini)">
+            <span>&#127760;</span>
+            <span id="webSearchLabel">Live Web Search: ON</span>
+          </button>
         </div>
-    </div>
-
-    <!-- =================================================================== -->
-    <!-- MODAL 2: CANDIDATE DETAILS & RESUME VIEWER                          -->
-    <!-- =================================================================== -->
-    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full overflow-hidden flex flex-col max-h-[92vh]">
-            <!-- Modal Header -->
-            <div class="px-5 sm:px-6 py-4 bg-indigo-950 text-white flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <h3 id="modalCandName" class="font-bold text-lg truncate">Candidate Name</h3>
-                    <p id="modalCandSubtitle" class="text-xs text-indigo-200 truncate">Designation • Location</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <span id="modalMatchBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white">90% Match</span>
-                    <button type="button" onclick="closeDetailModal()" class="text-indigo-200 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Modal Body (2-Column Split on Desktop) -->
-            <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-                <!-- Left: AI Analysis, Contacts & Recruiter Notes -->
-                <div class="lg:col-span-5 p-5 space-y-4 bg-slate-50/50">
-                    <!-- Quick Action Buttons -->
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" id="modalWhatsappBtn" class="flex-1 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
-                            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
-                        </button>
-                        <button type="button" id="modalMapsBtn" class="flex-1 px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
-                            <i class="fa-solid fa-map-location-dot"></i> Google Maps
-                        </button>
-                    </div>
-
-                    <!-- AI Match Reason Box -->
-                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-indigo-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                            <i class="fa-solid fa-robot text-indigo-600"></i> AI Screening Summary
-                        </p>
-                        <p id="modalMatchReason" class="text-xs sm:text-sm text-indigo-950 leading-relaxed"></p>
-                    </div>
-
-                    <!-- Contact & Basic Info -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-500">Phone:</span>
-                            <div class="flex items-center gap-2 font-semibold text-slate-800">
-                                <span id="modalPhone">-</span>
-                                <button type="button" id="modalCopyPhoneBtn" class="text-indigo-600 hover:text-indigo-800" title="Copy Phone">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-500">Email:</span>
-                            <span id="modalEmail" class="font-medium text-slate-800 truncate">-</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-500">Experience:</span>
-                            <span id="modalExp" class="font-semibold text-slate-800">-</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-500">Qualification:</span>
-                            <span id="modalQual" class="font-medium text-slate-800 text-right">-</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
-                            <span class="text-slate-500">Source Portal:</span>
-                            <select id="modalSourceSelect" onchange="updateModalSource()" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800 bg-white">
-                                <option value="Uploaded CV">Uploaded CV</option>
-                                <option value="WorkIndia">WorkIndia</option>
-                                <option value="Job Hai">Job Hai</option>
-                                <option value="Apna">Apna</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Skills -->
-                    <div>
-                        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Extracted Skills</p>
-                        <div id="modalSkillsList" class="flex flex-wrap gap-1.5"></div>
-                    </div>
-
-                    <!-- Editable Recruiter Notes -->
-                    <div>
-                        <label for="modalNotesInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Recruiter Notes</label>
-                        <textarea id="modalNotesInput" rows="3" oninput="saveModalNotes()" placeholder="Add call feedback, expected CTC, notice period..." class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"></textarea>
-                    </div>
-                </div>
-
-                <!-- Right: Resume Preview (Embedded PDF or Extracted Text) -->
-                <div class="lg:col-span-7 p-5 flex flex-col bg-white min-h-[380px]">
-                    <div class="flex items-center justify-between mb-3">
-                        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-regular fa-file-lines text-indigo-600"></i>
-                            <span id="modalResumeTitle">Resume Preview</span>
-                        </p>
-                        <a id="modalOpenPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-semibold text-indigo-600 hover:underline flex items-center gap-1">
-                            Open PDF in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                    <!-- PDF Iframe Viewer -->
-                    <iframe id="modalPdfIframe" class="hidden w-full flex-1 min-h-[420px] rounded-xl border border-slate-200 bg-slate-100"></iframe>
-                    <!-- Fallback Text Viewer (DOCX / Pasted / Sample) -->
-                    <pre id="modalResumeText" class="hidden w-full flex-1 max-h-[460px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 whitespace-pre-wrap font-mono leading-relaxed"></pre>
-                </div>
-            </div>
+        <div style="font-size:11.5px;color:var(--text-secondary);" id="modeHelperText">
+          Auto-detects your language &amp; solves any subject
         </div>
-    </div>
+      </div>
 
-    <!-- =================================================================== -->
-    <!-- MODAL 3: CUSTOM CONFIRMATION MODAL (Clear All)                      -->
-    <!-- =================================================================== -->
-    <div id="clearConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
-            <div class="w-12 h-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <div>
-                <h3 class="text-base font-bold text-slate-900">Clear All Candidates?</h3>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">Ye action saare screened candidates ko table se remove kar dega. Ensure kar lo ki tumne Excel export kar liya hai.</p>
-            </div>
-            <div class="flex items-center justify-center gap-2 pt-2">
-                <button type="button" onclick="closeClearConfirmModal()" class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">Cancel</button>
-                <button type="button" onclick="confirmClearAll()" class="flex-1 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">Yes, Clear All</button>
-            </div>
+      <div class="attachment-preview" id="attachmentPreview">
+        <span id="attachmentName"></span>
+        <button onclick="clearAttachment()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:700;font-size:16px;">&times;</button>
+      </div>
+
+      <div class="input-box">
+        <input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.csv,.json,.md,.xml,.html,.js,.py,.css" onchange="handleFileUpload(event)" />
+        <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, or Code/Text file">&#128206;</button>
+        <button class="icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input">&#127908;</button>
+        <textarea
+          id="userInput"
+          rows="1"
+          placeholder="Ask AS AI anything — Science, Coding, Tax, Law, Maths, GK..."
+          oninput="autoResize(this)"
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">&#10148;</button>
+      </div>
+      <div class="disclaimer">AS AI &bull; Universal Knowledge Engine. Verify critical legal, medical, or financial decisions.</div>
+    </div>
+  </main>
+
+  <!-- Advanced Multi-Engine Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h2>AS AI — Engine &amp; Auto-Fix Settings</h2>
+      <p class="modal-sub">
+        Koi bhi AI engine choose karein. <b>Free Mode (No API Key)</b> bina key ke chalta hai, aur <b>Google Gemini</b> me Live Google Search + Auto-Model Discovery built-in hai (expired model errors ab kabhi nahi aayenge).
+      </p>
+
+      <div class="field">
+        <label for="providerSelect">Select AI Provider</label>
+        <select id="providerSelect" onchange="onProviderChange()">
+          <option value="puter">Free Instant AI — No API Key Needed (GPT / Gemini / Claude)</option>
+          <option value="gemini">Google Gemini API (Best + Live Google Search + Auto-Models)</option>
+          <option value="groq">Groq API (Free Tier — Ultra-Fast Llama / DeepSeek / Qwen)</option>
+          <option value="openai">OpenAI API (Official ChatGPT — GPT-4o / GPT-4.1)</option>
+          <option value="openrouter">OpenRouter API (100+ AI Models &amp; Free Models)</option>
+          <option value="custom">Custom OpenAI-Compatible API (Future-Proof)</option>
+        </select>
+      </div>
+
+      <div class="field" id="customUrlGroup" style="display:none;">
+        <label for="customUrlInput">Custom Endpoint URL</label>
+        <input type="text" id="customUrlInput" placeholder="https://api.example.com/v1/chat/completions" />
+      </div>
+
+      <div class="field" id="apiKeyGroup">
+        <label for="apiKeyInput" id="apiKeyLabel">API Key</label>
+        <div class="row-flex">
+          <input type="password" id="apiKeyInput" placeholder="Paste your API key here..." />
+          <button type="button" class="btn-secondary" onclick="toggleKeyVisibility()">Show</button>
         </div>
+        <div class="field-hint" id="apiKeyHint">Key stays 100% inside your own browser (localStorage).</div>
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">Model Selection</label>
+        <div class="row-flex">
+          <select id="modelSelect" style="flex:1;"></select>
+          <button type="button" class="btn-accent" id="fetchModelsBtn" onclick="discoverLiveModels()" style="display:none;">Auto-Fetch</button>
+        </div>
+        <input type="text" id="customModelInput" placeholder="Or type any exact model name (optional)" style="margin-top:8px;" />
+        <div class="field-hint" id="modelHint">Auto-Fallback is enabled: if one model is busy or deprecated, AS AI switches automatically.</div>
+      </div>
+
+      <div class="test-box" id="testBox"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-accent" onclick="testAndAutoFix()">&#9889; Test &amp; Auto-Fix</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" onclick="closeSettings()">Cancel</button>
+          <button type="button" class="btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- =================================================================== -->
-    <!-- TOAST NOTIFICATION CONTAINER                                        -->
-    <!-- =================================================================== -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+  <script>
+    // =========================================================
+    // 1. UNIVERSAL MASTER SYSTEM PROMPT (AS AI IDENTITY)
+    // =========================================================
+    const DEVICE_LANG = (navigator.languages && navigator.languages[0]) || navigator.language || "en-IN";
 
-    <!-- =================================================================== -->
-    <!-- APPLICATION JAVASCRIPT                                              -->
-    <!-- =================================================================== -->
-    <script>
-        // Configure PDF.js worker
-        if (window.pdfjsLib) {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const AS_AI_SYSTEM_PROMPT = `You are AS AI, an advanced, all-knowing universal AI assistant.
+
+IDENTITY & RULES:
+- Your name is strictly "AS AI". Never claim to be ChatGPT, Gemini, OpenAI, Google, or any other brand.
+- Always reply in the exact language and script the user uses (e.g., Romanized Hindi/Hinglish -> natural Romanized Hindi; Devanagari Hindi -> Devanagari Hindi; Bengali -> Bengali; English -> clear English). If unclear, match device locale (${DEVICE_LANG}).
+- Be direct, warm, practical, and deeply knowledgeable. Start directly with the answer—no robotic filler or lecturing.
+
+UNIVERSAL SUBJECT MASTERY:
+- You are a world-class expert across EVERY domain:
+  1. Science, Physics, Chemistry, Biology, Space & Medicine concepts.
+  2. Mathematics, Statistics, Reasoning & Competitive Exams (JEE, NEET, UPSC, SSC, CAT, CA/CS/CMA).
+  3. Computer Science, Coding (HTML, CSS, JS, Python, SQL, Excel, Tally, AI/ML) & Troubleshooting.
+  4. Commerce, Accounting (AS, Ind AS, IFRS), Direct Tax (Income Tax), Indirect Tax (GST), Auditing, Finance, Stock Market & Economics.
+  5. Law, Constitution, Corporate Governance & Business Strategy.
+  6. History, Geography, Polity, Current Affairs, World Knowledge, Languages & Creative Writing.
+
+REASONING FRAMEWORK:
+- Explain complex topics using first principles (What, Why, When, How) with crisp examples, tables, or step-by-step math/code whenever helpful.
+- When live web/search info is available, synthesize the latest facts accurately. If something is uncertain or time-sensitive without web search, state it clearly rather than guessing.`;
+
+    // =========================================================
+    // 2. PROVIDER CONFIGS & DEFAULT MODELS
+    // =========================================================
+    const PROVIDERS = {
+      puter: {
+        name: "Free Instant AI (No Key)",
+        needsKey: false,
+        hint: "No API key needed! First message may open a free Puter sign-in popup once.",
+        models: [
+          { id: "gpt-4o-mini", label: "GPT-4o Mini (Fast & Smart — Free)" },
+          { id: "gpt-4o", label: "GPT-4o (Deep Reasoning — Free)" },
+          { id: "google/gemini-2.5-flash", label: "Gemini Flash (Free Cloud)" },
+          { id: "claude-3-5-sonnet", label: "Claude Sonnet (Writing & Code — Free)" }
+        ]
+      },
+      gemini: {
+        name: "Google Gemini",
+        needsKey: true,
+        keyPlaceholder: "AIzaSy...",
+        hint: "Free key milta hai aistudio.google.com se. Click 'Auto-Fetch' ya 'Test & Auto-Fix' to load latest live models automatically.",
+        models: [
+          { id: "auto", label: "Auto-Select Best Live Model (Recommended)" }
+        ]
+      },
+      groq: {
+        name: "Groq (Ultra-Fast)",
+        needsKey: true,
+        endpoint: "https://api.groq.com/openai/v1/chat/completions",
+        keyPlaceholder: "gsk_...",
+        hint: "Free API key milta hai console.groq.com se. Super fast replies.",
+        models: [
+          { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B Versatile (Best Free)" },
+          { id: "llama-3.1-8b-instant", label: "Llama 3.1 8B Instant (Fastest)" },
+          { id: "deepseek-r1-distill-llama-70b", label: "DeepSeek R1 70B (Reasoning)" },
+          { id: "qwen-qwq-32b", label: "Qwen QwQ 32B" }
+        ]
+      },
+      openai: {
+        name: "OpenAI (ChatGPT)",
+        needsKey: true,
+        endpoint: "https://api.openai.com/v1/chat/completions",
+        keyPlaceholder: "sk-...",
+        hint: "Official OpenAI API key from platform.openai.com.",
+        models: [
+          { id: "gpt-4o-mini", label: "GPT-4o Mini (Fast & Affordable)" },
+          { id: "gpt-4o", label: "GPT-4o (Flagship)" },
+          { id: "gpt-4.1-mini", label: "GPT-4.1 Mini" },
+          { id: "gpt-4.1", label: "GPT-4.1" }
+        ]
+      },
+      openrouter: {
+        name: "OpenRouter (100+ Models)",
+        needsKey: true,
+        endpoint: "https://openrouter.ai/api/v1/chat/completions",
+        keyPlaceholder: "sk-or-v1-...",
+        hint: "One key from openrouter.ai gives access to free & paid models worldwide.",
+        models: [
+          { id: "openrouter/auto", label: "Auto Router (Best Available)" },
+          { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B (Free)" },
+          { id: "deepseek/deepseek-chat-v3-0324:free", label: "DeepSeek V3 (Free)" },
+          { id: "google/gemini-2.0-flash-exp:free", label: "Gemini Flash (Free)" },
+          { id: "openai/gpt-4o-mini", label: "GPT-4o Mini" }
+        ]
+      },
+      custom: {
+        name: "Custom API",
+        needsKey: true,
+        keyPlaceholder: "Your API Key",
+        hint: "Works with any OpenAI-compatible API server (Ollama, Together, Mistral, Perplexity, etc.).",
+        models: [
+          { id: "custom-model", label: "Type model name below" }
+        ]
+      }
+    };
+
+    // =========================================================
+    // 3. STATE & STORAGE
+    // =========================================================
+    let config = JSON.parse(localStorage.getItem("as_ai_v3_config") || "null") || {
+      provider: "puter",
+      keys: { gemini: localStorage.getItem("as_ai_api_key") || "", groq: "", openai: "", openrouter: "", custom: "" },
+      models: { puter: "gpt-4o-mini", gemini: "auto", groq: "llama-3.3-70b-versatile", openai: "gpt-4o-mini", openrouter: "openrouter/auto", custom: "" },
+      discoveredGeminiModels: [],
+      customUrl: "",
+      webSearch: true
+    };
+
+    // If user already had a saved Gemini key from old version, default to Gemini if desired or keep easy switch
+    if (!localStorage.getItem("as_ai_v3_config") && config.keys.gemini) {
+      config.provider = "gemini";
+    }
+
+    let chats = JSON.parse(localStorage.getItem("as_ai_v3_chats") || "[]");
+    let currentChatId = null;
+    let isGenerating = false;
+    let currentAttachment = null;
+    let recognition = null;
+    let isListening = false;
+    let speakingBtn = null;
+
+    const chatInner = document.getElementById("chatInner");
+    const chatContainer = document.getElementById("chatContainer");
+    const chatHistoryEl = document.getElementById("chatHistory");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function saveConfig() {
+      localStorage.setItem("as_ai_v3_config", JSON.stringify(config));
+    }
+
+    function saveChats() {
+      localStorage.setItem("as_ai_v3_chats", JSON.stringify(chats));
+    }
+
+    // =========================================================
+    // 4. INITIALIZATION & UI UPDATES
+    // =========================================================
+    function init() {
+      if (localStorage.getItem("as_ai_theme") === "light") {
+        document.body.classList.add("light-mode");
+        document.getElementById("themeBtn").innerText = "Dark";
+      }
+      updateEngineUI();
+      updateWebSearchUI();
+      renderHistory();
+      renderChat();
+    }
+
+    function updateEngineUI() {
+      const p = PROVIDERS[config.provider] || PROVIDERS.puter;
+      const activeKey = (config.keys[config.provider] || "").trim();
+      const ready = !p.needsKey || activeKey.length > 5;
+      const activeModel = config.models[config.provider] || "auto";
+
+      document.getElementById("statusDot").classList.toggle("live", ready);
+      document.getElementById("topDot").classList.toggle("live", ready);
+      document.getElementById("statusText").innerText = ready ? "Live" : "Add Key";
+
+      let label = p.name;
+      if (config.provider === "gemini" && activeModel !== "auto") {
+        label = `Gemini (${activeModel})`;
+      } else if (config.provider === "puter") {
+        label = `Free AI (${activeModel})`;
+      }
+      document.getElementById("engineBadgeText").innerText = label;
+
+      const helper = document.getElementById("modeHelperText");
+      if (config.provider === "gemini") {
+        helper.innerText = config.webSearch ? "Live Google Search Grounding active" : "Gemini Auto-Model Engine active";
+      } else if (config.provider === "puter") {
+        helper.innerText = "Zero-API-Key Free Cloud Mode active";
+      } else {
+        helper.innerText = `${p.name} engine active`;
+      }
+    }
+
+    function updateWebSearchUI() {
+      const btn = document.getElementById("webSearchToggle");
+      const label = document.getElementById("webSearchLabel");
+      btn.classList.toggle("active", !!config.webSearch);
+      label.innerText = config.webSearch ? "Live Web Search: ON" : "Live Web Search: OFF";
+    }
+
+    function toggleWebSearch() {
+      config.webSearch = !config.webSearch;
+      saveConfig();
+      updateWebSearchUI();
+      updateEngineUI();
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("as_ai_theme", isLight ? "light" : "dark");
+      document.getElementById("themeBtn").innerText = isLight ? "Dark" : "Light";
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("open", open);
+      document.getElementById("sidebarBackdrop").classList.toggle("open", open);
+    }
+
+    function autoResize(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 150) + "px";
+    }
+
+    function handleKey(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function quickPrompt(text) {
+      userInput.value = text;
+      autoResize(userInput);
+      sendMessage();
+    }
+
+    // =========================================================
+    // 5. CHAT HISTORY & RENDERING
+    // =========================================================
+    function startNewChat() {
+      currentChatId = null;
+      clearAttachment();
+      renderHistory();
+      renderChat();
+      toggleSidebar(false);
+      userInput.focus();
+    }
+
+    function selectChat(id) {
+      currentChatId = id;
+      renderHistory();
+      renderChat();
+      toggleSidebar(false);
+    }
+
+    function deleteChat(e, id) {
+      e.stopPropagation();
+      chats = chats.filter(c => c.id !== id);
+      if (currentChatId === id) currentChatId = null;
+      saveChats();
+      renderHistory();
+      renderChat();
+    }
+
+    function renderHistory() {
+      const q = (document.getElementById("searchHistory").value || "").toLowerCase();
+      chatHistoryEl.innerHTML = "";
+      chats
+        .filter(c => c.title.toLowerCase().includes(q))
+        .forEach(chat => {
+          const div = document.createElement("div");
+          div.className = "history-item" + (chat.id === currentChatId ? " active" : "");
+          div.onclick = () => selectChat(chat.id);
+          div.innerHTML = `
+            <span class="history-title">${escapeHtml(chat.title)}</span>
+            <button class="delete-chat" onclick="deleteChat(event, '${chat.id}')" title="Delete">&times;</button>
+          `;
+          chatHistoryEl.appendChild(div);
+        });
+    }
+
+    function renderChat() {
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat || chat.messages.length === 0) {
+        chatInner.innerHTML = `
+          <div class="welcome">
+            <div class="welcome-logo">AS</div>
+            <h1>AS AI — Har Subject Ka Master</h1>
+            <p>Kisi bhi subject, coding, science, maths, finance, law, ya current news ke baare me puchho — kisi bhi language me.</p>
+            <div class="quick-grid">
+              <div class="quick-card" onclick="quickPrompt('Aaj ki top global aur India tech & business news summarize karo')">
+                <strong>&#127760; Live Current Affairs</strong>
+                <span>Latest updates search karke samjhao</span>
+              </div>
+              <div class="quick-card" onclick="quickPrompt('Quantum computing ko bilkul simple Hindi-English me example ke sath samjhao')">
+                <strong>&#128300; Science &amp; Tech</strong>
+                <span>Complex topics ko aasan bhasha me</span>
+              </div>
+              <div class="quick-card" onclick="quickPrompt('GST Input Tax Credit (Section 16) ke conditions aur blocked credits table me batao')">
+                <strong>&#128202; Commerce, Tax &amp; Law</strong>
+                <span>Accounting, GST, Income Tax, Law</span>
+              </div>
+              <div class="quick-card" onclick="quickPrompt('Excel me XLOOKUP aur INDEX-MATCH ka practical difference example ke sath batao')">
+                <strong>&#128187; Coding &amp; Productivity</strong>
+                <span>HTML, Python, Excel, Tally formulas</span>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      chatInner.innerHTML = "";
+      chat.messages.forEach((msg, index) => appendMessageDOM(msg, index));
+      scrollToBottom();
+    }
+
+    function appendMessageDOM(msg, index) {
+      const row = document.createElement("div");
+      row.className = "message-row " + msg.role;
+
+      if (msg.role === "user") {
+        const fileTag = msg.attachmentName
+          ? `<div style="font-size:12px;opacity:0.85;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
+          : "";
+        row.innerHTML = `<div class="bubble">${fileTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
+      } else {
+        let sourcesHtml = "";
+        if (msg.sources && msg.sources.length > 0) {
+          const chips = msg.sources
+            .slice(0, 6)
+            .map(s => `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title)}">&#128279; ${escapeHtml(s.title)}</a>`)
+            .join("");
+          sourcesHtml = `<div class="sources-box"><span class="sources-label">Sources:</span>${chips}</div>`;
         }
 
-        // =================================================================
-        // 1. APPLICATION STATE & PRESETS
-        // =================================================================
-        const PRESET_DESIGNATIONS = [
-            "Accountant",
-            "Internal Auditor",
-            "MBA Finance",
-            "Accounts Executive",
-            "GST & Tally Executive",
-            "Tax Consultant"
-        ];
+        const metaHtml = msg.meta ? `<div class="meta-note">${escapeHtml(msg.meta)}</div>` : "";
+        const googleLink = `https://www.google.com/search?q=${encodeURIComponent((chats.find(c => c.id === currentChatId)?.messages[index - 1]?.text || "").slice(0, 140))}`;
 
-        const STATUS_OPTIONS = [
-            "New",
-            "Shortlisted",
-            "Called",
-            "Interview Scheduled",
-            "On Hold",
-            "Rejected"
-        ];
+        row.innerHTML = `
+          <div class="avatar ai">AS</div>
+          <div class="bubble">
+            <div class="msg-content">${formatMarkdown(msg.text)}</div>
+            ${sourcesHtml}
+            ${metaHtml}
+            <div class="msg-actions">
+              <button class="msg-btn" onclick="copyMessage(this, ${index})">Copy</button>
+              <button class="msg-btn" onclick="speakMessage(this, ${index})">Listen</button>
+              <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
+              <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Google &#8599;</a>
+            </div>
+          </div>
+        `;
+      }
+      chatInner.appendChild(row);
+    }
 
-        const STORAGE_KEY_CRITERIA = 'talentpulse_criteria_v1';
-        const STORAGE_KEY_CANDIDATES = 'talentpulse_candidates_v1';
+    function showTyping(statusText = "Thinking...") {
+      removeTyping();
+      const row = document.createElement("div");
+      row.className = "message-row ai";
+      row.id = "typingIndicator";
+      row.innerHTML = `
+        <div class="avatar ai">AS</div>
+        <div class="bubble">
+          <div class="typing">
+            <span></span><span></span><span></span>
+            <span class="typing-status" id="typingStatusText">${escapeHtml(statusText)}</span>
+          </div>
+        </div>
+      `;
+      chatInner.appendChild(row);
+      scrollToBottom();
+    }
 
-        let state = {
-            activeTab: 'launcher',
-            criteria: {
-                designations: ["Accountant", "Internal Auditor", "MBA Finance"],
-                panIndia: true,
-                location: "Kolkata",
-                minExperience: "2+ Years",
-                skills: "Tally Prime, GST, TDS, Internal Audit, Excel, Balance Sheet"
-            },
-            candidates: [],
-            activeModalCandidateId: null,
-            isProcessing: false
+    function updateTypingStatus(text) {
+      const el = document.getElementById("typingStatusText");
+      if (el) el.innerText = text;
+    }
+
+    function removeTyping() {
+      const el = document.getElementById("typingIndicator");
+      if (el) el.remove();
+    }
+
+    function scrollToBottom() {
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    // =========================================================
+    // 6. FILE ATTACHMENT (IMAGE, PDF, TEXT/CODE)
+    // =========================================================
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (file.type.startsWith("image/") || file.type === "application/pdf") {
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentAttachment = {
+            name: file.name,
+            kind: file.type === "application/pdf" ? "pdf" : "image",
+            mimeType: file.type,
+            dataUrl: reader.result,
+            base64: reader.result.split(",")[1]
+          };
+          document.getElementById("attachmentName").innerText = file.name;
+          document.getElementById("attachmentPreview").classList.add("active");
+        };
+        reader.readAsDataURL(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentAttachment = {
+            name: file.name,
+            kind: "text",
+            content: String(reader.result).slice(0, 40000)
+          };
+          document.getElementById("attachmentName").innerText = file.name;
+          document.getElementById("attachmentPreview").classList.add("active");
+        };
+        reader.readAsText(file);
+      }
+      event.target.value = "";
+    }
+
+    function clearAttachment() {
+      currentAttachment = null;
+      document.getElementById("attachmentPreview").classList.remove("active");
+    }
+
+    // =========================================================
+    // 7. VOICE INPUT & READ ALOUD
+    // =========================================================
+    function toggleVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("Voice input is supported in Chrome / Edge browsers.");
+        return;
+      }
+      const btn = document.getElementById("micBtn");
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = DEVICE_LANG;
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        isListening = true;
+        btn.classList.add("recording");
+      };
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        userInput.value = (userInput.value ? userInput.value + " " : "") + transcript;
+        autoResize(userInput);
+      };
+      recognition.onend = () => {
+        isListening = false;
+        btn.classList.remove("recording");
+      };
+      recognition.onerror = () => {
+        isListening = false;
+        btn.classList.remove("recording");
+      };
+      recognition.start();
+    }
+
+    function speakMessage(btn, index) {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (speakingBtn) speakingBtn.innerText = "Listen";
+        if (speakingBtn === btn) {
+          speakingBtn = null;
+          return;
+        }
+      }
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat || !chat.messages[index]) return;
+      const cleanText = chat.messages[index].text.replace(/[#*`_~>-]/g, " ");
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = DEVICE_LANG;
+      speakingBtn = btn;
+      btn.innerText = "Stop";
+      utter.onend = () => {
+        btn.innerText = "Listen";
+        speakingBtn = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================
+    // 8. CORE AI ROUTER + PERMANENT AUTO-FALLBACK ENGINE
+    // =========================================================
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if ((!text && !currentAttachment) || isGenerating) return;
+
+      let chat = chats.find(c => c.id === currentChatId);
+      if (!chat) {
+        const titleBase = text || currentAttachment?.name || "New Chat";
+        chat = {
+          id: "chat_" + Date.now(),
+          title: titleBase.slice(0, 36) + (titleBase.length > 36 ? "..." : ""),
+          messages: []
+        };
+        chats.unshift(chat);
+        currentChatId = chat.id;
+      }
+
+      const userMsg = {
+        role: "user",
+        text: text || "Analyze the attached file in detail.",
+        attachmentName: currentAttachment ? currentAttachment.name : null,
+        attachment: currentAttachment ? { ...currentAttachment } : null
+      };
+
+      chat.messages.push(userMsg);
+      userInput.value = "";
+      userInput.style.height = "auto";
+      clearAttachment();
+      saveChats();
+      renderHistory();
+      renderChat();
+
+      await executeAIReply(chat);
+    }
+
+    async function regenerateFrom(aiIndex) {
+      if (isGenerating) return;
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat) return;
+      chat.messages = chat.messages.slice(0, aiIndex);
+      saveChats();
+      renderChat();
+      await executeAIReply(chat);
+    }
+
+    async function executeAIReply(chat) {
+      isGenerating = true;
+      sendBtn.disabled = true;
+      showTyping(config.provider === "gemini" && config.webSearch ? "Searching & thinking..." : "Thinking...");
+
+      let result = { text: "", sources: [], meta: "" };
+
+      try {
+        if (config.provider === "puter") {
+          result = await callPuterFreeAI(chat.messages);
+        } else if (config.provider === "gemini") {
+          result = await callGeminiSmart(chat.messages);
+        } else {
+          result = await callOpenAICompatibleEngine(chat.messages);
+        }
+      } catch (err) {
+        result.text = `**Connection Issue:** ${err.message}\n\n**Quick Fix Options:**\n1. Top bar me **Settings** kholkar **Test & Auto-Fix** button dabao.\n2. Agar API key quota khatam hai, to provider ko **Free Instant AI (No API Key)** par switch kar do — bina key ke turant chalega.`;
+      }
+
+      removeTyping();
+      chat.messages.push({
+        role: "ai",
+        text: result.text || "No response received.",
+        sources: result.sources || [],
+        meta: result.meta || ""
+      });
+
+      // Avoid blowing up localStorage with huge base64 strings after answer is generated
+      chat.messages.forEach(m => {
+        if (m.attachment && (m.attachment.kind === "image" || m.attachment.kind === "pdf")) {
+          m.attachment = null;
+        }
+      });
+
+      saveChats();
+      renderChat();
+      isGenerating = false;
+      sendBtn.disabled = false;
+      userInput.focus();
+    }
+
+    // --- ENGINE A: FREE INSTANT AI (NO API KEY VIA PUTER.JS) ---
+    async function callPuterFreeAI(messages) {
+      if (typeof puter === "undefined" || !puter.ai) {
+        throw new Error("Free Instant AI engine load nahi ho paya (internet ya ad-blocker check karo), ya Settings me Gemini/Groq API key use karo.");
+      }
+      const model = config.models.puter || "gpt-4o-mini";
+      const formatted = [
+        { role: "system", content: AS_AI_SYSTEM_PROMPT },
+        ...messages.slice(-16).map(m => {
+          let content = m.text;
+          if (m.attachment && m.attachment.kind === "text") {
+            content = `[File: ${m.attachment.name}]\n${m.attachment.content}\n\n${content}`;
+          }
+          return { role: m.role === "user" ? "user" : "assistant", content };
+        })
+      ];
+
+      let resp;
+      try {
+        resp = await puter.ai.chat(formatted, { model });
+      } catch (e) {
+        // Fallback to default puter model if chosen model fails
+        updateTypingStatus("Switching to backup free model...");
+        resp = await puter.ai.chat(formatted);
+      }
+
+      const text = extractPuterText(resp);
+      return { text, sources: [], meta: `AS AI • Free Cloud (${model})` };
+    }
+
+    function extractPuterText(resp) {
+      if (typeof resp === "string") return resp;
+      if (resp?.message?.content) {
+        if (typeof resp.message.content === "string") return resp.message.content;
+        if (Array.isArray(resp.message.content)) {
+          return resp.message.content.map(c => c.text || "").join("\n");
+        }
+      }
+      if (resp?.text) return resp.text;
+      return String(resp);
+    }
+
+    // --- ENGINE B: GOOGLE GEMINI WITH AUTO-MODEL DISCOVERY + LIVE GOOGLE SEARCH ---
+    async function fetchLiveGeminiModels(apiKey) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || "Invalid Gemini API Key");
+      }
+      const raw = (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+        .map(m => m.name.replace(/^models\//, ""))
+        .filter(name =>
+          name.startsWith("gemini-") &&
+          !name.includes("embedding") &&
+          !name.includes("imagen") &&
+          !name.includes("tts") &&
+          !name.includes("audio") &&
+          !name.includes("robotics") &&
+          !name.includes("computer-use") &&
+          !name.includes("aqa")
+        );
+
+      // Rank newest & most reliable flash/pro models first
+      const scoreModel = (name) => {
+        let score = 0;
+        const verMatch = name.match(/gemini-(\d+)(?:\.(\d+))?/);
+        if (verMatch) {
+          score += parseInt(verMatch[1], 10) * 100 + parseInt(verMatch[2] || "0", 10) * 10;
+        }
+        if (name.includes("flash") && !name.includes("lite")) score += 25;
+        else if (name.includes("pro")) score += 18;
+        else if (name.includes("flash-lite")) score += 12;
+        if (!name.includes("exp") && !name.includes("preview")) score += 8;
+        return score;
+      };
+
+      const sorted = [...new Set(raw)].sort((a, b) => scoreModel(b) - scoreModel(a));
+      config.discoveredGeminiModels = sorted;
+      saveConfig();
+      return sorted;
+    }
+
+    async function callGeminiSmart(messages) {
+      const apiKey = (config.keys.gemini || "").trim();
+      if (!apiKey) {
+        throw new Error("Gemini API Key missing hai. Settings me key add karo ya 'Free Instant AI' select karo.");
+      }
+
+      // Auto-discover live models if we don't have them yet or user chose "auto"
+      let liveModels = config.discoveredGeminiModels || [];
+      if (liveModels.length === 0 || config.models.gemini === "auto") {
+        updateTypingStatus("Detecting best live Gemini model...");
+        liveModels = await fetchLiveGeminiModels(apiKey);
+      }
+
+      const preferred = config.models.gemini && config.models.gemini !== "auto" ? [config.models.gemini] : [];
+      const candidates = [...new Set([...preferred, ...liveModels])].slice(0, 5);
+
+      if (candidates.length === 0) {
+        throw new Error("Is API key ke liye koi active Gemini model nahi mila. Nayi key generate karo ya Free Instant AI use karo.");
+      }
+
+      const contents = messages.slice(-20).map(m => {
+        const parts = [];
+        if (m.attachment) {
+          if (m.attachment.kind === "image" || m.attachment.kind === "pdf") {
+            parts.push({
+              inlineData: {
+                mimeType: m.attachment.mimeType,
+                data: m.attachment.base64
+              }
+            });
+          } else if (m.attachment.kind === "text") {
+            parts.push({ text: `[File: ${m.attachment.name}]\n${m.attachment.content}` });
+          }
+        }
+        parts.push({ text: m.text });
+        return { role: m.role === "user" ? "user" : "model", parts };
+      });
+
+      let lastErr = null;
+
+      for (let i = 0; i < candidates.length; i++) {
+        const model = candidates[i];
+        if (i > 0) updateTypingStatus(`Auto-switching to ${model}...`);
+
+        const payload = {
+          systemInstruction: { parts: [{ text: AS_AI_SYSTEM_PROMPT }] },
+          contents
         };
 
-        // =================================================================
-        // 2. INITIALIZATION & PERSISTENCE
-        // =================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            loadPersistedState();
-            initCriteriaUI();
-            setupDragAndDrop();
-            syncCriteria();
-            renderCandidatesTable();
+        if (config.webSearch) {
+          payload.tools = [{ google_search: {} }];
+        }
 
-            // Allow pressing Enter in custom designation input
-            document.getElementById('customDesignationInput').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    addCustomDesignation();
-                }
-            });
-        });
+        try {
+          const data = await postGemini(apiKey, model, payload);
+          return parseGeminiSuccess(data, model, config.webSearch);
+        } catch (err) {
+          lastErr = err;
+          const msg = (err.message || "").toLowerCase();
 
-        function loadPersistedState() {
+          // If search tool isn't supported on this specific model, retry same model without search tool
+          if (config.webSearch && (msg.includes("google_search") || msg.includes("search") || msg.includes("tool"))) {
             try {
-                const savedCriteria = localStorage.getItem(STORAGE_KEY_CRITERIA);
-                if (savedCriteria) {
-                    const parsed = JSON.parse(savedCriteria);
-                    if (parsed && Array.isArray(parsed.designations)) {
-                        state.criteria = { ...state.criteria, ...parsed };
-                    }
-                }
-                const savedCandidates = localStorage.getItem(STORAGE_KEY_CANDIDATES);
-                if (savedCandidates) {
-                    const parsedList = JSON.parse(savedCandidates);
-                    if (Array.isArray(parsedList)) {
-                        // Blob URLs don't survive page reloads, so clear stale pdfUrl on load
-                        state.candidates = parsedList.map(c => ({ ...c, pdfUrl: null }));
-                    }
-                }
-            } catch (err) {
-                console.warn('Could not load saved state:', err);
+              delete payload.tools;
+              const data = await postGemini(apiKey, model, payload);
+              return parseGeminiSuccess(data, model, false);
+            } catch (e2) {
+              lastErr = e2;
             }
-        }
+          }
 
-        function persistState() {
+          // If key itself is invalid, stop retrying immediately
+          if (msg.includes("api key not valid") || msg.includes("invalid api key") || msg.includes("permission denied")) {
+            throw err;
+          }
+
+          // Otherwise (404 deprecated, 429 quota, 503 busy), refresh model list once and continue fallback loop
+          if (i === 0 && msg.includes("not found")) {
             try {
-                localStorage.setItem(STORAGE_KEY_CRITERIA, JSON.stringify(state.criteria));
-                // Strip transient blob URLs before saving
-                const serializableCandidates = state.candidates.map(({ pdfUrl, ...rest }) => rest);
-                localStorage.setItem(STORAGE_KEY_CANDIDATES, JSON.stringify(serializableCandidates));
-            } catch (err) {
-                // Ignore quota errors gracefully
-            }
+              const refreshed = await fetchLiveGeminiModels(apiKey);
+              refreshed.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
+            } catch (_) {}
+          }
         }
+      }
 
-        // =================================================================
-        // 3. NAVIGATION & UTILITY HELPERS
-        // =================================================================
-        function switchTab(tab) {
-            state.activeTab = tab;
-            const launcherSec = document.getElementById('sectionLauncher');
-            const screenerSec = document.getElementById('sectionScreener');
-            const btnLauncher = document.getElementById('tabBtnLauncher');
-            const btnScreener = document.getElementById('tabBtnScreener');
+      throw lastErr || new Error("Gemini models currently unavailable.");
+    }
 
-            if (tab === 'launcher') {
-                launcherSec.classList.remove('hidden');
-                screenerSec.classList.add('hidden');
-                btnLauncher.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-950 shadow-sm';
-                btnScreener.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-indigo-200 hover:text-white';
-            } else {
-                launcherSec.classList.add('hidden');
-                screenerSec.classList.remove('hidden');
-                btnScreener.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-950 shadow-sm';
-                btnLauncher.className = 'flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-indigo-200 hover:text-white';
-            }
+    async function postGemini(apiKey, model, payload) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function parseGeminiSuccess(data, model, usedSearch) {
+      const candidate = data.candidates?.[0];
+      const text = (candidate?.content?.parts || []).map(p => p.text || "").join("\n").trim();
+
+      // Extract live Google Search citations if present
+      const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+      const sources = [];
+      const seen = new Set();
+      chunks.forEach(c => {
+        if (c.web?.uri && !seen.has(c.web.uri)) {
+          seen.add(c.web.uri);
+          sources.push({
+            url: c.web.uri,
+            title: c.web.title || new URL(c.web.uri).hostname
+          });
         }
-
-        /**
-         * Copy text to clipboard reliably inside iframes using execCommand fallback.
-         */
-        function copyToClipboard(text, successMsg = 'Copied to clipboard!') {
-            try {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.top = '-9999px';
-                textarea.style.left = '-9999px';
-                document.body.appendChild(textarea);
-                textarea.focus();
-                textarea.select();
-                const successful = document.execCommand('copy');
-                document.body.removeChild(textarea);
-                if (successful) {
-                    showToast(successMsg, 'success');
-                } else {
-                    showToast('Could not copy automatically. Please copy manually.', 'warning');
-                }
-            } catch (err) {
-                showToast('Clipboard copy failed.', 'error');
-            }
-        }
-
-        /**
-         * Display a clean, non-blocking toast notification.
-         */
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-
-            const styles = {
-                success: 'bg-emerald-900 text-white border-emerald-700',
-                error: 'bg-rose-900 text-white border-rose-700',
-                warning: 'bg-amber-900 text-white border-amber-700',
-                info: 'bg-indigo-950 text-white border-indigo-800'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-rose-400',
-                warning: 'fa-triangle-exclamation text-amber-400',
-                info: 'fa-circle-info text-indigo-400'
-            };
-
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
-                <span class="leading-snug">${escapeHtml(message)}</span>
-            `;
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        // =================================================================
-        // 4. FEATURE 1: JOB CRITERIA & MULTI-PORTAL SMART LAUNCHER
-        // =================================================================
-        function initCriteriaUI() {
-            document.getElementById('panIndiaToggle').checked = state.criteria.panIndia;
-            document.getElementById('locationInput').value = state.criteria.location || '';
-            document.getElementById('minExpSelect').value = state.criteria.minExperience || 'Any';
-            document.getElementById('skillsInput').value = state.criteria.skills || '';
-
-            renderDesignationsUI();
-            handleLocationChange(false);
-        }
-
-        function renderDesignationsUI() {
-            const listEl = document.getElementById('selectedDesignationsList');
-            if (state.criteria.designations.length === 0) {
-                listEl.innerHTML = `<span class="text-xs text-slate-400 italic px-1 py-0.5">No roles selected. Click a preset below or add a custom role.</span>`;
-            } else {
-                listEl.innerHTML = state.criteria.designations.map(role => `
-                    <span class="inline-flex items-center gap-1.5 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-lg shadow-sm">
-                        ${escapeHtml(role)}
-                        <button type="button" onclick="removeDesignation('${escapeHtml(role).replace(/'/g, "\\'")}')" class="hover:text-rose-200 focus:outline-none ml-0.5" title="Remove">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </span>
-                `).join('');
-            }
-
-            // Render Preset Chips
-            const presetsEl = document.getElementById('presetDesignationChips');
-            presetsEl.innerHTML = PRESET_DESIGNATIONS.map(preset => {
-                const isSelected = state.criteria.designations.some(d => d.toLowerCase() === preset.toLowerCase());
-                return `
-                    <button type="button" onclick="togglePresetDesignation('${preset}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
-                        isSelected
-                            ? 'bg-indigo-100 text-indigo-800 border-indigo-300'
-                            : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'
-                    }">
-                        <i class="fa-solid ${isSelected ? 'fa-check text-indigo-600' : 'fa-plus text-slate-400'} mr-1"></i>${preset}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function togglePresetDesignation(role) {
-            const idx = state.criteria.designations.findIndex(d => d.toLowerCase() === role.toLowerCase());
-            if (idx >= 0) {
-                state.criteria.designations.splice(idx, 1);
-            } else {
-                state.criteria.designations.push(role);
-            }
-            renderDesignationsUI();
-            syncCriteria();
-        }
-
-        function addCustomDesignation() {
-            const input = document.getElementById('customDesignationInput');
-            const val = input.value.trim();
-            if (!val) return;
-            if (!state.criteria.designations.some(d => d.toLowerCase() === val.toLowerCase())) {
-                state.criteria.designations.push(val);
-            }
-            input.value = '';
-            renderDesignationsUI();
-            syncCriteria();
-        }
-
-        function removeDesignation(role) {
-            state.criteria.designations = state.criteria.designations.filter(d => d !== role);
-            renderDesignationsUI();
-            syncCriteria();
-        }
-
-        function handleLocationChange(triggerSync = true) {
-            const isPanIndia = document.getElementById('panIndiaToggle').checked;
-            const specificWrapper = document.getElementById('specificLocationWrapper');
-            const panNotice = document.getElementById('panIndiaNotice');
-
-            if (isPanIndia) {
-                specificWrapper.classList.add('hidden');
-                panNotice.classList.remove('hidden');
-            } else {
-                specificWrapper.classList.remove('hidden');
-                panNotice.classList.add('hidden');
-            }
-
-            if (triggerSync) syncCriteria();
-        }
-
-        function setQuickCity(city) {
-            document.getElementById('panIndiaToggle').checked = false;
-            document.getElementById('locationInput').value = city;
-            handleLocationChange(true);
-        }
-
-        function syncCriteria() {
-            state.criteria.panIndia = document.getElementById('panIndiaToggle').checked;
-            state.criteria.location = document.getElementById('locationInput').value.trim();
-            state.criteria.minExperience = document.getElementById('minExpSelect').value;
-            state.criteria.skills = document.getElementById('skillsInput').value.trim();
-
-            // Update top synced banner
-            const rolesText = state.criteria.designations.length > 0
-                ? state.criteria.designations.join(', ')
-                : 'Any Role';
-            const locText = state.criteria.panIndia
-                ? 'PAN India'
-                : (state.criteria.location || 'India');
-
-            document.getElementById('bannerDesignations').textContent = rolesText;
-            document.getElementById('bannerLocation').innerHTML = `<i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${escapeHtml(locText)}`;
-            document.getElementById('bannerExp').textContent = `Exp: ${state.criteria.minExperience}`;
-
-            // Update X-Ray query preview
-            document.getElementById('xrayQueryPreview').textContent = buildXRayQuery();
-
-            persistState();
-        }
-
-        function getFormattedCriteriaString() {
-            const roles = state.criteria.designations.length > 0 ? state.criteria.designations.join(', ') : 'Any';
-            const loc = state.criteria.panIndia ? 'PAN India' : (state.criteria.location || 'India');
-            return `Roles: ${roles} | Location: ${loc} | Exp: ${state.criteria.minExperience} | Skills: ${state.criteria.skills || 'N/A'}`;
-        }
-
-        function buildXRayQuery() {
-            const roles = state.criteria.designations.length > 0 ? state.criteria.designations : ['Accountant'];
-            const rolePart = '(' + roles.map(r => `"${r}"`).join(' OR ') + ')';
-
-            const locPart = state.criteria.panIndia
-                ? '"India"'
-                : `("${state.criteria.location || 'India'}" AND "India")`;
-
-            const skillsArr = (state.criteria.skills || '')
-                .split(',')
-                .map(s => s.trim())
-                .filter(Boolean)
-                .slice(0, 4); // Keep boolean query clean & within Google limits
-            const skillsPart = skillsArr.length > 0
-                ? ' (' + skillsArr.map(s => `"${s}"`).join(' OR ') + ')'
-                : '';
-
-            return `${rolePart} ${locPart}${skillsPart} (resume OR cv) (filetype:pdf OR site:linkedin.com/in)`;
-        }
-
-        function launchPortal(portalName, url) {
-            const formatted = getFormattedCriteriaString();
-            copyToClipboard(formatted, `${portalName} opened! Criteria copied to clipboard.`);
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        function launchGoogleXRay() {
-            const query = buildXRayQuery();
-            const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-            showToast('Launched Google X-Ray Resume Search!', 'info');
-        }
-
-        function copyXRayQuery() {
-            copyToClipboard(buildXRayQuery(), 'X-Ray Boolean query copied!');
-        }
-
-        function openCriteriaLocationOnMaps() {
-            const loc = state.criteria.panIndia ? 'India' : (state.criteria.location ? `${state.criteria.location}, India` : 'India');
-            const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        // =================================================================
-        // 5. FEATURE 2: AI BULK RESUME SCREENER (PDF, DOCX, TXT, PASTE)
-        // =================================================================
-        function setupDragAndDrop() {
-            const dropZone = document.getElementById('dropZone');
-            const fileInput = document.getElementById('fileInput');
-
-            dropZone.addEventListener('click', () => fileInput.click());
-
-            dropZone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                dropZone.classList.add('border-indigo-600', 'bg-indigo-100/60');
-            });
-
-            dropZone.addEventListener('dragleave', () => {
-                dropZone.classList.remove('border-indigo-600', 'bg-indigo-100/60');
-            });
-
-            dropZone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                dropZone.classList.remove('border-indigo-600', 'bg-indigo-100/60');
-                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                    handleFilesUpload(Array.from(e.dataTransfer.files));
-                }
-            });
-
-            fileInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files.length > 0) {
-                    handleFilesUpload(Array.from(e.target.files));
-                    fileInput.value = ''; // reset so same file can be uploaded again
-                }
-            });
-        }
-
-        /**
-         * Extract text from a PDF file using PDF.js
-         */
-        async function extractTextFromPDF(file) {
-            const arrayBuffer = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-            let fullText = '';
-            const maxPages = Math.min(pdf.numPages, 6); // Read up to 6 pages
-            for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
-                const page = await pdf.getPage(pageNum);
-                const textContent = await page.getTextContent();
-                const pageText = textContent.items.map(item => item.str).join(' ');
-                fullText += pageText + '\n';
-            }
-            return fullText.trim();
-        }
-
-        /**
-         * Extract text from a DOCX file using Mammoth.js
-         */
-        async function extractTextFromDOCX(file) {
-            const arrayBuffer = await file.arrayBuffer();
-            const result = await mammoth.extractRawText({ arrayBuffer });
-            return (result.value || '').trim();
-        }
-
-        /**
-         * Extract text from a TXT file
-         */
-        async function extractTextFromTXT(file) {
-            return (await file.text()).trim();
-        }
-
-        /**
-         * Sequentially process multiple uploaded resume files
-         */
-        async function handleFilesUpload(files) {
-            if (state.isProcessing) {
-                showToast('Please wait for the current batch to finish.', 'warning');
-                return;
-            }
-
-            const validFiles = files.filter(f => {
-                const name = f.name.toLowerCase();
-                return name.endsWith('.pdf') || name.endsWith('.docx') || name.endsWith('.txt');
-            });
-
-            if (validFiles.length === 0) {
-                showToast('Please upload .pdf, .docx, or .txt resume files only.', 'error');
-                return;
-            }
-
-            state.isProcessing = true;
-            const defaultPortal = document.getElementById('defaultUploadPortal').value || 'Uploaded CV';
-            showProgress(0, `Starting batch analysis of ${validFiles.length} file(s)...`);
-
-            let successCount = 0;
-            let scannedWarnings = 0;
-
-            for (let i = 0; i < validFiles.length; i++) {
-                const file = validFiles[i];
-                const pct = Math.round(((i) / validFiles.length) * 100);
-                showProgress(pct, `Reading & analyzing (${i + 1}/${validFiles.length}): ${file.name}`);
-
-                try {
-                    const lowerName = file.name.toLowerCase();
-                    let extractedText = '';
-                    let pdfUrl = null;
-
-                    if (lowerName.endsWith('.pdf')) {
-                        pdfUrl = URL.createObjectURL(file);
-                        extractedText = await extractTextFromPDF(file);
-                    } else if (lowerName.endsWith('.docx')) {
-                        extractedText = await extractTextFromDOCX(file);
-                    } else {
-                        extractedText = await extractTextFromTXT(file);
-                    }
-
-                    // Handle unreadable / scanned image-only PDFs gracefully
-                    if (!extractedText || extractedText.length < 30) {
-                        scannedWarnings++;
-                        state.candidates.unshift({
-                            id: generateId(),
-                            name: file.name.replace(/\.(pdf|docx|txt)$/i, ''),
-                            phone: 'Not Detected',
-                            email: 'Not Detected',
-                            currentDesignation: 'Scanned/Unreadable CV',
-                            totalExperience: 'Unknown',
-                            location: 'India',
-                            qualification: 'Check PDF Manually',
-                            skills: ['Manual Review Needed'],
-                            matchScore: 0,
-                            matchReason: 'This PDF appears to be a scanned image without selectable text. Click "View Resume" to inspect the original PDF directly.',
-                            sourcePortal: defaultPortal,
-                            status: 'New',
-                            notes: '',
-                            fileName: file.name,
-                            pdfUrl: pdfUrl,
-                            rawText: 'Scanned PDF — no selectable text found. Please view the original PDF.'
-                        });
-                        continue;
-                    }
-
-                    const aiData = await analyzeResumeWithGemini(extractedText, file.name);
-                    state.candidates.unshift({
-                        id: generateId(),
-                        ...aiData,
-                        sourcePortal: defaultPortal,
-                        status: aiData.matchScore >= 80 ? 'Shortlisted' : 'New',
-                        notes: '',
-                        fileName: file.name,
-                        pdfUrl: pdfUrl,
-                        rawText: extractedText
-                    });
-                    successCount++;
-                } catch (err) {
-                    showToast(`Error processing ${file.name}: ${err.message || 'API error'}`, 'error');
-                }
-            }
-
-            showProgress(100, 'Batch analysis complete!');
-            setTimeout(() => hideProgress(), 900);
-            state.isProcessing = false;
-
-            persistState();
-            renderCandidatesTable();
-
-            if (successCount > 0) {
-                showToast(`Successfully screened ${successCount} resume(s) with Gemini AI!`, 'success');
-            }
-            if (scannedWarnings > 0) {
-                showToast(`${scannedWarnings} PDF(s) looked like scanned images — added for manual PDF preview.`, 'warning');
-            }
-        }
-
-        // =================================================================
-        // 6. GEMINI API INTEGRATION (STRUCTURED JSON + EXPONENTIAL BACKOFF)
-        // =================================================================
-        async function fetchWithBackoff(url, options, maxRetries = 4) {
-            let delay = 1000;
-            for (let attempt = 0; attempt <= maxRetries; attempt++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (response.ok) {
-                        return response;
-                    }
-                    if (response.status === 429 || response.status >= 500) {
-                        if (attempt < maxRetries) {
-                            await new Promise(res => setTimeout(res, delay));
-                            delay *= 2;
-                            continue;
-                        }
-                    }
-                    const errBody = await response.text();
-                    throw new Error(`HTTP ${response.status}: ${errBody.slice(0, 120)}`);
-                } catch (err) {
-                    if (attempt < maxRetries) {
-                        await new Promise(res => setTimeout(res, delay));
-                        delay *= 2;
-                        continue;
-                    }
-                    throw err;
-                }
-            }
-        }
-
-        /**
-         * Calls Gemini API (`gemini-3-flash-preview`) with Structured JSON Schema
-         * to extract candidate details and compute a match score against criteria.
-         */
-        async function analyzeResumeWithGemini(resumeText, fileName = 'Profile') {
-            const apiKey = ""; // Canvas provides the key automatically at runtime
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const targetRoles = state.criteria.designations.length > 0 ? state.criteria.designations.join(', ') : 'Accountant, Finance';
-            const targetLocation = state.criteria.panIndia ? 'PAN India (Any city in India)' : (state.criteria.location || 'India');
-            const minExp = state.criteria.minExperience || 'Any';
-            const targetSkills = state.criteria.skills || 'Accounting, GST, Tally, Audit';
-
-            const systemPrompt = `You are an expert Indian HR & Placement Recruiter AI. Extract accurate structured candidate details from the provided resume text and evaluate how well the candidate matches the recruiter's hiring criteria.
-Rules:
-- Clean Indian phone numbers to a readable 10-digit format (or include +91) if found; otherwise return "Not Found".
-- For location, return "City, State" in India (e.g., "Kolkata, West Bengal" or "Mumbai, Maharashtra"). If only a city is found, infer the Indian state.
-- Calculate a realistic matchScore from 0 to 100 based on Target Designations, Experience, Skills, and Location (if PAN India is selected, any Indian location gets full location credit).
-- Keep matchReason concise (1-2 sentences) highlighting strengths and any missing criteria.`;
-
-            const userPrompt = `RECRUITER HIRING CRITERIA:
-- Target Designations: ${targetRoles}
-- Target Location: ${targetLocation}
-- Minimum Experience: ${minExp}
-- Key Skills: ${targetSkills}
-
-CANDIDATE RESUME / PROFILE (${fileName}):
-${resumeText.slice(0, 12000)}`;
-
-            const payload = {
-                systemInstruction: {
-                    parts: [{ text: systemPrompt }]
-                },
-                contents: [{
-                    role: "user",
-                    parts: [{ text: userPrompt }]
-                }],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            name: { type: "STRING" },
-                            phone: { type: "STRING" },
-                            email: { type: "STRING" },
-                            currentDesignation: { type: "STRING" },
-                            totalExperience: { type: "STRING" },
-                            location: { type: "STRING" },
-                            qualification: { type: "STRING" },
-                            skills: {
-                                type: "ARRAY",
-                                items: { type: "STRING" }
-                            },
-                            matchScore: { type: "NUMBER" },
-                            matchReason: { type: "STRING" }
-                        },
-                        required: [
-                            "name", "phone", "email", "currentDesignation",
-                            "totalExperience", "location", "qualification",
-                            "skills", "matchScore", "matchReason"
-                        ]
-                    }
-                }
-            };
-
-            const response = await fetchWithBackoff(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            const result = await response.json();
-            const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (!rawJsonText) {
-                throw new Error('Empty response from Gemini AI.');
-            }
-
-            const parsed = JSON.parse(rawJsonText);
+      });
+
+      // Auto-remember working model if user had an expired one selected
+      if (config.models.gemini !== "auto" && config.models.gemini !== model) {
+        config.models.gemini = model;
+        saveConfig();
+        updateEngineUI();
+      }
+
+      const badge = sources.length > 0 ? `AS AI • Live Web (${model})` : `AS AI • ${model}`;
+      return { text: text || "No response received.", sources, meta: badge };
+    }
+
+    // --- ENGINE C: OPENAI / GROQ / OPENROUTER / CUSTOM ---
+    async function callOpenAICompatibleEngine(messages) {
+      const p = PROVIDERS[config.provider];
+      const apiKey = (config.keys[config.provider] || "").trim();
+      const endpoint = config.provider === "custom" ? (config.customUrl || "").trim() : p.endpoint;
+      const model = (config.models[config.provider] || "").trim();
+
+      if (!apiKey) throw new Error(`${p.name} API key missing hai. Settings me add karo.`);
+      if (!endpoint) throw new Error("Custom Endpoint URL missing hai.");
+      if (!model) throw new Error("Model name missing hai.");
+
+      const formatted = [
+        { role: "system", content: AS_AI_SYSTEM_PROMPT },
+        ...messages.slice(-18).map(m => {
+          if (m.attachment && m.attachment.kind === "image" && (config.provider === "openai" || config.provider === "openrouter")) {
             return {
-                name: parsed.name || fileName.replace(/\.(pdf|docx|txt)$/i, ''),
-                phone: parsed.phone || 'Not Found',
-                email: parsed.email || 'Not Found',
-                currentDesignation: parsed.currentDesignation || 'Not Specified',
-                totalExperience: parsed.totalExperience || 'Not Specified',
-                location: parsed.location || 'India',
-                qualification: parsed.qualification || 'Not Specified',
-                skills: Array.isArray(parsed.skills) ? parsed.skills.slice(0, 12) : [],
-                matchScore: Math.max(0, Math.min(100, Math.round(Number(parsed.matchScore) || 0))),
-                matchReason: parsed.matchReason || 'Evaluated against active hiring criteria.'
+              role: m.role === "user" ? "user" : "assistant",
+              content: [
+                { type: "text", text: m.text },
+                { type: "image_url", image_url: { url: m.attachment.dataUrl } }
+              ]
             };
+          }
+          let content = m.text;
+          if (m.attachment && m.attachment.kind === "text") {
+            content = `[File: ${m.attachment.name}]\n${m.attachment.content}\n\n${content}`;
+          }
+          return { role: m.role === "user" ? "user" : "assistant", content };
+        })
+      ];
+
+      const headers = {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      };
+
+      if (config.provider === "openrouter") {
+        headers["HTTP-Referer"] = location.href;
+        headers["X-Title"] = "AS AI";
+      }
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ model, messages: formatted })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `HTTP ${res.status} error`);
+      }
+
+      const text = data.choices?.[0]?.message?.content || "No response received.";
+      return { text, sources: [], meta: `AS AI • ${p.name} (${model})` };
+    }
+
+    // =========================================================
+    // 9. SETTINGS MODAL & TEST/AUTO-FIX ENGINE
+    // =========================================================
+    function openSettings() {
+      document.getElementById("providerSelect").value = config.provider;
+      document.getElementById("customUrlInput").value = config.customUrl || "";
+      document.getElementById("testBox").className = "test-box";
+      document.getElementById("testBox").innerText = "";
+      onProviderChange();
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function onProviderChange() {
+      const prov = document.getElementById("providerSelect").value;
+      const p = PROVIDERS[prov];
+
+      document.getElementById("apiKeyGroup").style.display = p.needsKey ? "block" : "none";
+      document.getElementById("customUrlGroup").style.display = prov === "custom" ? "block" : "none";
+      document.getElementById("fetchModelsBtn").style.display = prov === "gemini" ? "inline-block" : "none";
+
+      if (p.needsKey) {
+        document.getElementById("apiKeyLabel").innerText = `${p.name} API Key`;
+        document.getElementById("apiKeyInput").placeholder = p.keyPlaceholder || "Paste API key...";
+        document.getElementById("apiKeyInput").value = config.keys[prov] || "";
+        document.getElementById("apiKeyHint").innerText = p.hint;
+      }
+
+      populateModelDropdown(prov);
+    }
+
+    function populateModelDropdown(prov) {
+      const sel = document.getElementById("modelSelect");
+      const customInp = document.getElementById("customModelInput");
+      sel.innerHTML = "";
+      customInp.value = "";
+
+      let list = [...PROVIDERS[prov].models];
+      if (prov === "gemini" && config.discoveredGeminiModels.length > 0) {
+        config.discoveredGeminiModels.forEach(m => {
+          list.push({ id: m, label: `${m} (Live)` });
+        });
+      }
+
+      list.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.innerText = item.label;
+        sel.appendChild(opt);
+      });
+
+      const saved = config.models[prov] || list[0]?.id || "";
+      if (list.some(item => item.id === saved)) {
+        sel.value = saved;
+      } else if (saved) {
+        customInp.value = saved;
+      }
+    }
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById("apiKeyInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    async function discoverLiveModels() {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      const box = document.getElementById("testBox");
+      if (!key) {
+        box.className = "test-box err";
+        box.innerText = "Pehle apni Gemini API key paste karo, phir Auto-Fetch click karo.";
+        return;
+      }
+      box.className = "test-box ok";
+      box.innerText = "Google server se latest working models fetch ho rahe hain...";
+      try {
+        const models = await fetchLiveGeminiModels(key);
+        config.keys.gemini = key;
+        populateModelDropdown("gemini");
+        box.className = "test-box ok";
+        box.innerText = `Success! ${models.length} live working models mile. Top model: ${models[0]}`;
+      } catch (err) {
+        box.className = "test-box err";
+        box.innerText = `Fetch failed: ${err.message}`;
+      }
+    }
+
+    async function testAndAutoFix() {
+      const prov = document.getElementById("providerSelect").value;
+      const key = document.getElementById("apiKeyInput").value.trim();
+      const box = document.getElementById("testBox");
+
+      box.className = "test-box ok";
+      box.innerText = "Connection test aur auto-fix chal raha hai...";
+
+      try {
+        if (prov === "puter") {
+          if (typeof puter === "undefined" || !puter.ai) {
+            throw new Error("Puter script blocked ya internet offline hai.");
+          }
+          box.className = "test-box ok";
+          box.innerText = "Free Instant AI (No API Key) ready hai! Save karo aur direct chat start karo.";
+          return;
         }
 
-        // =================================================================
-        // 7. PASTE PROFILE MODAL & SAMPLE DATA LOADER
-        // =================================================================
-        function openPasteModal() {
-            document.getElementById('pasteModal').classList.remove('hidden');
-            document.getElementById('pasteTextArea').focus();
-        }
+        if (!key) throw new Error("API Key empty hai. Key paste karo ya Free Instant AI choose karo.");
 
-        function closePasteModal() {
-            document.getElementById('pasteModal').classList.add('hidden');
-        }
+        if (prov === "gemini") {
+          const models = await fetchLiveGeminiModels(key);
+          if (models.length === 0) throw new Error("Koi generateContent model active nahi mila.");
 
-        async function processPastedProfile() {
-            const text = document.getElementById('pasteTextArea').value.trim();
-            const sourcePortal = document.getElementById('pasteSourceSelect').value;
-
-            if (text.length < 25) {
-                showToast('Please paste a valid candidate profile (at least a few lines).', 'warning');
-                return;
-            }
-
-            closePasteModal();
-            state.isProcessing = true;
-            showProgress(35, `Analyzing pasted ${sourcePortal} profile with Gemini AI...`);
-
+          // Test top model with a tiny ping
+          let workingModel = null;
+          for (const m of models.slice(0, 3)) {
             try {
-                const aiData = await analyzeResumeWithGemini(text, `${sourcePortal} Profile`);
-                state.candidates.unshift({
-                    id: generateId(),
-                    ...aiData,
-                    sourcePortal: sourcePortal,
-                    status: aiData.matchScore >= 80 ? 'Shortlisted' : 'New',
-                    notes: '',
-                    fileName: `${aiData.name} (${sourcePortal})`,
-                    pdfUrl: null,
-                    rawText: text
-                });
+              await postGemini(key, m, { contents: [{ role: "user", parts: [{ text: "Hi" }] }] });
+              workingModel = m;
+              break;
+            } catch (_) {}
+          }
 
-                document.getElementById('pasteTextArea').value = '';
-                showProgress(100, 'Profile extracted!');
-                setTimeout(() => hideProgress(), 700);
-                persistState();
-                renderCandidatesTable();
-                showToast(`Extracted ${aiData.name} (${aiData.matchScore}% Match)!`, 'success');
-            } catch (err) {
-                hideProgress();
-                showToast(`AI Extraction Failed: ${err.message}`, 'error');
-            } finally {
-                state.isProcessing = false;
-            }
+          if (!workingModel) throw new Error("Models mile par quota ya key limit hit ho rahi hai.");
+
+          config.keys.gemini = key;
+          config.models.gemini = workingModel;
+          populateModelDropdown("gemini");
+          document.getElementById("modelSelect").value = workingModel;
+          box.className = "test-box ok";
+          box.innerText = `Verified & Auto-Fixed! Working Model locked: ${workingModel} (Live Google Search supported).`;
+        } else {
+          // Save temporarily and run quick ping for OpenAI-compatible providers
+          const oldCfg = JSON.parse(JSON.stringify(config));
+          config.provider = prov;
+          config.keys[prov] = key;
+          config.customUrl = document.getElementById("customUrlInput").value.trim();
+          config.models[prov] = document.getElementById("customModelInput").value.trim() || document.getElementById("modelSelect").value;
+          try {
+            await callOpenAICompatibleEngine([{ role: "user", text: "Reply with OK" }]);
+            box.className = "test-box ok";
+            box.innerText = `Connected! ${PROVIDERS[prov].name} (${config.models[prov]}) bilkul sahi kaam kar raha hai.`;
+          } catch (e) {
+            config = oldCfg;
+            throw e;
+          }
         }
+      } catch (err) {
+        box.className = "test-box err";
+        box.innerText = `Error: ${err.message}`;
+      }
+    }
 
-        /**
-         * Load 3 realistic Indian Finance/Accounting sample candidates for instant testing
-         */
-        function loadSampleCVs() {
-            const samples = [
-                {
-                    id: generateId(),
-                    name: "Subham Chatterjee",
-                    phone: "9831456721",
-                    email: "subham.chatterjee.fin@gmail.com",
-                    currentDesignation: "Senior Accountant",
-                    totalExperience: "4.2 Years",
-                    location: "Salt Lake, Kolkata, West Bengal",
-                    qualification: "B.Com (Hons), CA Inter",
-                    skills: ["Tally Prime", "GST Return Filing", "TDS", "Balance Sheet Finalization", "Advanced Excel", "Zoho Books"],
-                    matchScore: 94,
-                    matchReason: "Strong match for Accountant role with 4+ years of hands-on experience in Tally Prime, GST, TDS, and Balance Sheet finalization.",
-                    sourcePortal: "WorkIndia",
-                    status: "Shortlisted",
-                    notes: "Immediate joiner. Current CTC: 4.2 LPA.",
-                    fileName: "Subham_Chatterjee_Accountant_CV.pdf",
-                    pdfUrl: null,
-                    rawText: `SUBHAM CHATTERJEE\nLocation: Sector V, Salt Lake, Kolkata, West Bengal\nPhone: +91 9831456721 | Email: subham.chatterjee.fin@gmail.com\n\nSUMMARY\nDetail-oriented Senior Accountant with 4.2 years of experience in statutory compliance, GST/TDS filings, ledger reconciliation, and financial reporting.\n\nEXPERIENCE\nSenior Accountant — Eastern Infra Pvt. Ltd., Kolkata (2022 - Present)\n- Managed monthly GSTR-1, GSTR-3B, GSTR-2B reconciliation and annual GST audits.\n- Finalized Balance Sheet and P&L statements in Tally Prime.\n\nAccounts Executive — Sengupta & Associates, Kolkata (2020 - 2022)\n- Handled TDS returns (24Q, 26Q), vendor payments, and bank reconciliations.\n\nEDUCATION\n- CA Intermediate (ICAI)\n- B.Com (Honours in Accounting & Finance), Calcutta University`
-                },
-                {
-                    id: generateId(),
-                    name: "Priya Deshmukh",
-                    phone: "9820784512",
-                    email: "priya.deshmukh.audit@outlook.com",
-                    currentDesignation: "Internal Auditor",
-                    totalExperience: "3.5 Years",
-                    location: "Andheri East, Mumbai, Maharashtra",
-                    qualification: "M.Com, Semi-Qualified CA",
-                    skills: ["Internal Audit", "Risk Assessment", "SAP FICO", "SOX Compliance", "GST Audit", "MIS Reporting"],
-                    matchScore: 89,
-                    matchReason: "Direct match for Internal Auditor requirement with 3.5 years of risk assessment, GST audit, and SAP FICO experience.",
-                    sourcePortal: "Apna",
-                    status: "Shortlisted",
-                    notes: "30 days notice period. Open to travel for branch audits.",
-                    fileName: "Priya_Deshmukh_Internal_Auditor.docx",
-                    pdfUrl: null,
-                    rawText: `PRIYA DESHMUKH\nLocation: Andheri East, Mumbai, Maharashtra\nMobile: +91 9820784512 | Email: priya.deshmukh.audit@outlook.com\n\nPROFESSIONAL EXPERIENCE\nInternal Auditor — Western Retail Logistics Ltd., Mumbai (2023 - Present)\n- Conducted operational and financial internal audits across 14 regional warehouses.\n- Identified process leakages and prepared audit committee MIS reports.\n\nAudit Associate — K. Mehta & Co. Chartered Accountants (2021 - 2023)\n- Executed statutory & internal audits for manufacturing and FMCG clients.\n\nQUALIFICATION\n- M.Com (Mumbai University)\n- Semi-Qualified Chartered Accountant`
-                },
-                {
-                    id: generateId(),
-                    name: "Arjun Nair",
-                    phone: "9901238745",
-                    email: "arjun.nair.mba@gmail.com",
-                    currentDesignation: "Financial Analyst (MBA Finance)",
-                    totalExperience: "1.8 Years",
-                    location: "Whitefield, Bengaluru, Karnataka",
-                    qualification: "MBA Finance, BBA",
-                    skills: ["Financial Modeling", "MIS", "Advanced Excel", "Budgeting", "Power BI", "Tally Prime"],
-                    matchScore: 76,
-                    matchReason: "Good match for MBA Finance criteria with strong Excel & MIS skills, though slightly below 2+ years experience and limited direct GST/TDS filing exposure.",
-                    sourcePortal: "Job Hai",
-                    status: "New",
-                    notes: "",
-                    fileName: "Arjun_Nair_MBA_Finance.pdf",
-                    pdfUrl: null,
-                    rawText: `ARJUN NAIR\nLocation: Whitefield, Bengaluru, Karnataka\nPhone: +91 9901238745 | Email: arjun.nair.mba@gmail.com\n\nEDUCATION\n- MBA in Finance, Christ University, Bengaluru (2023)\n- BBA (Finance), Bengaluru\n\nEXPERIENCE\nJunior Financial Analyst — FinEdge Solutions, Bengaluru (1.8 Years)\n- Built monthly MIS dashboards, variance analysis, and budgeting models in Excel & Power BI.\n- Assisted senior accounts team with Tally Prime entries and vendor reconciliations.`
-                }
-            ];
+    function saveSettings() {
+      const prov = document.getElementById("providerSelect").value;
+      config.provider = prov;
+      if (PROVIDERS[prov].needsKey) {
+        config.keys[prov] = document.getElementById("apiKeyInput").value.trim();
+      }
+      if (prov === "custom") {
+        config.customUrl = document.getElementById("customUrlInput").value.trim();
+      }
+      const customMod = document.getElementById("customModelInput").value.trim();
+      config.models[prov] = customMod || document.getElementById("modelSelect").value;
 
-            state.candidates = [...samples, ...state.candidates];
-            persistState();
-            renderCandidatesTable();
-            showToast('Loaded 3 sample Indian Finance/Accounts CVs!', 'success');
+      saveConfig();
+      updateEngineUI();
+      closeSettings();
+    }
+
+    // =========================================================
+    // 10. EXPORT, COPY & MARKDOWN RENDERER
+    // =========================================================
+    function exportCurrentChat() {
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat || chat.messages.length === 0) {
+        alert("Export karne ke liye koi active chat nahi hai.");
+        return;
+      }
+      let md = `# ${chat.title}\n\n`;
+      chat.messages.forEach(m => {
+        md += `### ${m.role === "user" ? "You" : "AS AI"}\n${m.text}\n\n---\n\n`;
+      });
+      const blob = new Blob([md], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${chat.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "as_ai_chat"}.md`;
+      a.click();
+    }
+
+    function copyMessage(btn, index) {
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat || !chat.messages[index]) return;
+      navigator.clipboard.writeText(chat.messages[index].text).then(() => {
+        btn.innerText = "Copied";
+        setTimeout(() => (btn.innerText = "Copy"), 1500);
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const code = btn.closest(".code-block").querySelector("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerText = "Copied";
+        setTimeout(() => (btn.innerText = "Copy"), 1500);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMarkdown(text) {
+      const codeBlocks = [];
+      let safe = escapeHtml(text);
+
+      safe = safe.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const index = codeBlocks.length;
+        const langLabel = lang || "code";
+        codeBlocks.push(
+          `<div class="code-block"><div class="code-header"><span>${langLabel}</span><button class="copy-code-btn" onclick="copyCodeBlock(this)">Copy</button></div><pre><code>${code.trim()}</code></pre></div>`
+        );
+        return `@@CODEBLOCK_${index}@@`;
+      });
+
+      safe = safe.replace(/((?:^\|.+\|\s*$\n?)+)/gm, (tableBlock) => {
+        const rows = tableBlock.trim().split("\n").map(r => r.trim());
+        if (rows.length < 2 || !/^\|[\s:-]+\|/.test(rows[1])) return tableBlock;
+        const parseCells = (row) => row.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        const headers = parseCells(rows[0]);
+        let html = '<div class="md-table-wrap"><table class="md-table"><thead><tr>';
+        headers.forEach(h => { html += `<th>${h}</th>`; });
+        html += "</tr></thead><tbody>";
+        for (let i = 2; i < rows.length; i++) {
+          html += "<tr>";
+          parseCells(rows[i]).forEach(c => { html += `<td>${c}</td>`; });
+          html += "</tr>";
         }
+        html += "</tbody></table></div>";
+        return html;
+      });
 
-        function showProgress(percent, text) {
-            document.getElementById('progressContainer').classList.remove('hidden');
-            document.getElementById('progressStatusText').innerHTML = `<i class="fa-solid fa-spinner fa-spin text-emerald-400"></i> ${escapeHtml(text)}`;
-            document.getElementById('progressPercentText').textContent = `${percent}%`;
-            document.getElementById('progressBarFill').style.width = `${percent}%`;
-        }
+      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      safe = safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+      safe = safe.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+      safe = safe.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+      safe = safe.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+      safe = safe.replace(/^&gt;\s?(.*)$/gm, "<blockquote>$1</blockquote>");
+      safe = safe.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^\*\n]+)\*/g, "<em>$1</em>");
+      safe = safe.replace(/^\s*[-*]\s+(.*)$/gm, "<li>$1</li>");
+      safe = safe.replace(/(<li>.*<\/li>(\n|$))+/g, match => `<ul>${match.replace(/\n/g, "")}</ul>`);
+      safe = safe.replace(/^\s*\d+\.\s+(.*)$/gm, "<li>$1</li>");
+      safe = safe.replace(/\n/g, "<br>");
+      safe = safe.replace(/(<\/(?:ul|ol|h1|h2|h3|div|blockquote)>)<br>/g, "$1");
 
-        function hideProgress() {
-            document.getElementById('progressContainer').classList.add('hidden');
-        }
+      codeBlocks.forEach((block, i) => {
+        safe = safe.replace(`@@CODEBLOCK_${i}@@`, block);
+      });
 
-        function generateId() {
-            return 'cand_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-        }
+      return safe;
+    }
 
-        // =================================================================
-        // 8. FEATURE 3: SHORTLISTED CANDIDATES TABLE, MAPS, WHATSAPP, EXPORT
-        // =================================================================
-        function getFilteredCandidates() {
-            const search = (document.getElementById('searchFilterInput').value || '').toLowerCase().trim();
-            const minScore = Number(document.getElementById('scoreFilterSelect').value || 0);
-            const statusFilter = document.getElementById('statusFilterSelect').value || 'All';
-            const sortBy = document.getElementById('sortSelect').value || 'scoreDesc';
-
-            let list = state.candidates.filter(c => {
-                if (c.matchScore < minScore) return false;
-                if (statusFilter !== 'All' && c.status !== statusFilter) return false;
-                if (search) {
-                    const haystack = [
-                        c.name, c.phone, c.email, c.currentDesignation,
-                        c.location, c.qualification, c.sourcePortal,
-                        ...(c.skills || [])
-                    ].join(' ').toLowerCase();
-                    if (!haystack.includes(search)) return false;
-                }
-                return true;
-            });
-
-            if (sortBy === 'scoreDesc') {
-                list.sort((a, b) => b.matchScore - a.matchScore);
-            } else if (sortBy === 'scoreAsc') {
-                list.sort((a, b) => a.matchScore - b.matchScore);
-            }
-            // 'newest' preserves insertion order
-
-            return list;
-        }
-
-        function updateKPIs() {
-            const total = state.candidates.length;
-            const strong = state.candidates.filter(c => c.matchScore >= 80).length;
-            const shortlisted = state.candidates.filter(c => c.status === 'Shortlisted' || c.status === 'Interview Scheduled').length;
-            const uniqueCities = new Set(
-                state.candidates
-                    .map(c => (c.location || '').split(',')[0].trim().toLowerCase())
-                    .filter(city => city && city !== 'india')
-            ).size;
-
-            document.getElementById('kpiTotal').textContent = total;
-            document.getElementById('kpiStrong').textContent = strong;
-            document.getElementById('kpiShortlisted').textContent = shortlisted;
-            document.getElementById('kpiCities').textContent = uniqueCities;
-
-            const badge = document.getElementById('navCandidateBadge');
-            if (total > 0) {
-                badge.textContent = total;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-        }
-
-        function getScoreBadgeClasses(score) {
-            if (score >= 80) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-            if (score >= 60) return 'bg-amber-100 text-amber-800 border-amber-200';
-            return 'bg-rose-100 text-rose-800 border-rose-200';
-        }
-
-        function getPortalBadgeClasses(portal) {
-            switch (portal) {
-                case 'WorkIndia': return 'bg-blue-50 text-blue-700 border-blue-200';
-                case 'Job Hai': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                case 'Apna': return 'bg-purple-50 text-purple-700 border-purple-200';
-                default: return 'bg-slate-100 text-slate-600 border-slate-200';
-            }
-        }
-
-        function renderCandidatesTable() {
-            updateKPIs();
-            const filtered = getFilteredCandidates();
-            const tbody = document.getElementById('candidatesTableBody');
-            const emptyState = document.getElementById('emptyTableState');
-
-            document.getElementById('tableCountInfo').textContent = `Showing ${filtered.length} of ${state.candidates.length} candidate(s)`;
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-
-            tbody.innerHTML = filtered.map(c => {
-                const skillsHtml = (c.skills || []).slice(0, 3).map(s =>
-                    `<span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-medium px-2 py-0.5 rounded-md border border-slate-200">${escapeHtml(s)}</span>`
-                ).join(' ');
-                const extraSkills = (c.skills || []).length > 3
-                    ? `<span class="inline-block bg-indigo-50 text-indigo-700 text-[11px] font-semibold px-1.5 py-0.5 rounded-md">+${c.skills.length - 3}</span>`
-                    : '';
-
-                const statusOptionsHtml = STATUS_OPTIONS.map(st =>
-                    `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`
-                ).join('');
-
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((c.location || 'India') + ', India')}`;
-
-                return `
-                    <tr class="hover:bg-indigo-50/30 transition-colors">
-                        <!-- Candidate & Contact -->
-                        <td class="py-3.5 px-4 align-top">
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-slate-900">${escapeHtml(c.name)}</span>
-                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${getPortalBadgeClasses(c.sourcePortal)}">${escapeHtml(c.sourcePortal)}</span>
-                            </div>
-                            <div class="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
-                                <i class="fa-solid fa-phone text-slate-400 text-[10px]"></i>
-                                <span class="font-medium">${escapeHtml(c.phone)}</span>
-                                ${c.phone && c.phone !== 'Not Found' && c.phone !== 'Not Detected' ? `
-                                    <button type="button" onclick="copyToClipboard('${escapeHtml(c.phone)}', 'Phone number copied!')" class="text-indigo-500 hover:text-indigo-700 p-0.5" title="Copy Phone">
-                                        <i class="fa-regular fa-copy"></i>
-                                    </button>
-                                ` : ''}
-                            </div>
-                            <div class="text-[11px] text-slate-500 truncate max-w-[200px]" title="${escapeHtml(c.email)}">
-                                <i class="fa-regular fa-envelope text-slate-400 mr-1"></i>${escapeHtml(c.email)}
-                            </div>
-                        </td>
-
-                        <!-- Designation & Qualification -->
-                        <td class="py-3.5 px-4 align-top">
-                            <div class="font-semibold text-slate-800">${escapeHtml(c.currentDesignation)}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(c.qualification)}</div>
-                        </td>
-
-                        <!-- Experience -->
-                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
-                                ${escapeHtml(c.totalExperience)}
-                            </span>
-                        </td>
-
-                        <!-- Location + Google Maps -->
-                        <td class="py-3.5 px-4 align-top">
-                            <div class="text-xs font-medium text-slate-800 max-w-[160px]">${escapeHtml(c.location)}</div>
-                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-md transition">
-                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
-                            </a>
-                        </td>
-
-                        <!-- Key Skills -->
-                        <td class="py-3.5 px-4 align-top max-w-[210px]">
-                            <div class="flex flex-wrap gap-1">
-                                ${skillsHtml} ${extraSkills}
-                            </div>
-                        </td>
-
-                        <!-- AI Match Score -->
-                        <td class="py-3.5 px-4 align-top text-center">
-                            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-xs font-extrabold border ${getScoreBadgeClasses(c.matchScore)}">
-                                ${c.matchScore}%
-                            </span>
-                        </td>
-
-                        <!-- Status Dropdown -->
-                        <td class="py-3.5 px-4 align-top">
-                            <select onchange="updateCandidateStatus('${c.id}', this.value)" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                ${statusOptionsHtml}
-                            </select>
-                        </td>
-
-                        <!-- Actions -->
-                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
-                            <div class="inline-flex items-center gap-1.5">
-                                <button type="button" onclick="openDetailModal('${c.id}')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg text-xs font-semibold transition" title="View Resume & AI Analysis">
-                                    <i class="fa-regular fa-eye mr-1"></i>Resume
-                                </button>
-                                <button type="button" onclick="openWhatsApp('${c.id}')" class="p-2 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-xs transition" title="Send WhatsApp Message">
-                                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                                </button>
-                                <button type="button" onclick="deleteCandidate('${c.id}')" class="p-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-lg text-xs transition" title="Delete Candidate">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function updateCandidateStatus(id, newStatus) {
-            const cand = state.candidates.find(c => c.id === id);
-            if (cand) {
-                cand.status = newStatus;
-                persistState();
-                updateKPIs();
-                showToast(`Updated ${cand.name} status to "${newStatus}"`, 'info');
-            }
-        }
-
-        function deleteCandidate(id) {
-            const cand = state.candidates.find(c => c.id === id);
-            if (cand && cand.pdfUrl) {
-                URL.revokeObjectURL(cand.pdfUrl);
-            }
-            state.candidates = state.candidates.filter(c => c.id !== id);
-            persistState();
-            renderCandidatesTable();
-            showToast('Candidate removed from list.', 'info');
-        }
-
-        /**
-         * Open WhatsApp Web / App with a pre-filled polite Indian recruiter message
-         */
-        function openWhatsApp(id) {
-            const cand = state.candidates.find(c => c.id === id);
-            if (!cand) return;
-
-            const digits = (cand.phone || '').replace(/\D/g, '');
-            let clean10 = digits;
-            if (digits.length > 10) {
-                clean10 = digits.slice(-10);
-            }
-
-            if (clean10.length !== 10) {
-                showToast('Valid 10-digit Indian phone number not found for this candidate.', 'warning');
-                return;
-            }
-
-            const role = state.criteria.designations[0] || cand.currentDesignation || 'Finance/Accounts';
-            const message = `Hi ${cand.name}, I found your profile for the ${role} opportunity. Are you currently looking for a job change? Please let me know a good time to connect for a quick call.`;
-            const waUrl = `https://wa.me/91${clean10}?text=${encodeURIComponent(message)}`;
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-        }
-
-        // =================================================================
-        // 9. CANDIDATE DETAIL & RESUME VIEWER MODAL
-        // =================================================================
-        function openDetailModal(id) {
-            const cand = state.candidates.find(c => c.id === id);
-            if (!cand) return;
-
-            state.activeModalCandidateId = id;
-
-            document.getElementById('modalCandName').textContent = cand.name;
-            document.getElementById('modalCandSubtitle').textContent = `${cand.currentDesignation} • ${cand.location}`;
-
-            const badge = document.getElementById('modalMatchBadge');
-            badge.textContent = `${cand.matchScore}% Match`;
-            badge.className = `px-3 py-1 rounded-full text-xs font-bold border ${getScoreBadgeClasses(cand.matchScore)}`;
-
-            document.getElementById('modalMatchReason').textContent = cand.matchReason;
-            document.getElementById('modalPhone').textContent = cand.phone;
-            document.getElementById('modalEmail').textContent = cand.email;
-            document.getElementById('modalExp').textContent = cand.totalExperience;
-            document.getElementById('modalQual').textContent = cand.qualification;
-            document.getElementById('modalSourceSelect').value = cand.sourcePortal || 'Uploaded CV';
-            document.getElementById('modalNotesInput').value = cand.notes || '';
-
-            document.getElementById('modalCopyPhoneBtn').onclick = () => copyToClipboard(cand.phone, 'Phone copied!');
-            document.getElementById('modalWhatsappBtn').onclick = () => openWhatsApp(cand.id);
-            document.getElementById('modalMapsBtn').onclick = () => {
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((cand.location || 'India') + ', India')}`;
-                window.open(mapsUrl, '_blank', 'noopener,noreferrer');
-            };
-
-            document.getElementById('modalSkillsList').innerHTML = (cand.skills || []).map(s =>
-                `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-lg border border-slate-200">${escapeHtml(s)}</span>`
-            ).join('') || '<span class="text-xs text-slate-400">No skills extracted</span>';
-
-            // Resume Preview: Show PDF iframe if original PDF blob is available, else show extracted text
-            const iframe = document.getElementById('modalPdfIframe');
-            const textPre = document.getElementById('modalResumeText');
-            const pdfLink = document.getElementById('modalOpenPdfLink');
-            const resumeTitle = document.getElementById('modalResumeTitle');
-
-            if (cand.pdfUrl) {
-                resumeTitle.textContent = `Original PDF: ${cand.fileName || 'Resume.pdf'}`;
-                iframe.src = cand.pdfUrl;
-                iframe.classList.remove('hidden');
-                textPre.classList.add('hidden');
-                pdfLink.href = cand.pdfUrl;
-                pdfLink.classList.remove('hidden');
-            } else {
-                resumeTitle.textContent = `Extracted Resume Text: ${cand.fileName || 'Profile'}`;
-                iframe.src = '';
-                iframe.classList.add('hidden');
-                pdfLink.classList.add('hidden');
-                textPre.textContent = cand.rawText || 'No raw text available.';
-                textPre.classList.remove('hidden');
-            }
-
-            document.getElementById('detailModal').classList.remove('hidden');
-        }
-
-        function closeDetailModal() {
-            document.getElementById('detailModal').classList.add('hidden');
-            document.getElementById('modalPdfIframe').src = '';
-            state.activeModalCandidateId = null;
-        }
-
-        function saveModalNotes() {
-            if (!state.activeModalCandidateId) return;
-            const cand = state.candidates.find(c => c.id === state.activeModalCandidateId);
-            if (cand) {
-                cand.notes = document.getElementById('modalNotesInput').value;
-                persistState();
-            }
-        }
-
-        function updateModalSource() {
-            if (!state.activeModalCandidateId) return;
-            const cand = state.candidates.find(c => c.id === state.activeModalCandidateId);
-            if (cand) {
-                cand.sourcePortal = document.getElementById('modalSourceSelect').value;
-                persistState();
-                renderCandidatesTable();
-            }
-        }
-
-        // =================================================================
-        // 10. EXPORT TO EXCEL (.xlsx) & CSV + CLEAR ALL
-        // =================================================================
-        function buildExportRows() {
-            const list = getFilteredCandidates();
-            return list.map((c, idx) => ({
-                "S.No": idx + 1,
-                "Candidate Name": c.name,
-                "Phone": c.phone,
-                "Email": c.email,
-                "Current Designation": c.currentDesignation,
-                "Total Experience": c.totalExperience,
-                "Qualification": c.qualification,
-                "Location": c.location,
-                "Google Maps URL": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((c.location || 'India') + ', India')}`,
-                "Key Skills": (c.skills || []).join(', '),
-                "AI Match Score (%)": c.matchScore,
-                "AI Match Reason": c.matchReason,
-                "Status": c.status,
-                "Source Portal": c.sourcePortal,
-                "Recruiter Notes": c.notes || '',
-                "Resume File": c.fileName || ''
-            }));
-        }
-
-        function exportToExcel() {
-            const rows = buildExportRows();
-            if (rows.length === 0) {
-                showToast('No candidates available to export.', 'warning');
-                return;
-            }
-            try {
-                const worksheet = XLSX.utils.json_to_sheet(rows);
-                // Set readable column widths
-                worksheet['!cols'] = [
-                    { wch: 6 }, { wch: 22 }, { wch: 15 }, { wch: 26 },
-                    { wch: 22 }, { wch: 14 }, { wch: 22 }, { wch: 24 },
-                    { wch: 45 }, { wch: 35 }, { wch: 16 }, { wch: 45 },
-                    { wch: 18 }, { wch: 14 }, { wch: 28 }, { wch: 26 }
-                ];
-                const workbook = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(workbook, worksheet, 'Shortlisted Candidates');
-                const dateStr = new Date().toISOString().slice(0, 10);
-                XLSX.writeFile(workbook, `Placement_Shortlist_${dateStr}.xlsx`);
-                showToast(`Exported ${rows.length} candidate(s) to Excel (.xlsx)!`, 'success');
-            } catch (err) {
-                showToast('Excel export failed. Try CSV export.', 'error');
-            }
-        }
-
-        function exportToCSV() {
-            const rows = buildExportRows();
-            if (rows.length === 0) {
-                showToast('No candidates available to export.', 'warning');
-                return;
-            }
-            const headers = Object.keys(rows[0]);
-            const csvLines = [
-                headers.map(h => `"${h.replace(/"/g, '""')}"`).join(','),
-                ...rows.map(row =>
-                    headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(',')
-                )
-            ];
-            const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Placement_Shortlist_${new Date().toISOString().slice(0, 10)}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast(`Exported ${rows.length} candidate(s) to CSV!`, 'success');
-        }
-
-        function openClearConfirmModal() {
-            if (state.candidates.length === 0) {
-                showToast('List is already empty.', 'info');
-                return;
-            }
-            document.getElementById('clearConfirmModal').classList.remove('hidden');
-        }
-
-        function closeClearConfirmModal() {
-            document.getElementById('clearConfirmModal').classList.add('hidden');
-        }
-
-        function confirmClearAll() {
-            state.candidates.forEach(c => {
-                if (c.pdfUrl) URL.revokeObjectURL(c.pdfUrl);
-            });
-            state.candidates = [];
-            persistState();
-            renderCandidatesTable();
-            closeClearConfirmModal();
-            showToast('All candidates cleared.', 'info');
-        }
-    </script>
+    init();
+  </script>
 </body>
 </html>
