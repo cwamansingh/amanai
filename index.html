@@ -477,6 +477,57 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
+    /* Generated AI Image Card */
+    .gen-image-wrap {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gen-image {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      display: block;
+      cursor: zoom-in;
+      background: #070a12;
+    }
+
+    .gen-image-caption {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pdf-ready-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-ready-btn {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pdf-ready-btn:hover {
+      opacity: 0.92;
+    }
+
     .msg-content h1, .msg-content h2, .msg-content h3 {
       margin: 12px 0 6px;
       font-size: 16px;
@@ -671,6 +722,26 @@
       align-items: center;
     }
 
+    .mode-pill-bar {
+      width: 100%;
+      max-width: 840px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--accent-2);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .mode-pill-bar.active {
+      display: flex;
+    }
+
     .attachment-preview {
       width: 100%;
       max-width: 840px;
@@ -715,7 +786,7 @@
       padding: 8px 10px;
       display: flex;
       align-items: flex-end;
-      gap: 6px;
+      gap: 5px;
       transition: border-color 0.2s;
     }
 
@@ -742,6 +813,11 @@
     .icon-btn:hover {
       background: var(--bg-hover);
       color: var(--text-primary);
+    }
+
+    .icon-btn.active-mode {
+      background: rgba(6, 182, 212, 0.22);
+      color: var(--accent-2);
     }
 
     .icon-btn.recording {
@@ -798,6 +874,30 @@
       text-align: center;
     }
 
+    /* Fullscreen Image Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
     .sidebar-backdrop {
       display: none;
       position: fixed;
@@ -840,6 +940,11 @@
 
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
+  <!-- Fullscreen Image Preview -->
+  <div class="lightbox" id="imageLightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Generated Image" />
+  </div>
+
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -862,6 +967,10 @@
     <div class="chat-history" id="chatHistory"></div>
 
     <div class="sidebar-footer">
+      <button class="sidebar-action" onclick="exportCurrentChatPDF()">
+        <span id="uiExportPDF">Export Chat (.pdf)</span>
+        <span>&#128196;</span>
+      </button>
       <button class="sidebar-action" onclick="exportCurrentChat()">
         <span id="uiExport">Export Chat (.md)</span>
         <span>&#8681;</span>
@@ -894,6 +1003,11 @@
     </div>
 
     <div class="input-wrapper">
+      <div class="mode-pill-bar" id="imageModeBar">
+        <span id="imageModeText">&#127912; Image Generator Mode ON — Describe any image to create</span>
+        <button onclick="toggleImageMode(false)" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;font-size:15px;">&times;</button>
+      </div>
+
       <div class="attachment-preview" id="attachmentPreview">
         <div class="attachment-left">
           <img id="attachmentThumb" class="attachment-thumb" alt="" />
@@ -911,17 +1025,18 @@
           onchange="handleFileUpload(event)"
         />
         <button class="icon-btn" id="attachBtn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, Word, Excel, or Text">&#128206;</button>
+        <button class="icon-btn" id="imgModeBtn" onclick="toggleImageMode()" title="Generate AI Image">&#127912;</button>
         <button class="icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input">&#127908;</button>
         <textarea
           id="userInput"
           rows="1"
-          placeholder="Ask AS AI anything — any subject, PDF, Word, Excel, image, or code..."
+          placeholder="Ask AS AI anything — generate images, PDFs, or upload any file..."
           oninput="autoResize(this)"
           onkeydown="handleKey(event)"
         ></textarea>
         <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">&#10148;</button>
       </div>
-      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; Supports Images (OCR + Vision), PDF, Word, Excel &amp; Code.</div>
+      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; AI Image Generator, 1-Click PDF Creator, Docs/OCR Reader &amp; Live Search.</div>
     </div>
   </main>
 
@@ -971,6 +1086,7 @@
         newShort: "+ New",
         searchPlaceholder: "Search chats...",
         recent: "Recent Chats",
+        exportPDF: "Export Chat (.pdf)",
         exportChat: "Export Chat (.md)",
         clearAll: "Clear All History",
         confirmClear: "Delete all chat history?",
@@ -978,35 +1094,42 @@
         light: "Light",
         dark: "Dark",
         welcomeTitle: "AS AI — All-in-One Assistant",
-        welcomeSub: "Ask anything across any subject, accounting, finance, tax, law, coding, science......",
+        welcomeSub: "Ask anything across any subject, generate AI images & PDFs, or upload files......",
         cards: [
           { icon: "&#128202;", title: "Finance, Tax & Law", desc: "Accounting, GST, Income Tax, Audit", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
           { icon: "&#128300;", title: "Science & Knowledge", desc: "Physics, Biology, Maths, History, GK", prompt: "Explain black holes and quantum physics in simple terms with everyday examples." },
           { icon: "&#128187;", title: "Coding & Productivity", desc: "HTML, Python, Excel, Data Analysis", prompt: "Explain how to build a clean responsive web app using HTML, CSS, and JavaScript." },
           { icon: "&#128640;", title: "Strategy & Planning", desc: "Business, Career, Study Plans", prompt: "Suggest 5 practical low-investment business ideas with strong growth potential." },
-          { icon: "&#128196;", title: "Docs, PDF & Image Reader", desc: "Upload notes, bills, Word, Excel or PDF", prompt: "How can I use AS AI to summarize PDFs, Excel tables, Word files, and photos of notes?" },
+          { icon: "&#128196;", title: "Docs, PDF & Image Reader", desc: "Read or generate PDFs, notes, bills & images", prompt: "Create structured study notes on GST Input Tax Credit (Section 16) ready to download as a PDF." },
           { icon: "&#128200;", title: "Tally and Excel", desc: "TallyPrime, GST Entries, XLOOKUP, Pivot Tables", prompt: "Explain how to pass a GST Purchase Entry with ITC in TallyPrime and reconcile it in Excel using XLOOKUP." }
         ],
-        inputPlaceholder: "Ask AS AI anything — any subject, PDF, Word, Excel, image, or code...",
-        disclaimer: "AS AI • Supports Images (OCR + Vision), PDF, Word, Excel & Code.",
+        inputPlaceholder: "Ask AS AI anything — generate images, PDFs, or upload any file...",
+        imageInputPlaceholder: "Describe the image you want AS AI to generate...",
+        imageModeText: "Image Generator Mode ON — Describe any image to create",
+        disclaimer: "AS AI • AI Image Generator, 1-Click PDF Creator, Docs/OCR Reader & Live Search.",
         attachTitle: "Attach Image, PDF, Word (.docx), Excel (.xlsx), or Text",
+        imgModeTitle: "Generate AI Image",
         micTitle: "Voice Input",
         sendTitle: "Send",
         webRefs: "Web Refs:",
         copy: "Copy",
         copied: "Copied",
+        pdfBtn: "PDF",
+        makingPdf: "Making PDF...",
+        pdfReadyTitle: "Your PDF document is ready",
+        pdfReadyBtn: "Download PDF",
+        downloadImg: "Download Image",
         listen: "Listen",
         stop: "Stop",
         retry: "Retry",
         google: "Google",
         deleteTitle: "Delete",
         thinking: "AS AI is thinking...",
+        generatingImg: "Generating your AI image...",
         gathering: "Gathering information...",
         searching: "Searching live web info...",
         analyzingImg: "Analyzing image...",
         backupEngine: "Connecting to backup engine...",
-        deepEngine: "Running deep reasoning...",
-        fastRoute: "Fetching fast response...",
         readingFile: "Reading file...",
         scanningImg: (p) => `Scanning image text (${p}%)...`,
         scanningPdf: (p) => `Scanned PDF detected — OCR (${p}%)...`,
@@ -1020,8 +1143,6 @@
         micUnsupported: "Voice input is supported in Chrome and Edge browsers.",
         noExportChat: "No active chat to export.",
         defaultFilePrompt: "Analyze this attached file in detail and explain the key points.",
-        webFallbackIntro: "Here is key information from live web references:",
-        webFallbackNote: "Cloud AI servers are temporarily busy — click Retry in a few seconds for a full AI answer.",
         busyMsg: "Cloud AI servers or your internet connection are temporarily busy. Please check your connection and click Retry."
       },
       hi: {
@@ -1030,6 +1151,7 @@
         newShort: "+ नया",
         searchPlaceholder: "चैट खोजें...",
         recent: "हाल की चैट",
+        exportPDF: "चैट एक्सपोर्ट (.pdf)",
         exportChat: "चैट एक्सपोर्ट (.md)",
         clearAll: "सारी हिस्ट्री हटाएँ",
         confirmClear: "क्या आप पूरी चैट हिस्ट्री डिलीट करना चाहते हैं?",
@@ -1037,35 +1159,42 @@
         light: "लाइट",
         dark: "डार्क",
         welcomeTitle: "AS AI — हर विषय का मास्टर",
-        welcomeSub: "अकाउंटिंग, फाइनेंस, टैक्स, कानून, कोडिंग, विज्ञान, टैली या किसी भी फ़ाइल के बारे में पूछें।",
+        welcomeSub: "सवाल पूछें, AI इमेज और PDF बनाएँ, या कोई भी फ़ाइल अपलोड करें।",
         cards: [
           { icon: "&#128202;", title: "कॉमर्स, टैक्स और कानून", desc: "अकाउंटिंग, GST, इनकम टैक्स, ऑडिट", prompt: "GST में इनपुट टैक्स क्रेडिट (ITC) क्लेम करने की मुख्य शर्तें सरल उदाहरण के साथ समझाएँ।" },
           { icon: "&#128300;", title: "विज्ञान और सामान्य ज्ञान", desc: "भौतिकी, जीवविज्ञान, गणित, इतिहास", prompt: "ब्लैक होल और क्वांटम फिजिक्स को बिल्कुल आसान भाषा में उदाहरण के साथ समझाएँ।" },
           { icon: "&#128187;", title: "कोडिंग और प्रोडक्टिविटी", desc: "HTML, Python, डेटा एनालिसिस", prompt: "HTML, CSS और JavaScript से एक रिस्पॉन्सिव वेब ऐप कैसे बनाएँ?" },
           { icon: "&#128640;", title: "रणनीति और प्लानिंग", desc: "बिज़नेस, करियर, स्टडी प्लान", prompt: "कम निवेश में शुरू होने वाले 5 बेहतरीन बिज़नेस आइडिया बताएँ।" },
-          { icon: "&#128196;", title: "डॉक्यूमेंट, PDF और इमेज रीडर", desc: "नोट्स, बिल, Word, Excel या PDF अपलोड करें", prompt: "मैं AS AI से PDF, Excel, Word और नोट्स की फोटो कैसे पढ़वा और समझ सकता हूँ?" },
+          { icon: "&#128196;", title: "डॉक्यूमेंट, PDF और इमेज रीडर", desc: "PDF, नोट्स, बिल और इमेज पढ़ें या बनाएँ", prompt: "GST इनपुट टैक्स क्रेडिट (Section 16) पर PDF डाउनलोड के लिए स्ट्रक्चर्ड स्टडी नोट्स बनाएँ।" },
           { icon: "&#128200;", title: "टैली और एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime में GST परचेज़ एंट्री (ITC के साथ) कैसे पास करें और Excel में XLOOKUP से मिलान कैसे करें?" }
         ],
-        inputPlaceholder: "AS AI से कुछ भी पूछें — सवाल, PDF, Word, Excel, इमेज या कोड...",
-        disclaimer: "AS AI • इमेज (OCR + विज़न), PDF, Word, Excel और कोड सपोर्टेड।",
+        inputPlaceholder: "AS AI से कुछ भी पूछें — इमेज बनाएँ, PDF बनाएँ या फ़ाइल अपलोड करें...",
+        imageInputPlaceholder: "कैसी इमेज बनानी है, यहाँ लिखें...",
+        imageModeText: "इमेज जनरेटर मोड ON — अपनी इमेज का विवरण लिखें",
+        disclaimer: "AS AI • AI इमेज जनरेटर, 1-क्लिक PDF क्रिएटर, डॉक्स/OCR रीडर और लाइव सर्च।",
         attachTitle: "इमेज, PDF, Word, Excel या टेक्स्ट जोड़ें",
+        imgModeTitle: "AI इमेज बनाएँ",
         micTitle: "वॉइस इनपुट",
         sendTitle: "भेजें",
         webRefs: "वेब संदर्भ:",
         copy: "कॉपी",
         copied: "कॉपी हुआ",
+        pdfBtn: "PDF",
+        makingPdf: "PDF बन रही है...",
+        pdfReadyTitle: "आपकी PDF तैयार है",
+        pdfReadyBtn: "PDF डाउनलोड करें",
+        downloadImg: "इमेज डाउनलोड करें",
         listen: "सुनें",
         stop: "रोकें",
         retry: "फिर से प्रयास",
         google: "गूगल",
         deleteTitle: "हटाएँ",
         thinking: "AS AI सोच रहा है...",
+        generatingImg: "AI इमेज बन रही है...",
         gathering: "जानकारी इकट्ठा हो रही है...",
         searching: "लाइव वेब सर्च चल रहा है...",
         analyzingImg: "इमेज का विश्लेषण हो रहा है...",
         backupEngine: "बैकअप इंजन से जुड़ रहा है...",
-        deepEngine: "गहन विश्लेषण चल रहा है...",
-        fastRoute: "तेज़ उत्तर प्राप्त हो रहा है...",
         readingFile: "फ़ाइल पढ़ी जा रही है...",
         scanningImg: (p) => `इमेज से टेक्स्ट पढ़ा जा रहा है (${p}%)...`,
         scanningPdf: (p) => `स्कैन PDF मिली — OCR चल रहा है (${p}%)...`,
@@ -1079,8 +1208,6 @@
         micUnsupported: "वॉइस इनपुट Chrome और Edge ब्राउज़र में काम करता है।",
         noExportChat: "एक्सपोर्ट करने के लिए कोई सक्रिय चैट नहीं है।",
         defaultFilePrompt: "इस संलग्न फ़ाइल का विस्तार से विश्लेषण करें और मुख्य बिंदु समझाएँ।",
-        webFallbackIntro: "लाइव वेब संदर्भों के अनुसार मुख्य जानकारी:",
-        webFallbackNote: "क्लाउड AI सर्वर अभी व्यस्त हैं — कुछ सेकंड बाद फिर से प्रयास करें।",
         busyMsg: "इंटरनेट या क्लाउड AI सर्वर अस्थायी रूप से व्यस्त है। कृपया कनेक्शन जाँचें और फिर से प्रयास करें।"
       },
       bn: {
@@ -1089,6 +1216,7 @@
         newShort: "+ নতুন",
         searchPlaceholder: "চ্যাট খুঁজুন...",
         recent: "সাম্প্রতিক চ্যাট",
+        exportPDF: "চ্যাট এক্সপোর্ট (.pdf)",
         exportChat: "চ্যাট এক্সপোর্ট (.md)",
         clearAll: "সব হিস্ট্রি মুছুন",
         confirmClear: "সব চ্যাট হিস্ট্রি মুছে ফেলতে চান?",
@@ -1096,35 +1224,42 @@
         light: "লাইট",
         dark: "ডার্ক",
         welcomeTitle: "AS AI — সব বিষয়ের সহকারী",
-        welcomeSub: "অ্যাকাউন্টিং, ফাইন্যান্স, ট্যাক্স, আইন, কোডিং, বিজ্ঞান, ট্যালি বা যেকোনো ফাইল নিয়ে প্রশ্ন করুন।",
+        welcomeSub: "যেকোনো প্রশ্ন করুন, AI ছবি ও PDF তৈরি করুন অথবা ফাইল আপলোড করুন।",
         cards: [
           { icon: "&#128202;", title: "অর্থনীতি, ট্যাক্স ও আইন", desc: "অ্যাকাউন্টিং, GST, আয়কর, অডিট", prompt: "GST-তে ইনপুট ট্যাক্স ক্রেডিট (ITC) পাওয়ার প্রধান শর্তগুলো সহজ উদাহরণসহ বোঝান।" },
           { icon: "&#128300;", title: "বিজ্ঞান ও সাধারণ জ্ঞান", desc: "পদার্থবিদ্যা, জীববিদ্যা, গণিত, ইতিহাস", prompt: "ব্ল্যাক হোল এবং কোয়ান্টাম ফিজিক্স সহজ ভাষায় উদাহরণসহ বোঝান।" },
           { icon: "&#128187;", title: "কোডিং ও প্রোডাক্টিভিটি", desc: "HTML, Python, ডেটা বিশ্লেষণ", prompt: "HTML, CSS এবং JavaScript দিয়ে কীভাবে একটি রেসপন্সিভ ওয়েব অ্যাপ বানাবো?" },
           { icon: "&#128640;", title: "ব্যবসা ও পরিকল্পনা", desc: "ক্যারিয়ার, আইডিয়া, স্টাডি প্ল্যান", prompt: "কম বিনিয়োগে শুরু করা যায় এমন ৫টি ভালো ব্যবসার ধারণা দিন।" },
-          { icon: "&#128196;", title: "ডকুমেন্ট, PDF ও ইমেজ রিডার", desc: "নোটস, বিল, Word, Excel বা PDF আপলোড করুন", prompt: "AS AI দিয়ে কীভাবে PDF, Word, Excel এবং নোটের ছবি বিশ্লেষণ করব?" },
+          { icon: "&#128196;", title: "ডকুমেন্ট, PDF ও ইমেজ রিডার", desc: "PDF ও ছবি পড়ুন বা তৈরি করুন", prompt: "GST ইনপুট ট্যাক্স ক্রেডিট (Section 16) নিয়ে PDF ডাউনলোডের জন্য নোটস তৈরি করুন।" },
           { icon: "&#128200;", title: "ট্যালি ও এক্সেল", desc: "TallyPrime, GST এন্ট্রি, XLOOKUP, পিভট টেবিল", prompt: "TallyPrime-এ GST পারচেজ এন্ট্রি কীভাবে করবেন এবং Excel-এ XLOOKUP দিয়ে কীভাবে মেলাবেন?" }
         ],
-        inputPlaceholder: "AS AI-কে যেকোনো প্রশ্ন করুন — PDF, Word, Excel, ছবি বা কোড...",
-        disclaimer: "AS AI • ছবি (OCR + ভিশন), PDF, Word, Excel এবং কোড সাপোর্টেড।",
+        inputPlaceholder: "AS AI-কে প্রশ্ন করুন — ছবি তৈরি, PDF বা ফাইল আপলোড...",
+        imageInputPlaceholder: "কী ধরনের ছবি তৈরি করতে চান লিখুন...",
+        imageModeText: "ইমেজ জেনারেটর মোড ON — ছবির বিবরণ লিখুন",
+        disclaimer: "AS AI • AI ছবি জেনারেটর, ১-ক্লিক PDF ক্রিয়েটর ও লাইভ সার্চ।",
         attachTitle: "ছবি, PDF, Word, Excel বা টেক্সট যুক্ত করুন",
+        imgModeTitle: "AI ছবি তৈরি করুন",
         micTitle: "ভয়েস ইনপুট",
         sendTitle: "পাঠান",
         webRefs: "ওয়েব সূত্র:",
         copy: "কপি",
         copied: "কপি হয়েছে",
+        pdfBtn: "PDF",
+        makingPdf: "PDF তৈরি হচ্ছে...",
+        pdfReadyTitle: "আপনার PDF প্রস্তুত",
+        pdfReadyBtn: "PDF ডাউনলোড করুন",
+        downloadImg: "ছবি ডাউনলোড করুন",
         listen: "শুনুন",
         stop: "থামান",
         retry: "আবার চেষ্টা",
         google: "গুগল",
         deleteTitle: "মুছুন",
         thinking: "AS AI ভাবছে...",
+        generatingImg: "AI ছবি তৈরি হচ্ছে...",
         gathering: "তথ্য সংগ্রহ হচ্ছে...",
         searching: "লাইভ ওয়েব অনুসন্ধান চলছে...",
         analyzingImg: "ছবি বিশ্লেষণ হচ্ছে...",
         backupEngine: "ব্যাকআপ ইঞ্জিনে সংযোগ হচ্ছে...",
-        deepEngine: "গভীর বিশ্লেষণ চলছে...",
-        fastRoute: "দ্রুত উত্তর আনা হচ্ছে...",
         readingFile: "ফাইল পড়া হচ্ছে...",
         scanningImg: (p) => `ছবি থেকে টেক্সট পড়া হচ্ছে (${p}%)...`,
         scanningPdf: (p) => `স্ক্যান করা PDF — OCR চলছে (${p}%)...`,
@@ -1138,8 +1273,6 @@
         micUnsupported: "ভয়েস ইনপুট Chrome এবং Edge ব্রাউজারে কাজ করে।",
         noExportChat: "এক্সপোর্ট করার জন্য কোনো সক্রিয় চ্যাট নেই।",
         defaultFilePrompt: "সংযুক্ত ফাইলটি বিস্তারিত বিশ্লেষণ করে মূল বিষয়গুলো বোঝান।",
-        webFallbackIntro: "লাইভ ওয়েব সূত্র অনুযায়ী মূল তথ্য:",
-        webFallbackNote: "ক্লাউড AI সার্ভার এখন ব্যস্ত — কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।",
         busyMsg: "ইন্টারনেট বা ক্লাউড AI সার্ভার সাময়িকভাবে ব্যস্ত। সংযোগ যাচাই করে আবার চেষ্টা করুন।"
       },
       mr: {
@@ -1148,6 +1281,7 @@
         newShort: "+ नवीन",
         searchPlaceholder: "चॅट शोधा...",
         recent: "अलीकडील चॅट",
+        exportPDF: "चॅट एक्सपोर्ट (.pdf)",
         exportChat: "चॅट एक्सपोर्ट (.md)",
         clearAll: "सर्व हिस्ट्री मिटवा",
         confirmClear: "सर्व चॅट हिस्ट्री हटवायची का?",
@@ -1155,35 +1289,42 @@
         light: "लाईट",
         dark: "डार्क",
         welcomeTitle: "AS AI — सर्व विषयांचा सहाय्यक",
-        welcomeSub: "कोणताही विषय, अकाउंटिंग, कर, कायदा, कोडिंग, विज्ञान, टॅली किंवा फाईलबाबत विचारा.",
+        welcomeSub: "कोणताही प्रश्न विचारा, AI इमेज आणि PDF तयार करा किंवा फाईल अपलोड करा.",
         cards: [
           { icon: "&#128202;", title: "वित्त, कर आणि कायदा", desc: "अकाउंटिंग, GST, आयकर, ऑडिट", prompt: "GST मध्ये इनपुट टॅक्स क्रेडिट (ITC) मिळवण्याच्या मुख्य अटी सोप्या उदाहरणासह सांगा." },
           { icon: "&#128300;", title: "विज्ञान आणि ज्ञान", desc: "भौतिकशास्त्र, जीवशास्त्र, गणित", prompt: "ब्लॅक होल आणि क्वांटम फिजिक्स सोप्या भाषेत समजावून सांगा." },
           { icon: "&#128187;", title: "कोडिंग आणि टेक", desc: "HTML, Python, डेटा विश्लेषण", prompt: "HTML, CSS आणि JavaScript वापरून वेब अॅप कसे बनवायचे?" },
           { icon: "&#128640;", title: "व्यवसाय आणि नियोजन", desc: "करिअर, कल्पना, रणनीती", prompt: "कमी गुंतवणुकीत सुरू करता येतील अशा ५ व्यवसायांच्या कल्पना सुचवा." },
-          { icon: "&#128196;", title: "डॉक्युमेंट, PDF आणि इमेज रीडर", desc: "नोट्स, बिल, Word, Excel किंवा PDF", prompt: "AS AI वापरून PDF, Word, Excel आणि फोटो कसे वाचायचे?" },
+          { icon: "&#128196;", title: "डॉक्युमेंट, PDF आणि इमेज रीडर", desc: "PDF, नोट्स, बिल आणि फोटो वाचा किंवा बनवा", prompt: "GST इनपुट टॅक्स क्रेडिट (Section 16) वर PDF साठी स्टडी नोट्स तयार करा." },
           { icon: "&#128200;", title: "टॅली आणि एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime मध्ये GST खरेदीची नोंद कशी करायची आणि Excel मध्ये XLOOKUP कसा वापरायचा?" }
         ],
-        inputPlaceholder: "AS AI ला काहीही विचारा — PDF, Word, Excel, फोटो किंवा कोड...",
-        disclaimer: "AS AI • इमेज (OCR + विझन), PDF, Word, Excel आणि कोड सपोर्टेड.",
+        inputPlaceholder: "AS AI ला काहीही विचारा — इमेज, PDF किंवा फाईल...",
+        imageInputPlaceholder: "कशी इमेज बनवायची आहे ते लिहा...",
+        imageModeText: "इमेज जनरेटर मोड ON — इमेजचे वर्णन लिहा",
+        disclaimer: "AS AI • AI इमेज जनरेटर, 1-क्लिक PDF क्रिएटर आणि डॉक्स रीडर.",
         attachTitle: "इमेज, PDF, Word, Excel किंवा टेक्स्ट जोडा",
+        imgModeTitle: "AI इमेज बनवा",
         micTitle: "व्हॉइस इनपुट",
         sendTitle: "पाठवा",
         webRefs: "वेब संदर्भ:",
         copy: "कॉपी",
         copied: "कॉपी झाले",
+        pdfBtn: "PDF",
+        makingPdf: "PDF बनत आहे...",
+        pdfReadyTitle: "तुमची PDF तयार आहे",
+        pdfReadyBtn: "PDF डाउनलोड करा",
+        downloadImg: "इमेज डाउनलोड करा",
         listen: "ऐका",
         stop: "थांबा",
         retry: "पुन्हा प्रयत्न",
         google: "गूगल",
         deleteTitle: "हटवा",
         thinking: "AS AI विचार करत आहे...",
+        generatingImg: "AI इमेज तयार होत आहे...",
         gathering: "माहिती गोळा होत आहे...",
         searching: "लाईव्ह वेब शोध सुरू आहे...",
         analyzingImg: "इमेजचे विश्लेषण होत आहे...",
         backupEngine: "बॅकअप इंजिनशी जोडत आहे...",
-        deepEngine: "सखोल विश्लेषण सुरू आहे...",
-        fastRoute: "त्वरित उत्तर मिळवत आहे...",
         readingFile: "फाईल वाचत आहे...",
         scanningImg: (p) => `इमेजमधील मजकूर वाचत आहे (${p}%)...`,
         scanningPdf: (p) => `स्कॅन PDF — OCR सुरू आहे (${p}%)...`,
@@ -1197,8 +1338,6 @@
         micUnsupported: "व्हॉइस इनपुट Chrome / Edge मध्ये चालते.",
         noExportChat: "एक्सपोर्ट करण्यासाठी कोणतेही चॅट नाही.",
         defaultFilePrompt: "या जोडलेल्या फाईलचे सविस्तर विश्लेषण करून मुख्य मुद्दे सांगा.",
-        webFallbackIntro: "लाईव्ह वेब संदर्भांनुसार मुख्य माहिती:",
-        webFallbackNote: "क्लाउड AI सर्व्हर सध्या व्यस्त आहेत — काही सेकंदांनी पुन्हा प्रयत्न करा.",
         busyMsg: "इंटरनेट किंवा सर्व्हर तात्पुरते व्यस्त आहेत. पुन्हा प्रयत्न करा."
       },
       es: {
@@ -1207,6 +1346,7 @@
         newShort: "+ Nuevo",
         searchPlaceholder: "Buscar chats...",
         recent: "Recientes",
+        exportPDF: "Exportar chat (.pdf)",
         exportChat: "Exportar chat (.md)",
         clearAll: "Borrar historial",
         confirmClear: "¿Eliminar todo el historial de chats?",
@@ -1214,35 +1354,42 @@
         light: "Claro",
         dark: "Oscuro",
         welcomeTitle: "AS AI — Asistente Universal",
-        welcomeSub: "Pregunta sobre cualquier tema o sube imágenes, PDF, Word (.docx), Excel (.xlsx) y código.",
+        welcomeSub: "Pregunta sobre cualquier tema, genera imágenes IA y PDFs, o sube archivos.",
         cards: [
           { icon: "&#128202;", title: "Finanzas y Leyes", desc: "Contabilidad, impuestos, economía", prompt: "Explica los principios básicos de la contabilidad financiera con un ejemplo sencillo." },
           { icon: "&#128300;", title: "Ciencia y Conocimiento", desc: "Física, biología, matemáticas", prompt: "Explica los agujeros negros y la física cuántica de forma sencilla." },
           { icon: "&#128187;", title: "Código y Productividad", desc: "HTML, Python, análisis de datos", prompt: "Explica cómo crear una aplicación web responsiva con HTML, CSS y JavaScript." },
           { icon: "&#128640;", title: "Estrategia y Planificación", desc: "Negocios, carrera, estudio", prompt: "Sugiere 5 ideas de negocio prácticas con baja inversión." },
-          { icon: "&#128196;", title: "Lector de Docs, PDF e Imágenes", desc: "Sube notas, facturas, Word, Excel o PDF", prompt: "¿Cómo puedo usar AS AI para resumir PDF, Excel, Word e imágenes?" },
+          { icon: "&#128196;", title: "Lector y Creador de PDF", desc: "Lee o genera PDFs, Word, Excel e imágenes", prompt: "Crea apuntes estructurados de contabilidad listos para descargar en PDF." },
           { icon: "&#128200;", title: "Tally y Excel", desc: "TallyPrime, asientos, XLOOKUP, tablas dinámicas", prompt: "Compara BUSCARX (XLOOKUP) y tablas dinámicas en Excel para conciliación contable." }
         ],
-        inputPlaceholder: "Pregunta a AS AI o sube PDF, Word, Excel, imagen o código...",
-        disclaimer: "AS AI • Compatible con imágenes (OCR + Visión), PDF, Word, Excel y código.",
+        inputPlaceholder: "Pregunta a AS AI, genera imágenes, PDFs o sube un archivo...",
+        imageInputPlaceholder: "Describe la imagen que quieres generar...",
+        imageModeText: "Modo Generador de Imágenes ON — Describe tu imagen",
+        disclaimer: "AS AI • Generador de Imágenes IA, Creador de PDF 1-Clic y Lector de Docs.",
         attachTitle: "Adjuntar imagen, PDF, Word, Excel o texto",
+        imgModeTitle: "Generar Imagen IA",
         micTitle: "Entrada de voz",
         sendTitle: "Enviar",
         webRefs: "Referencias:",
         copy: "Copiar",
         copied: "Copiado",
+        pdfBtn: "PDF",
+        makingPdf: "Creando PDF...",
+        pdfReadyTitle: "Tu documento PDF está listo",
+        pdfReadyBtn: "Descargar PDF",
+        downloadImg: "Descargar Imagen",
         listen: "Escuchar",
         stop: "Detener",
         retry: "Reintentar",
         google: "Google",
         deleteTitle: "Eliminar",
         thinking: "AS AI está pensando...",
+        generatingImg: "Generando imagen IA...",
         gathering: "Recopilando información...",
         searching: "Buscando en la web...",
         analyzingImg: "Analizando imagen...",
         backupEngine: "Conectando al motor de respaldo...",
-        deepEngine: "Procesando respuesta detallada...",
-        fastRoute: "Obteniendo respuesta rápida...",
         readingFile: "Leyendo archivo...",
         scanningImg: (p) => `Escaneando texto de imagen (${p}%)...`,
         scanningPdf: (p) => `PDF escaneado — OCR (${p}%)...`,
@@ -1256,8 +1403,6 @@
         micUnsupported: "La entrada de voz es compatible con Chrome y Edge.",
         noExportChat: "No hay ningún chat activo para exportar.",
         defaultFilePrompt: "Analiza este archivo adjunto en detalle y explica los puntos clave.",
-        webFallbackIntro: "Información clave de referencias web en vivo:",
-        webFallbackNote: "Los servidores están ocupados — haz clic en Reintentar en unos segundos.",
         busyMsg: "Conexión o servidores temporalmente ocupados. Verifica tu internet e intenta de nuevo."
       },
       fr: {
@@ -1266,6 +1411,7 @@
         newShort: "+ Nouveau",
         searchPlaceholder: "Rechercher...",
         recent: "Récents",
+        exportPDF: "Exporter (.pdf)",
         exportChat: "Exporter (.md)",
         clearAll: "Effacer tout",
         confirmClear: "Supprimer tout l'historique ?",
@@ -1273,35 +1419,42 @@
         light: "Clair",
         dark: "Sombre",
         welcomeTitle: "AS AI — Assistant Universel",
-        welcomeSub: "Posez vos questions ou importez images, PDF, Word (.docx), Excel (.xlsx) et code.",
+        welcomeSub: "Posez vos questions, générez des images IA et PDF, ou importez vos fichiers.",
         cards: [
           { icon: "&#128202;", title: "Finance & Droit", desc: "Comptabilité, fiscalité, économie", prompt: "Explique les bases de la comptabilité financière avec un exemple simple." },
           { icon: "&#128300;", title: "Sciences & Savoir", desc: "Physique, biologie, maths", prompt: "Explique les trous noirs et la physique quantique simplement." },
           { icon: "&#128187;", title: "Code & Productivité", desc: "HTML, Python, analyse de données", prompt: "Explique comment créer une application web moderne avec HTML, CSS et JavaScript." },
           { icon: "&#128640;", title: "Stratégie & Planning", desc: "Entreprise, carrière, projets", prompt: "Propose 5 idées d'entreprise pratiques à faible investissement." },
-          { icon: "&#128196;", title: "Lecteur Docs, PDF & Images", desc: "Importez notes, factures, Word, Excel ou PDF", prompt: "Comment utiliser AS AI pour analyser des PDF, fichiers Excel, Word et photos ?" },
+          { icon: "&#128196;", title: "Lecteur & Créateur PDF", desc: "Lisez ou créez des PDF, Word, Excel et images", prompt: "Crée des notes structurées prêtes à être téléchargées en PDF." },
           { icon: "&#128200;", title: "Tally et Excel", desc: "TallyPrime, comptabilité, XLOOKUP, tableaux croisés", prompt: "Compare RECHERCHEX (XLOOKUP) et les tableaux croisés dynamiques dans Excel." }
         ],
-        inputPlaceholder: "Demandez à AS AI ou importez PDF, Word, Excel, image...",
-        disclaimer: "AS AI • Prend en charge Images (OCR + Vision), PDF, Word, Excel et Code.",
+        inputPlaceholder: "Demandez à AS AI, générez une image, un PDF ou importez un fichier...",
+        imageInputPlaceholder: "Décrivez l'image à générer...",
+        imageModeText: "Mode Générateur d'Images ON — Décrivez votre image",
+        disclaimer: "AS AI • Générateur d'Images IA, Créateur PDF 1-Clic et Lecteur de Docs.",
         attachTitle: "Joindre image, PDF, Word, Excel ou texte",
+        imgModeTitle: "Générer une image IA",
         micTitle: "Entrée vocale",
         sendTitle: "Envoyer",
         webRefs: "Sources :",
         copy: "Copier",
         copied: "Copié",
+        pdfBtn: "PDF",
+        makingPdf: "Création du PDF...",
+        pdfReadyTitle: "Votre document PDF est prêt",
+        pdfReadyBtn: "Télécharger PDF",
+        downloadImg: "Télécharger l'image",
         listen: "Écouter",
         stop: "Arrêter",
         retry: "Réessayer",
         google: "Google",
         deleteTitle: "Supprimer",
         thinking: "AS AI réfléchit...",
+        generatingImg: "Génération de l'image IA...",
         gathering: "Collecte des informations...",
         searching: "Recherche sur le web...",
         analyzingImg: "Analyse de l'image...",
         backupEngine: "Connexion au moteur de secours...",
-        deepEngine: "Analyse approfondie...",
-        fastRoute: "Récupération rapide...",
         readingFile: "Lecture du fichier...",
         scanningImg: (p) => `Analyse OCR de l'image (${p}%)...`,
         scanningPdf: (p) => `PDF scanné — OCR (${p}%)...`,
@@ -1315,8 +1468,6 @@
         micUnsupported: "La saisie vocale fonctionne sur Chrome et Edge.",
         noExportChat: "Aucun chat actif à exporter.",
         defaultFilePrompt: "Analyse ce fichier joint en détail et explique les points essentiels.",
-        webFallbackIntro: "Informations clés issues du web :",
-        webFallbackNote: "Serveurs temporairement chargés — cliquez sur Réessayer.",
         busyMsg: "Serveurs ou connexion temporairement indisponibles. Cliquez sur Réessayer."
       },
       ar: {
@@ -1325,6 +1476,7 @@
         newShort: "+ جديد",
         searchPlaceholder: "ابحث في المحادثات...",
         recent: "المحادثات الأخيرة",
+        exportPDF: "تصدير المحادثة (.pdf)",
         exportChat: "تصدير المحادثة (.md)",
         clearAll: "مسح السجل",
         confirmClear: "هل تريد حذف جميع المحادثات؟",
@@ -1332,35 +1484,42 @@
         light: "فاتح",
         dark: "داكن",
         welcomeTitle: "AS AI — المساعد الشامل",
-        welcomeSub: "اسأل عن أي موضوع أو ارفع صورًا وملفات PDF وWord وExcel.",
+        welcomeSub: "اسأل عن أي موضوع، أنشئ صورًا وملفات PDF، أو ارفع مستنداتك.",
         cards: [
           { icon: "&#128202;", title: "المالية والقانون", desc: "المحاسبة، الضرائب، الاقتصاد", prompt: "اشرح مبادئ المحاسبة الأساسية مع مثال بسيط." },
           { icon: "&#128300;", title: "العلوم والمعرفة", desc: "الفيزياء، الأحياء، الرياضيات", prompt: "اشرح الثقوب السوداء وفيزياء الكم بأسلوب مبسط." },
           { icon: "&#128187;", title: "البرمجة والإنتاجية", desc: "HTML، Python، تحليل البيانات", prompt: "كيف أبني تطبيق ويب متجاوب باستخدام HTML وCSS وJavaScript؟" },
           { icon: "&#128640;", title: "الاستراتيجية والتخطيط", desc: "الأعمال، المسار المهني، خطط الدراسة", prompt: "اقترح 5 أفكار مشاريع عملية برأس مال منخفض." },
-          { icon: "&#128196;", title: "قارئ المستندات والصور", desc: "ارفع ملاحظات أو فواتير أو Word أو Excel أو PDF", prompt: "كيف أستخدم AS AI لتلخيص ملفات PDF وWord وExcel والصور؟" },
-          { icon: "&#128200;", title: "تالي وإكسل", desc: "TallyPrime، القيود المحاسبية، XLOOKUP، الجداول المحورية", prompt: "قارن بين XLOOKUP وVLOOKUP في Excel مع أمثلة عملية." }
+          { icon: "&#128196;", title: "قارئ ومنشئ PDF والصور", desc: "قراءة أو إنشاء ملفات PDF وصور", prompt: "أنشئ ملخصًا منظمًا لمبادئ المحاسبة جاهزًا للتحميل كملف PDF." },
+          { icon: "&#128200;", title: "تالي وإكسل", desc: "TallyPrime، القيود المحاسبية، XLOOKUP", prompt: "قارن بين XLOOKUP وVLOOKUP في Excel مع أمثلة عملية." }
         ],
-        inputPlaceholder: "اسأل AS AI أو أرفق PDF أو Word أو Excel أو صورة...",
-        disclaimer: "AS AI • يدعم الصور (OCR + الرؤية) وPDF وWord وExcel والبرمجة.",
+        inputPlaceholder: "اسأل AS AI أو أنشئ صورًا وملفات PDF...",
+        imageInputPlaceholder: "صف الصورة التي تريد إنشاءها...",
+        imageModeText: "وضع إنشاء الصور مفعّل — صف الصورة المطلوبة",
+        disclaimer: "AS AI • منشئ صور بالذكاء الاصطناعي، منشئ PDF بضغطة زر وبحث مباشر.",
         attachTitle: "إرفاق صورة أو PDF أو Word أو Excel",
+        imgModeTitle: "إنشاء صورة بالذكاء الاصطناعي",
         micTitle: "الإدخال الصوتي",
         sendTitle: "إرسال",
         webRefs: "مصادر الويب:",
         copy: "نسخ",
         copied: "تم النسخ",
+        pdfBtn: "PDF",
+        makingPdf: "جارٍ إنشاء PDF...",
+        pdfReadyTitle: "ملف PDF جاهز للتحميل",
+        pdfReadyBtn: "تحميل PDF",
+        downloadImg: "تحميل الصورة",
         listen: "استماع",
         stop: "إيقاف",
         retry: "إعادة المحاولة",
         google: "جوجل",
         deleteTitle: "حذف",
         thinking: "AS AI يفكر...",
+        generatingImg: "جارٍ إنشاء الصورة...",
         gathering: "جارٍ جمع المعلومات...",
         searching: "جارٍ البحث على الويب...",
         analyzingImg: "جارٍ تحليل الصورة...",
         backupEngine: "جارٍ الاتصال بالمحرك الاحتياطي...",
-        deepEngine: "جارٍ التحليل العميق...",
-        fastRoute: "جارٍ جلب الرد السريع...",
         readingFile: "جارٍ قراءة الملف...",
         scanningImg: (p) => `قراءة نص الصورة (${p}%)...`,
         scanningPdf: (p) => `ملف PDF ممسوح — OCR (${p}%)...`,
@@ -1374,8 +1533,6 @@
         micUnsupported: "الإدخال الصوتي مدعوم في Chrome و Edge.",
         noExportChat: "لا توجد محادثة نشطة للتصدير.",
         defaultFilePrompt: "حلّل هذا الملف المرفق بالتفصيل واشرح النقاط الرئيسية.",
-        webFallbackIntro: "معلومات أساسية من مراجع الويب:",
-        webFallbackNote: "الخوادم مشغولة حاليًا — اضغط إعادة المحاولة بعد ثوانٍ.",
         busyMsg: "الاتصال أو الخوادم مشغولة مؤقتًا. يرجى إعادة المحاولة."
       },
       ur: {
@@ -1384,6 +1541,7 @@
         newShort: "+ نیا",
         searchPlaceholder: "چیٹس تلاش کریں...",
         recent: "حالیہ چیٹس",
+        exportPDF: "چیٹ ایکسپورٹ (.pdf)",
         exportChat: "چیٹ ایکسپورٹ (.md)",
         clearAll: "ساری ہسٹری صاف کریں",
         confirmClear: "کیا آپ پوری چیٹ ہسٹری حذف کرنا چاہتے ہیں؟",
@@ -1391,35 +1549,42 @@
         light: "لائٹ",
         dark: "ڈارک",
         welcomeTitle: "AS AI — ہر موضوع کا ماہر",
-        welcomeSub: "سائنس، کوڈنگ، فنانس، قانون، ٹیلی، ایکسل یا کسی بھی فائل کے بارے میں پوچھیں۔",
+        welcomeSub: "سوال پوچھیں، AI تصاویر اور PDF بنائیں یا کوئی بھی فائل اپ لوڈ کریں۔",
         cards: [
           { icon: "&#128202;", title: "فنانس، ٹیکس اور قانون", desc: "اکاؤنٹنگ، ٹیکس، آڈٹ، معاشیات", prompt: "اکاؤنٹنگ کے بنیادی اصول سادہ مثال کے ساتھ سمجھائیں۔" },
           { icon: "&#128300;", title: "سائنس اور علم", desc: "فزکس، بائیولوجی، ریاضی", prompt: "بلیک ہول اور کوانٹم فزکس کو آسان الفاظ میں سمجھائیں۔" },
           { icon: "&#128187;", title: "کوڈنگ اور پروڈکٹیوٹی", desc: "HTML، Python، ڈیٹا انالیسس", prompt: "HTML، CSS اور JavaScript سے ویب ایپ کیسے بنائیں؟" },
           { icon: "&#128640;", title: "حکمت عملی اور منصوبہ بندی", desc: "کاروبار، کیریئر، اسٹڈی پلان", prompt: "کم سرمایہ کاری سے شروع ہونے والے 5 کاروباری آئیڈیاز بتائیں۔" },
-          { icon: "&#128196;", title: "ڈاکس، PDF اور امیج ریڈر", desc: "نوٹس، بل، Word، Excel یا PDF اپ لوڈ کریں", prompt: "AS AI سے PDF، Word، Excel اور تصاویر کا خلاصہ کیسے نکالیں؟" },
-          { icon: "&#128200;", title: "ٹیلی اور ایکسل", desc: "TallyPrime، انٹریز، XLOOKUP، پِوُٹ ٹیبل", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" }
+          { icon: "&#128196;", title: "ڈاکس، PDF اور امیج ریڈر", desc: "PDF اور تصاویر پڑھیں یا بنائیں", prompt: "اکاؤنٹنگ کے بنیادی اصولوں پر PDF کے لیے منظم نوٹس تیار کریں۔" },
+          { icon: "&#128200;", title: "ٹیلی اور ایکسل", desc: "TallyPrime، انٹریز، XLOOKUP", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" }
         ],
-        inputPlaceholder: "AS AI سے کچھ بھی پوچھیں — PDF، Word، Excel، تصویر یا کوڈ...",
-        disclaimer: "AS AI • تصویر (OCR + وژن)، PDF، Word، Excel اور کوڈ سپورٹڈ۔",
+        inputPlaceholder: "AS AI سے پوچھیں — تصویر بنائیں، PDF بنائیں یا فائل اپ لوڈ کریں...",
+        imageInputPlaceholder: "کیسی تصویر بنانی ہے یہاں لکھیں...",
+        imageModeText: "امیج جنریٹر موڈ ON — اپنی تصویر کی تفصیل لکھیں",
+        disclaimer: "AS AI • AI امیج جنریٹر، 1-کلک PDF کریئیٹر اور لائیو سرچ۔",
         attachTitle: "تصویر، PDF، Word یا Excel منسلک کریں",
+        imgModeTitle: "AI تصویر بنائیں",
         micTitle: "وائس ان پٹ",
         sendTitle: "بھیجیں",
         webRefs: "ویب حوالہ جات:",
         copy: "کاپی",
         copied: "کاپی ہوگیا",
+        pdfBtn: "PDF",
+        makingPdf: "PDF بن رہی ہے...",
+        pdfReadyTitle: "آپ کی PDF تیار ہے",
+        pdfReadyBtn: "PDF ڈاؤن لوڈ کریں",
+        downloadImg: "تصویر ڈاؤن لوڈ کریں",
         listen: "سنیں",
         stop: "روکیں",
         retry: "دوبارہ کوشش",
         google: "گوگل",
         deleteTitle: "حذف کریں",
         thinking: "AS AI سوچ رہا ہے...",
+        generatingImg: "AI تصویر بن رہی ہے...",
         gathering: "معلومات اکٹھی ہو رہی ہیں...",
         searching: "لائیو ویب سرچ جاری ہے...",
         analyzingImg: "تصویر کا تجزیہ ہو رہا ہے...",
         backupEngine: "بیک اپ انجن سے رابطہ ہو رہا ہے...",
-        deepEngine: "تفصیلی تجزیہ جاری ہے...",
-        fastRoute: "تیز جواب حاصل کیا جا رہا ہے...",
         readingFile: "فائل پڑھی جا رہی ہے...",
         scanningImg: (p) => `تصویر سے متن پڑھا جا رہا ہے (${p}%)...`,
         scanningPdf: (p) => `اسکین شدہ PDF — OCR (${p}%)...`,
@@ -1433,8 +1598,6 @@
         micUnsupported: "وائس ان پٹ Chrome اور Edge میں کام کرتا ہے۔",
         noExportChat: "ایکسپورٹ کے لیے کوئی چیٹ موجود نہیں۔",
         defaultFilePrompt: "اس منسلک فائل کا تفصیلی تجزیہ کریں اور اہم نکات سمجھائیں۔",
-        webFallbackIntro: "لائیو ویب حوالہ جات سے اہم معلومات:",
-        webFallbackNote: "سرورز عارضی طور پر مصروف ہیں — چند سیکنڈ بعد دوبارہ کوشش کریں۔",
         busyMsg: "انٹرنیٹ یا سرور عارضی طور پر مصروف ہے۔ براہ کرم دوبارہ کوشش کریں۔"
       }
     };
@@ -1502,7 +1665,7 @@
       };
     }
 
-    function buildSystemPrompt(msgLang, webContext) {
+    function buildSystemPrompt(msgLang, isPdfRequest) {
       const nowStr = new Date().toLocaleString("en-IN", {
         weekday: "long",
         day: "numeric",
@@ -1511,6 +1674,10 @@
         hour: "2-digit",
         minute: "2-digit"
       });
+
+      const pdfInstruction = isPdfRequest
+        ? `\n\nPDF OUTPUT FORMATTING:\n- The user wants a downloadable PDF. Do NOT say you cannot generate PDFs (the app automatically converts your response into a downloadable PDF file). Write clean, publication-ready content with clear headings (#, ##, ###), bullet points, bold key terms, and Markdown tables where helpful.`
+        : "";
 
       return `You are AS AI (by Aman Singh), an advanced universal AI assistant.
 
@@ -1538,7 +1705,7 @@ ALL-SUBJECT MASTERY:
   • Business Strategy, Career Planning, History, Geography, GK & Writing
 
 REASONING STYLE:
-- Explain clearly from first principles (What, Why, When, How) using concise steps, formulas, or clean Markdown tables when helpful.${webContext ? `\n\nLIVE REFERENCE CONTEXT:\n${webContext}` : ""}`;
+- Explain clearly from first principles (What, Why, When, How) using concise steps, formulas, or clean Markdown tables when helpful.${pdfInstruction}`;
     }
 
     // =========================================================
@@ -1548,6 +1715,7 @@ REASONING STYLE:
     let chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let currentChatId = null;
     let isGenerating = false;
+    let imageModeActive = false;
     let currentAttachment = null;
     let fileProcessingPromise = null;
     let recognition = null;
@@ -1585,17 +1753,37 @@ REASONING STYLE:
       document.getElementById("uiNewShort").innerText = T.newShort;
       document.getElementById("searchHistory").placeholder = T.searchPlaceholder;
       document.getElementById("uiRecent").innerText = T.recent;
+      document.getElementById("uiExportPDF").innerText = T.exportPDF;
       document.getElementById("uiExport").innerText = T.exportChat;
       document.getElementById("uiClearAll").innerText = T.clearAll;
       document.getElementById("uiTopBadge").innerText = T.topBadge;
       document.getElementById("userInput").placeholder = T.inputPlaceholder;
+      document.getElementById("imageModeText").innerHTML = `&#127912; ${escapeHtml(T.imageModeText)}`;
       document.getElementById("uiDisclaimer").innerText = T.disclaimer;
       document.getElementById("attachBtn").title = T.attachTitle;
+      document.getElementById("imgModeBtn").title = T.imgModeTitle;
       document.getElementById("micBtn").title = T.micTitle;
       document.getElementById("sendBtn").title = T.sendTitle;
 
       const isLight = document.body.classList.contains("light-mode");
       document.getElementById("themeBtn").innerText = isLight ? T.dark : T.light;
+    }
+
+    function toggleImageMode(forceVal) {
+      imageModeActive = typeof forceVal === "boolean" ? forceVal : !imageModeActive;
+      document.getElementById("imgModeBtn").classList.toggle("active-mode", imageModeActive);
+      document.getElementById("imageModeBar").classList.toggle("active", imageModeActive);
+      userInput.placeholder = imageModeActive ? T.imageInputPlaceholder : T.inputPlaceholder;
+      if (imageModeActive) userInput.focus();
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("imageLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("imageLightbox").classList.remove("open");
     }
 
     function setupDragAndPasteUpload() {
@@ -1649,8 +1837,17 @@ REASONING STYLE:
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
       } catch (e) {
-        chats = chats.slice(0, 15);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats)); } catch (_) {}
+        // If quota exceeded due to generated images, strip older image dataUrls while preserving chat text
+        const slim = chats.slice(0, 15).map((c, cIdx) => ({
+          ...c,
+          messages: c.messages.map((m, mIdx) => {
+            if (m.generatedImage && (cIdx > 0 || mIdx < c.messages.length - 4)) {
+              return { ...m, generatedImage: null };
+            }
+            return m;
+          })
+        }));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(slim)); } catch (_) {}
       }
     }
 
@@ -1691,6 +1888,7 @@ REASONING STYLE:
     function startNewChat() {
       currentChatId = null;
       clearAttachment();
+      toggleImageMode(false);
       renderHistory();
       renderChat();
       toggleSidebar(false);
@@ -1774,8 +1972,33 @@ REASONING STYLE:
         const fileTag = msg.attachmentName
           ? `<div style="font-size:12px;opacity:0.88;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
           : "";
-        row.innerHTML = `<div class="bubble">${thumbHtml}${fileTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
+        const imgTag = msg.isImageGenRequest
+          ? `<div style="font-size:11.5px;opacity:0.88;margin-bottom:4px;">&#127912; AI Image Request</div>`
+          : "";
+        row.innerHTML = `<div class="bubble">${thumbHtml}${fileTag}${imgTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
       } else {
+        let contentHtml = "";
+
+        if (msg.generatedImage) {
+          contentHtml += `
+            <div class="gen-image-wrap">
+              <img class="gen-image" src="${msg.generatedImage}" alt="AS AI Generated Image" onclick="openLightbox(this.src)" />
+              ${msg.text ? `<div class="gen-image-caption">${escapeHtml(msg.text)}</div>` : ""}
+            </div>
+          `;
+        } else {
+          contentHtml += `<div class="msg-content">${formatMarkdown(msg.text)}</div>`;
+        }
+
+        if (msg.isPdfReady && !msg.generatedImage) {
+          contentHtml += `
+            <div class="pdf-ready-bar">
+              <span style="font-size:12.5px;font-weight:600;">&#128196; ${escapeHtml(T.pdfReadyTitle)}</span>
+              <button class="pdf-ready-btn" onclick="downloadMessagePDF(this, ${index})">${escapeHtml(T.pdfReadyBtn)}</button>
+            </div>
+          `;
+        }
+
         let sourcesHtml = "";
         if (msg.sources && msg.sources.length > 0) {
           const chips = msg.sources
@@ -1788,17 +2011,25 @@ REASONING STYLE:
         const prevQ = chats.find(c => c.id === currentChatId)?.messages[index - 1]?.text || "";
         const googleLink = `https://www.google.com/search?q=${encodeURIComponent(prevQ.slice(0, 140))}`;
 
-        row.innerHTML = `
-          <div class="avatar ai">${logoImgTag()}</div>
-          <div class="bubble">
-            <div class="msg-content">${formatMarkdown(msg.text)}</div>
-            ${sourcesHtml}
-            <div class="msg-actions">
+        const actionButtons = msg.generatedImage
+          ? `
+              <button class="msg-btn" onclick="downloadGeneratedImage(${index})">&#8681; ${escapeHtml(T.downloadImg)}</button>
+              <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
+            `
+          : `
               <button class="msg-btn" onclick="copyMessage(this, ${index})">${escapeHtml(T.copy)}</button>
+              <button class="msg-btn" onclick="downloadMessagePDF(this, ${index})">&#128196; ${escapeHtml(T.pdfBtn)}</button>
               <button class="msg-btn" onclick="speakMessage(this, ${index})">${escapeHtml(T.listen)}</button>
               <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
               <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(T.google)} &#8599;</a>
-            </div>
+            `;
+
+        row.innerHTML = `
+          <div class="avatar ai">${logoImgTag()}</div>
+          <div class="bubble">
+            ${contentHtml}
+            ${sourcesHtml}
+            <div class="msg-actions">${actionButtons}</div>
           </div>
         `;
       }
@@ -2098,9 +2329,29 @@ REASONING STYLE:
     }
 
     // =========================================================
-    // 7. DEDICATED CLOUDFLARE + LIVE GOOGLE SEARCH AI PIPELINE (NO TIMEOUT)
+    // 7. DEDICATED CLOUDFLARE AI PIPELINE (CHAT + LIVE SEARCH + IMAGE GEN)
     // =========================================================
     const WORKER_API_URL = "https://as-ai-api-key.amansingh70231.workers.dev";
+
+    function isImageGenIntent(text, hasAttachment, explicitMode) {
+      if (explicitMode) return true;
+      if (hasAttachment || !text) return false;
+      const t = text.trim();
+      // Exclude "how to" or question-about-capability queries
+      if (/^(how\s+to|can\s+you|kya\s+ye|kya\s+tum|kaise\s+)/i.test(t) && !/(banao|bana\s*do|generate\s+kar|create\s+an?\s+image)/i.test(t)) {
+        return false;
+      }
+      return (
+        /\b(generate|create|make|draw|paint|design|render)\s+(an?\s+|me\s+an?\s+)?(ai\s+)?(image|photo|picture|pic|illustration|artwork|wallpaper|logo|poster|banner|thumbnail|portrait|sketch)\b/i.test(t) ||
+        /\b(image|photo|picture|pic|tasveer|chitra|logo|poster|wallpaper|sketch)\s+(banao|bana\s*do|bana\s*de|generate\s*karo|generate\s*kr|create\s*karo|banakar\s*do|बनाओ|बना\s*दो|बनाएँ)\b/i.test(t) ||
+        /^\/(image|img|draw)\s+/i.test(t)
+      );
+    }
+
+    function isPdfIntent(text) {
+      if (!text) return false;
+      return /\b(pdf\s+(banao|bana\s*do|generate|create|make|download|export|ready|बनाओ|बनाएँ)|make\s+a\s+pdf|create\s+a\s+pdf|generate\s+a\s+pdf|as\s+a\s+pdf|in\s+pdf|into\s+pdf)\b/i.test(text);
+    }
 
     function needsLiveSearch(text, hasAttachment) {
       if (hasAttachment) return false;
@@ -2113,7 +2364,9 @@ REASONING STYLE:
     }
 
     function buildWorkerMessages(chatMessages, allowVision = true) {
-      let recent = chatMessages.slice(-16);
+      let recent = chatMessages
+        .filter(m => !m.generatedImage)
+        .slice(-16);
       while (recent.length > 1 && recent[0].role !== "user") {
         recent = recent.slice(1);
       }
@@ -2161,6 +2414,7 @@ REASONING STYLE:
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          action: "chat",
           messages,
           systemPrompt,
           webSearch
@@ -2183,14 +2437,76 @@ REASONING STYLE:
       };
     }
 
+    async function callWorkerImageGen(prompt) {
+      const cleanPrompt = String(prompt || "").replace(/^\/(image|img|draw)\s+/i, "").trim();
+      const res = await fetch(WORKER_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "generate_image",
+          prompt: cleanPrompt
+        })
+      });
+
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (_) {
+        throw new Error(`Image Server HTTP ${res.status}`);
+      }
+
+      if (!res.ok || data.error) {
+        if (data.code === "WORKERS_AI_NOT_BOUND") {
+          throw new Error("WORKERS_AI_NOT_BOUND");
+        }
+        throw new Error(data.error || `Image HTTP ${res.status}`);
+      }
+
+      return {
+        imageDataUrl: data.imageDataUrl,
+        promptUsed: data.promptUsed || cleanPrompt
+      };
+    }
+
     async function runAutoAIRouter(chatMessages) {
       const lastUserMsg = chatMessages[chatMessages.length - 1];
       const userText = lastUserMsg?.text || "";
       const att = lastUserMsg?.attachment || null;
       const hasImage = !!(att && att.kind === "image");
 
+      // 1. IMAGE GENERATION ROUTE
+      if (lastUserMsg?.isImageGenRequest) {
+        updateTypingStatus(T.generatingImg);
+        try {
+          const imgRes = await callWorkerImageGen(userText);
+          if (imgRes.imageDataUrl) {
+            return {
+              text: imgRes.promptUsed,
+              generatedImage: imgRes.imageDataUrl,
+              sources: [],
+              isPdfReady: false
+            };
+          }
+        } catch (err) {
+          if (err.message === "WORKERS_AI_NOT_BOUND") {
+            return {
+              text: `**Image Generator Setup 1 Step Baki Hai:**\n1. Cloudflare Dashboard me apna **as-ai-api-key** Worker kholo → **Settings** → **Bindings** → **+ Add binding**.\n2. **Workers AI** select karo, **Variable name** me capital **` + "`AI`" + `** likho aur **Deploy** dabao.\n3. Uske baad yahan **Retry** click karo — free Flux AI image turant ban jayegi!`,
+              sources: [],
+              isPdfReady: false
+            };
+          }
+          return {
+            text: `${T.busyMsg}\n\n*(Details: ${err.message})*`,
+            sources: [],
+            isPdfReady: false
+          };
+        }
+      }
+
+      // 2. CHAT + LIVE GOOGLE SEARCH + DOCUMENT ANALYSIS ROUTE
       const msgLang = detectMessageLang(userText);
-      const systemPrompt = buildSystemPrompt(msgLang, "");
+      const wantsPdf = isPdfIntent(userText);
+      const systemPrompt = buildSystemPrompt(msgLang, wantsPdf);
       const useWebSearch = needsLiveSearch(userText, !!att);
 
       updateTypingStatus(
@@ -2201,7 +2517,7 @@ REASONING STYLE:
         const msgs = buildWorkerMessages(chatMessages, true);
         const result = await callWorkerEndpoint(msgs, systemPrompt, useWebSearch);
         if (result.text) {
-          return { text: result.text, sources: result.sources };
+          return { text: result.text, sources: result.sources, isPdfReady: wantsPdf };
         }
       } catch (err) {
         try {
@@ -2209,18 +2525,19 @@ REASONING STYLE:
           const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage);
           const retryResult = await callWorkerEndpoint(fallbackMsgs, systemPrompt, false);
           if (retryResult.text) {
-            return { text: retryResult.text, sources: retryResult.sources };
+            return { text: retryResult.text, sources: retryResult.sources, isPdfReady: wantsPdf };
           }
         } catch (err2) {
           const reason = err2?.message || err?.message || "Connection error";
           return {
             text: `${T.busyMsg}\n\n*(Details: ${reason})*`,
-            sources: []
+            sources: [],
+            isPdfReady: false
           };
         }
       }
 
-      return { text: T.busyMsg, sources: [] };
+      return { text: T.busyMsg, sources: [], isPdfReady: false };
     }
 
     // =========================================================
@@ -2239,6 +2556,8 @@ REASONING STYLE:
       const text = userInput.value.trim();
       if (!text && !currentAttachment) return;
 
+      const wantImgGen = isImageGenIntent(text, !!currentAttachment, imageModeActive);
+
       let chat = chats.find(c => c.id === currentChatId);
       if (!chat) {
         const titleBase = text || currentAttachment?.name || T.newChat;
@@ -2254,6 +2573,7 @@ REASONING STYLE:
       const userMsg = {
         role: "user",
         text: text || T.defaultFilePrompt,
+        isImageGenRequest: wantImgGen,
         attachmentName: currentAttachment ? currentAttachment.name : null,
         thumbUrl: currentAttachment?.kind === "image" ? currentAttachment.dataUrl : null,
         attachment: currentAttachment ? { ...currentAttachment } : null
@@ -2263,6 +2583,7 @@ REASONING STYLE:
       userInput.value = "";
       userInput.style.height = "auto";
       clearAttachment();
+      if (imageModeActive) toggleImageMode(false);
       saveChats();
       renderHistory();
       renderChat();
@@ -2290,8 +2611,10 @@ REASONING STYLE:
       removeTyping();
       chat.messages.push({
         role: "ai",
-        text: result.text,
-        sources: result.sources || []
+        text: result.text || "",
+        generatedImage: result.generatedImage || null,
+        sources: result.sources || [],
+        isPdfReady: !!result.isPdfReady
       });
 
       chat.messages.forEach(m => {
@@ -2309,8 +2632,143 @@ REASONING STYLE:
     }
 
     // =========================================================
-    // 9. EXPORT, COPY & MARKDOWN RENDERER
+    // 9. PDF GENERATOR + IMAGE DOWNLOAD + EXPORT + MARKDOWN
     // =========================================================
+    function downloadGeneratedImage(index) {
+      const chat = chats.find(c => c.id === currentChatId);
+      const msg = chat?.messages?.[index];
+      if (!msg?.generatedImage) return;
+      const ext = msg.generatedImage.startsWith("data:image/png") ? "png" : "jpg";
+      const a = document.createElement("a");
+      a.href = msg.generatedImage;
+      a.download = `as_ai_image_${Date.now()}.${ext}`;
+      a.click();
+    }
+
+    function buildPrintablePdfHtml(docTitle, bodyInnerHtml) {
+      const dateLabel = new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      return `
+        <div style="font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#0f172a;background:#ffffff;padding:8px 4px;line-height:1.62;font-size:13.5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1d4ed8;padding-bottom:10px;margin-bottom:16px;">
+            <div>
+              <div style="font-size:18px;font-weight:800;color:#1e3a8a;">AS AI &mdash; Aman Singh</div>
+              <div style="font-size:11.5px;color:#475569;">${escapeHtml(docTitle)}</div>
+            </div>
+            <div style="font-size:11px;color:#64748b;text-align:right;">${escapeHtml(dateLabel)}</div>
+          </div>
+          <div class="pdf-body">${bodyInnerHtml}</div>
+          <div style="margin-top:22px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:10.5px;color:#64748b;text-align:center;">
+            Generated by AS AI (Aman Singh)
+          </div>
+        </div>
+      `;
+    }
+
+    async function generatePdfFromHtml(filename, docTitle, innerHtml) {
+      const styledHtml = `
+        <style>
+          .pdf-body h1 { font-size: 18px; color: #0f172a; margin: 14px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+          .pdf-body h2 { font-size: 15.5px; color: #1e3a8a; margin: 12px 0 5px; }
+          .pdf-body h3 { font-size: 14px; color: #1e40af; margin: 10px 0 4px; }
+          .pdf-body ul, .pdf-body ol { margin: 6px 0 10px 22px; }
+          .pdf-body li { margin-bottom: 4px; }
+          .pdf-body blockquote { border-left: 3px solid #3b82f6; padding-left: 10px; color: #334155; margin: 8px 0; background: #f8fafc; padding: 6px 10px; }
+          .pdf-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+          .pdf-body th, .pdf-body td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; }
+          .pdf-body th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+          .pdf-body pre { background: #0f172a; color: #f8fafc; padding: 10px; border-radius: 6px; font-size: 11.5px; white-space: pre-wrap; word-break: break-word; margin: 8px 0; }
+          .pdf-body .code-header, .pdf-body .copy-code-btn { display: none !important; }
+          .pdf-body .inline-code { background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }
+          .pdf-body img { max-width: 100%; border-radius: 8px; margin: 8px 0; }
+          .pdf-body a { color: #1d4ed8; text-decoration: underline; }
+        </style>
+        ${buildPrintablePdfHtml(docTitle, innerHtml)}
+      `;
+
+      try {
+        await loadScriptOnce(
+          "html2pdf",
+          "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        );
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = styledHtml;
+        await window.html2pdf()
+          .set({
+            margin: [10, 10, 12, 10],
+            filename,
+            image: { type: "jpeg", quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+            pagebreak: { mode: ["css", "legacy"] }
+          })
+          .from(wrapper)
+          .save();
+      } catch (_) {
+        // Unbreakable fallback: clean print-to-PDF window
+        const win = window.open("", "_blank");
+        if (win) {
+          win.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(docTitle)}</title></head><body style="margin:20px;">${styledHtml}</body></html>`);
+          win.document.close();
+          setTimeout(() => win.print(), 350);
+        }
+      }
+    }
+
+    async function downloadMessagePDF(btn, index) {
+      const chat = chats.find(c => c.id === currentChatId);
+      const msg = chat?.messages?.[index];
+      if (!msg || !msg.text) return;
+
+      const origText = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = T.makingPdf;
+
+      const title = chat.messages[index - 1]?.text?.slice(0, 60) || chat.title || "AS AI Notes";
+      const safeFile = (title.replace(/[^a-z0-9]/gi, "_").toLowerCase().slice(0, 40) || "as_ai_document") + ".pdf";
+      await generatePdfFromHtml(safeFile, title, formatMarkdown(msg.text));
+
+      btn.disabled = false;
+      btn.innerText = origText;
+    }
+
+    async function exportCurrentChatPDF() {
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat || chat.messages.length === 0) {
+        alert(T.noExportChat);
+        return;
+      }
+
+      let combinedHtml = "";
+      chat.messages.forEach(m => {
+        if (m.role === "user") {
+          combinedHtml += `
+            <div style="margin:14px 0 6px;padding:8px 12px;background:#eff6ff;border-left:3px solid #1d4ed8;border-radius:6px;">
+              <div style="font-size:11px;font-weight:700;color:#1e40af;margin-bottom:2px;">YOU</div>
+              <div>${escapeHtml(m.text).replace(/\n/g, "<br>")}</div>
+            </div>
+          `;
+        } else {
+          const body = m.generatedImage
+            ? `<img src="${m.generatedImage}" alt="Generated Image" /><div style="font-size:11px;color:#475569;">${escapeHtml(m.text)}</div>`
+            : formatMarkdown(m.text);
+          combinedHtml += `
+            <div style="margin:8px 0 16px;padding:4px 2px;">
+              <div style="font-size:11px;font-weight:700;color:#0369a1;margin-bottom:4px;">AS AI</div>
+              <div>${body}</div>
+            </div>
+          `;
+        }
+      });
+
+      const safeFile = (chat.title.replace(/[^a-z0-9]/gi, "_").toLowerCase().slice(0, 40) || "as_ai_chat") + ".pdf";
+      await generatePdfFromHtml(safeFile, chat.title, combinedHtml);
+    }
+
     function exportCurrentChat() {
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat || chat.messages.length === 0) {
