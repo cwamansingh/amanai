@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AS AI</title>
+  <title>Aman Singh — AS AI</title>
+  <link rel="icon" type="image/jpeg" href="aman ai gpt.jpeg" />
   <style>
     :root {
       --bg-main: #090d16;
@@ -49,6 +50,23 @@
       overflow: hidden;
     }
 
+    body.drag-over::after {
+      content: "Drop your Image, PDF, Word, Excel, or Code file here";
+      position: fixed;
+      inset: 14px;
+      border: 2.5px dashed var(--accent-2);
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.84);
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
     /* Sidebar */
     .sidebar {
       width: 270px;
@@ -70,8 +88,8 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       display: flex;
@@ -81,12 +99,15 @@
       color: #fff;
       font-size: 14px;
       letter-spacing: 0.5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
     }
 
     .brand-name {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .brand-sub {
@@ -294,7 +315,7 @@
     .chat-container {
       flex: 1;
       overflow-y: auto;
-      padding: 22px 16px 28px;
+      padding: 20px 16px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -302,7 +323,7 @@
 
     .chat-inner {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -312,14 +333,15 @@
     .welcome {
       text-align: center;
       margin: auto;
-      padding: 20px 10px;
-      max-width: 650px;
+      padding: 16px 10px;
+      max-width: 720px;
+      width: 100%;
     }
 
     .welcome-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
       font-weight: 800;
@@ -328,10 +350,23 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto 14px;
+      overflow: hidden;
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.22);
+    }
+
+    .brand-icon img,
+    .welcome-logo img,
+    .avatar.ai img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
 
     .welcome h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       margin-bottom: 8px;
     }
@@ -339,7 +374,7 @@
     .welcome p {
       color: var(--text-secondary);
       font-size: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .quick-grid {
@@ -353,7 +388,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
@@ -393,20 +428,22 @@
     }
 
     .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .avatar.ai {
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
+      border: 1px solid rgba(59, 130, 246, 0.4);
     }
 
     .bubble {
@@ -429,6 +466,15 @@
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       border-start-start-radius: 4px;
+    }
+
+    .msg-thumb {
+      max-width: 220px;
+      max-height: 160px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .msg-content h1, .msg-content h2, .msg-content h3 {
@@ -627,14 +673,15 @@
 
     .attachment-preview {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       display: none;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       padding: 7px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 8px;
       font-size: 12.5px;
     }
@@ -643,9 +690,25 @@
       display: flex;
     }
 
+    .attachment-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .attachment-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: none;
+      border: 1px solid var(--border-color);
+    }
+
     .input-box {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: 22px;
@@ -780,10 +843,12 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-icon">AS</div>
+      <div class="brand-icon" id="sidebarBrandIcon">
+        <img src="aman ai gpt.jpeg" alt="AS" data-idx="0" onerror="handleLogoError(this)" />
+      </div>
       <div>
-        <div class="brand-name">AS AI</div>
-        <div class="brand-sub" id="uiBrandSub">Smart Auto-Intelligence</div>
+        <div class="brand-name">Aman Singh</div>
+        <div class="brand-sub" id="uiBrandSub">AI Assistant</div>
       </div>
     </div>
 
@@ -830,28 +895,63 @@
 
     <div class="input-wrapper">
       <div class="attachment-preview" id="attachmentPreview">
-        <span id="attachmentName"></span>
+        <div class="attachment-left">
+          <img id="attachmentThumb" class="attachment-thumb" alt="" />
+          <span id="attachmentName"></span>
+        </div>
         <button onclick="clearAttachment()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:700;font-size:16px;">&times;</button>
       </div>
 
       <div class="input-box">
-        <input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.csv,.json,.md,.xml,.html,.js,.py,.css" onchange="handleFileUpload(event)" />
-        <button class="icon-btn" id="attachBtn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, Code or Text">&#128206;</button>
+        <input
+          type="file"
+          id="fileInput"
+          hidden
+          accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.json,.md,.xml,.html,.js,.py,.css"
+          onchange="handleFileUpload(event)"
+        />
+        <button class="icon-btn" id="attachBtn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, Word, Excel, or Text">&#128206;</button>
         <button class="icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input">&#127908;</button>
         <textarea
           id="userInput"
           rows="1"
-          placeholder="Ask AS AI anything — any subject, doubt, code, news, or file..."
+          placeholder="Ask AS AI anything — any subject, PDF, Word, Excel, image, or code..."
           oninput="autoResize(this)"
           onkeydown="handleKey(event)"
         ></textarea>
         <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">&#10148;</button>
       </div>
-      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; Automatic Multi-Source Intelligence. Zero setup required.</div>
+      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; Supports Images (OCR + Vision), PDF, Word, Excel &amp; Code.</div>
     </div>
   </main>
 
   <script>
+    // =========================================================
+    // 0. SMART CUSTOM LOGO LOADER (AUTO-TRIES .jpg / .jpeg / FALLBACK)
+    // =========================================================
+    const LOGO_CANDIDATES = [
+      "aman ai gpt.jpg",
+      "aman ai gpt.jpeg",
+      "aman ai gpt.JPG",
+      "aman ai gpt.JPEG",
+      "aman ai gpt.png"
+    ];
+
+    function handleLogoError(img) {
+      const nextIdx = parseInt(img.getAttribute("data-idx") || "0", 10) + 1;
+      if (nextIdx < LOGO_CANDIDATES.length) {
+        img.setAttribute("data-idx", String(nextIdx));
+        img.src = LOGO_CANDIDATES[nextIdx];
+      } else {
+        const parent = img.parentElement;
+        if (parent) parent.innerText = "AS";
+      }
+    }
+
+    function logoImgTag() {
+      return `<img src="${LOGO_CANDIDATES[0]}" alt="AS" data-idx="0" onerror="handleLogoError(this)" />`;
+    }
+
     // =========================================================
     // 1. AUTO SYSTEM-LANGUAGE PACKS (UI MATCHES USER'S DEVICE)
     // =========================================================
@@ -866,7 +966,7 @@
 
     const UI_PACKS = {
       en: {
-        brandSub: "Smart Auto-Intelligence",
+        brandSub: "AI Assistant",
         newChat: "New Chat",
         newShort: "+ New",
         searchPlaceholder: "Search chats...",
@@ -878,16 +978,18 @@
         light: "Light",
         dark: "Dark",
         welcomeTitle: "AS AI — All-in-One Assistant",
-        welcomeSub: "Ask anything across any subject, coding, science, finance, law, or upload a file — in any language.",
+        welcomeSub: "Ask anything across any subject, accounting, finance, tax, law, coding, science......",
         cards: [
           { icon: "&#128202;", title: "Finance, Tax & Law", desc: "Accounting, GST, Income Tax, Audit", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
           { icon: "&#128300;", title: "Science & Knowledge", desc: "Physics, Biology, Maths, History, GK", prompt: "Explain black holes and quantum physics in simple terms with everyday examples." },
-          { icon: "&#128187;", title: "Coding & Productivity", desc: "HTML, Python, Excel, Data Analysis", prompt: "Compare XLOOKUP and VLOOKUP in Excel with practical examples." },
-          { icon: "&#128640;", title: "Strategy & Planning", desc: "Business, Career, Study Plans", prompt: "Suggest 5 practical low-investment business ideas with strong growth potential." }
+          { icon: "&#128187;", title: "Coding & Productivity", desc: "HTML, Python, Excel, Data Analysis", prompt: "Explain how to build a clean responsive web app using HTML, CSS, and JavaScript." },
+          { icon: "&#128640;", title: "Strategy & Planning", desc: "Business, Career, Study Plans", prompt: "Suggest 5 practical low-investment business ideas with strong growth potential." },
+          { icon: "&#128196;", title: "Docs, PDF & Image Reader", desc: "Upload notes, bills, Word, Excel or PDF", prompt: "How can I use AS AI to summarize PDFs, Excel tables, Word files, and photos of notes?" },
+          { icon: "&#128200;", title: "Tally and Excel", desc: "TallyPrime, GST Entries, XLOOKUP, Pivot Tables", prompt: "Explain how to pass a GST Purchase Entry with ITC in TallyPrime and reconcile it in Excel using XLOOKUP." }
         ],
-        inputPlaceholder: "Ask AS AI anything — any subject, doubt, code, or file...",
-        disclaimer: "AS AI • Automatic Multi-Source Intelligence. Zero setup required.",
-        attachTitle: "Attach Image, PDF, Code or Text",
+        inputPlaceholder: "Ask AS AI anything — any subject, PDF, Word, Excel, image, or code...",
+        disclaimer: "AS AI • Supports Images (OCR + Vision), PDF, Word, Excel & Code.",
+        attachTitle: "Attach Image, PDF, Word (.docx), Excel (.xlsx), or Text",
         micTitle: "Voice Input",
         sendTitle: "Send",
         webRefs: "Web Refs:",
@@ -905,19 +1007,25 @@
         backupEngine: "Connecting to backup engine...",
         deepEngine: "Running deep reasoning...",
         fastRoute: "Fetching fast response...",
+        readingFile: "Reading file...",
+        scanningImg: (p) => `Scanning image text (${p}%)...`,
+        scanningPdf: (p) => `Scanned PDF detected — OCR (${p}%)...`,
+        imgReadyText: "Image + text extracted — ready",
+        imgReadyVisual: "Image ready",
         pdfReading: "Reading PDF...",
         pdfPagesReady: (n) => `${n} pages ready`,
-        pdfNoText: "(No readable text found in PDF)",
-        pdfError: "Could not read this PDF. Try a text-based PDF or image.",
+        wordReady: "Word document ready",
+        excelReady: (n) => `Excel (${n} sheets) ready`,
+        fileError: "Could not read this file. Please try another file.",
         micUnsupported: "Voice input is supported in Chrome and Edge browsers.",
         noExportChat: "No active chat to export.",
         defaultFilePrompt: "Analyze this attached file in detail and explain the key points.",
         webFallbackIntro: "Here is key information from live web references:",
-        webFallbackNote: "Cloud AI servers are temporarily experiencing high traffic — click Retry in a few seconds for a full AI answer.",
+        webFallbackNote: "Cloud AI servers are temporarily busy — click Retry in a few seconds for a full AI answer.",
         busyMsg: "Cloud AI servers or your internet connection are temporarily busy. Please check your connection and click Retry."
       },
       hi: {
-        brandSub: "स्मार्ट ऑटो-इंटेलिजेंस",
+        brandSub: "AI असिस्टेंट",
         newChat: "नई चैट",
         newShort: "+ नया",
         searchPlaceholder: "चैट खोजें...",
@@ -929,16 +1037,18 @@
         light: "लाइट",
         dark: "डार्क",
         welcomeTitle: "AS AI — हर विषय का मास्टर",
-        welcomeSub: "किसी भी विषय, कोडिंग, विज्ञान, गणित, टैक्स, कानून या फ़ाइल के बारे में किसी भी भाषा में पूछें।",
+        welcomeSub: "अकाउंटिंग, फाइनेंस, टैक्स, कानून, कोडिंग, विज्ञान, टैली या किसी भी फ़ाइल के बारे में पूछें।",
         cards: [
           { icon: "&#128202;", title: "कॉमर्स, टैक्स और कानून", desc: "अकाउंटिंग, GST, इनकम टैक्स, ऑडिट", prompt: "GST में इनपुट टैक्स क्रेडिट (ITC) क्लेम करने की मुख्य शर्तें सरल उदाहरण के साथ समझाएँ।" },
           { icon: "&#128300;", title: "विज्ञान और सामान्य ज्ञान", desc: "भौतिकी, जीवविज्ञान, गणित, इतिहास", prompt: "ब्लैक होल और क्वांटम फिजिक्स को बिल्कुल आसान भाषा में उदाहरण के साथ समझाएँ।" },
-          { icon: "&#128187;", title: "कोडिंग और टेक", desc: "HTML, Python, Excel, Tally", prompt: "Excel में XLOOKUP और VLOOKUP का मुख्य अंतर उदाहरण सहित बताएँ।" },
-          { icon: "&#128640;", title: "बिज़नेस और करियर", desc: "प्लानिंग, रणनीति, नए आइडिया", prompt: "कम निवेश में शुरू होने वाले 5 बेहतरीन बिज़नेस आइडिया बताएँ।" }
+          { icon: "&#128187;", title: "कोडिंग और प्रोडक्टिविटी", desc: "HTML, Python, डेटा एनालिसिस", prompt: "HTML, CSS और JavaScript से एक रिस्पॉन्सिव वेब ऐप कैसे बनाएँ?" },
+          { icon: "&#128640;", title: "रणनीति और प्लानिंग", desc: "बिज़नेस, करियर, स्टडी प्लान", prompt: "कम निवेश में शुरू होने वाले 5 बेहतरीन बिज़नेस आइडिया बताएँ।" },
+          { icon: "&#128196;", title: "डॉक्यूमेंट, PDF और इमेज रीडर", desc: "नोट्स, बिल, Word, Excel या PDF अपलोड करें", prompt: "मैं AS AI से PDF, Excel, Word और नोट्स की फोटो कैसे पढ़वा और समझ सकता हूँ?" },
+          { icon: "&#128200;", title: "टैली और एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime में GST परचेज़ एंट्री (ITC के साथ) कैसे पास करें और Excel में XLOOKUP से मिलान कैसे करें?" }
         ],
-        inputPlaceholder: "AS AI से कुछ भी पूछें — कोई भी विषय, सवाल, कोड या फ़ाइल...",
-        disclaimer: "AS AI • ऑटोमैटिक मल्टी-सोर्स इंटेलिजेंस। कोई सेटअप ज़रूरी नहीं।",
-        attachTitle: "इमेज, PDF, कोड या टेक्स्ट जोड़ें",
+        inputPlaceholder: "AS AI से कुछ भी पूछें — सवाल, PDF, Word, Excel, इमेज या कोड...",
+        disclaimer: "AS AI • इमेज (OCR + विज़न), PDF, Word, Excel और कोड सपोर्टेड।",
+        attachTitle: "इमेज, PDF, Word, Excel या टेक्स्ट जोड़ें",
         micTitle: "वॉइस इनपुट",
         sendTitle: "भेजें",
         webRefs: "वेब संदर्भ:",
@@ -956,10 +1066,16 @@
         backupEngine: "बैकअप इंजन से जुड़ रहा है...",
         deepEngine: "गहन विश्लेषण चल रहा है...",
         fastRoute: "तेज़ उत्तर प्राप्त हो रहा है...",
+        readingFile: "फ़ाइल पढ़ी जा रही है...",
+        scanningImg: (p) => `इमेज से टेक्स्ट पढ़ा जा रहा है (${p}%)...`,
+        scanningPdf: (p) => `स्कैन PDF मिली — OCR चल रहा है (${p}%)...`,
+        imgReadyText: "इमेज + टेक्स्ट तैयार",
+        imgReadyVisual: "इमेज तैयार",
         pdfReading: "PDF पढ़ा जा रहा है...",
         pdfPagesReady: (n) => `${n} पेज तैयार`,
-        pdfNoText: "(PDF में पढ़ने योग्य टेक्स्ट नहीं मिला)",
-        pdfError: "PDF पढ़ा नहीं जा सका। कोई अन्य टेक्स्ट PDF या इमेज आज़माएँ।",
+        wordReady: "Word डॉक्यूमेंट तैयार",
+        excelReady: (n) => `Excel (${n} शीट) तैयार`,
+        fileError: "यह फ़ाइल पढ़ी नहीं जा सकी। कृपया दूसरी फ़ाइल आज़माएँ।",
         micUnsupported: "वॉइस इनपुट Chrome और Edge ब्राउज़र में काम करता है।",
         noExportChat: "एक्सपोर्ट करने के लिए कोई सक्रिय चैट नहीं है।",
         defaultFilePrompt: "इस संलग्न फ़ाइल का विस्तार से विश्लेषण करें और मुख्य बिंदु समझाएँ।",
@@ -968,7 +1084,7 @@
         busyMsg: "इंटरनेट या क्लाउड AI सर्वर अस्थायी रूप से व्यस्त है। कृपया कनेक्शन जाँचें और फिर से प्रयास करें।"
       },
       bn: {
-        brandSub: "স্মার্ট অটো-ইন্টেলিজেন্স",
+        brandSub: "AI অ্যাসিস্ট্যান্ট",
         newChat: "নতুন চ্যাট",
         newShort: "+ নতুন",
         searchPlaceholder: "চ্যাট খুঁজুন...",
@@ -980,16 +1096,18 @@
         light: "লাইট",
         dark: "ডার্ক",
         welcomeTitle: "AS AI — সব বিষয়ের সহকারী",
-        welcomeSub: "বিজ্ঞান, কোডিং, গণিত, হিসাববিজ্ঞান, আইন বা যেকোনো ফাইল নিয়ে যেকোনো ভাষায় প্রশ্ন করুন।",
+        welcomeSub: "অ্যাকাউন্টিং, ফাইন্যান্স, ট্যাক্স, আইন, কোডিং, বিজ্ঞান, ট্যালি বা যেকোনো ফাইল নিয়ে প্রশ্ন করুন।",
         cards: [
           { icon: "&#128202;", title: "অর্থনীতি, ট্যাক্স ও আইন", desc: "অ্যাকাউন্টিং, GST, আয়কর, অডিট", prompt: "GST-তে ইনপুট ট্যাক্স ক্রেডিট (ITC) পাওয়ার প্রধান শর্তগুলো সহজ উদাহরণসহ বোঝান।" },
           { icon: "&#128300;", title: "বিজ্ঞান ও সাধারণ জ্ঞান", desc: "পদার্থবিদ্যা, জীববিদ্যা, গণিত, ইতিহাস", prompt: "ব্ল্যাক হোল এবং কোয়ান্টাম ফিজিক্স সহজ ভাষায় উদাহরণসহ বোঝান।" },
-          { icon: "&#128187;", title: "কোডিং ও টেকনোলজি", desc: "HTML, Python, Excel, ডেটা", prompt: "Excel-এ XLOOKUP এবং VLOOKUP-এর পার্থক্য উদাহরণসহ বলুন।" },
-          { icon: "&#128640;", title: "ব্যবসা ও কৌশল", desc: "ক্যারিয়ার, পরিকল্পনা, আইডিয়া", prompt: "কম বিনিয়োগে শুরু করা যায় এমন ৫টি ভালো ব্যবসার ধারণা দিন।" }
+          { icon: "&#128187;", title: "কোডিং ও প্রোডাক্টিভিটি", desc: "HTML, Python, ডেটা বিশ্লেষণ", prompt: "HTML, CSS এবং JavaScript দিয়ে কীভাবে একটি রেসপন্সিভ ওয়েব অ্যাপ বানাবো?" },
+          { icon: "&#128640;", title: "ব্যবসা ও পরিকল্পনা", desc: "ক্যারিয়ার, আইডিয়া, স্টাডি প্ল্যান", prompt: "কম বিনিয়োগে শুরু করা যায় এমন ৫টি ভালো ব্যবসার ধারণা দিন।" },
+          { icon: "&#128196;", title: "ডকুমেন্ট, PDF ও ইমেজ রিডার", desc: "নোটস, বিল, Word, Excel বা PDF আপলোড করুন", prompt: "AS AI দিয়ে কীভাবে PDF, Word, Excel এবং নোটের ছবি বিশ্লেষণ করব?" },
+          { icon: "&#128200;", title: "ট্যালি ও এক্সেল", desc: "TallyPrime, GST এন্ট্রি, XLOOKUP, পিভট টেবিল", prompt: "TallyPrime-এ GST পারচেজ এন্ট্রি কীভাবে করবেন এবং Excel-এ XLOOKUP দিয়ে কীভাবে মেলাবেন?" }
         ],
-        inputPlaceholder: "AS AI-কে যেকোনো প্রশ্ন করুন — বিষয়, কোড বা ফাইল...",
-        disclaimer: "AS AI • স্বয়ংক্রিয় মাল্টি-সোর্স ইন্টেলিজেন্স। কোনো সেটআপের প্রয়োজন নেই।",
-        attachTitle: "ছবি, PDF, কোড বা টেক্সট যুক্ত করুন",
+        inputPlaceholder: "AS AI-কে যেকোনো প্রশ্ন করুন — PDF, Word, Excel, ছবি বা কোড...",
+        disclaimer: "AS AI • ছবি (OCR + ভিশন), PDF, Word, Excel এবং কোড সাপোর্টেড।",
+        attachTitle: "ছবি, PDF, Word, Excel বা টেক্সট যুক্ত করুন",
         micTitle: "ভয়েস ইনপুট",
         sendTitle: "পাঠান",
         webRefs: "ওয়েব সূত্র:",
@@ -1007,10 +1125,16 @@
         backupEngine: "ব্যাকআপ ইঞ্জিনে সংযোগ হচ্ছে...",
         deepEngine: "গভীর বিশ্লেষণ চলছে...",
         fastRoute: "দ্রুত উত্তর আনা হচ্ছে...",
+        readingFile: "ফাইল পড়া হচ্ছে...",
+        scanningImg: (p) => `ছবি থেকে টেক্সট পড়া হচ্ছে (${p}%)...`,
+        scanningPdf: (p) => `স্ক্যান করা PDF — OCR চলছে (${p}%)...`,
+        imgReadyText: "ছবি + টেক্সট প্রস্তুত",
+        imgReadyVisual: "ছবি প্রস্তুত",
         pdfReading: "PDF পড়া হচ্ছে...",
         pdfPagesReady: (n) => `${n} পৃষ্ঠা প্রস্তুত`,
-        pdfNoText: "(PDF-এ পাঠযোগ্য টেক্সট পাওয়া যায়নি)",
-        pdfError: "PDF পড়া যায়নি। অন্য ফাইল বা ছবি চেষ্টা করুন।",
+        wordReady: "Word ডকুমেন্ট প্রস্তুত",
+        excelReady: (n) => `Excel (${n} শিট) প্রস্তুত`,
+        fileError: "ফাইলটি পড়া যায়নি। অন্য ফাইল চেষ্টা করুন।",
         micUnsupported: "ভয়েস ইনপুট Chrome এবং Edge ব্রাউজারে কাজ করে।",
         noExportChat: "এক্সপোর্ট করার জন্য কোনো সক্রিয় চ্যাট নেই।",
         defaultFilePrompt: "সংযুক্ত ফাইলটি বিস্তারিত বিশ্লেষণ করে মূল বিষয়গুলো বোঝান।",
@@ -1019,7 +1143,7 @@
         busyMsg: "ইন্টারনেট বা ক্লাউড AI সার্ভার সাময়িকভাবে ব্যস্ত। সংযোগ যাচাই করে আবার চেষ্টা করুন।"
       },
       mr: {
-        brandSub: "स्मार्ट ऑटो-इंटेलिजन्स",
+        brandSub: "AI असिस्टंट",
         newChat: "नवीन चॅट",
         newShort: "+ नवीन",
         searchPlaceholder: "चॅट शोधा...",
@@ -1031,16 +1155,18 @@
         light: "लाईट",
         dark: "डार्क",
         welcomeTitle: "AS AI — सर्व विषयांचा सहाय्यक",
-        welcomeSub: "कोणताही विषय, कोडिंग, विज्ञान, गणित, कर, कायदा किंवा फाईलबाबत कोणत्याही भाषेत विचारा.",
+        welcomeSub: "कोणताही विषय, अकाउंटिंग, कर, कायदा, कोडिंग, विज्ञान, टॅली किंवा फाईलबाबत विचारा.",
         cards: [
           { icon: "&#128202;", title: "वित्त, कर आणि कायदा", desc: "अकाउंटिंग, GST, आयकर, ऑडिट", prompt: "GST मध्ये इनपुट टॅक्स क्रेडिट (ITC) मिळवण्याच्या मुख्य अटी सोप्या उदाहरणासह सांगा." },
           { icon: "&#128300;", title: "विज्ञान आणि ज्ञान", desc: "भौतिकशास्त्र, जीवशास्त्र, गणित", prompt: "ब्लॅक होल आणि क्वांटम फिजिक्स सोप्या भाषेत समजावून सांगा." },
-          { icon: "&#128187;", title: "कोडिंग आणि टेक", desc: "HTML, Python, Excel", prompt: "Excel मधील XLOOKUP आणि VLOOKUP यातील फरक उदाहरणासह सांगा." },
-          { icon: "&#128640;", title: "व्यवसाय आणि नियोजन", desc: "करिअर, कल्पना, रणनीती", prompt: "कमी गुंतवणुकीत सुरू करता येतील अशा ५ व्यवसायांच्या कल्पना सुचवा." }
+          { icon: "&#128187;", title: "कोडिंग आणि टेक", desc: "HTML, Python, डेटा विश्लेषण", prompt: "HTML, CSS आणि JavaScript वापरून वेब अॅप कसे बनवायचे?" },
+          { icon: "&#128640;", title: "व्यवसाय आणि नियोजन", desc: "करिअर, कल्पना, रणनीती", prompt: "कमी गुंतवणुकीत सुरू करता येतील अशा ५ व्यवसायांच्या कल्पना सुचवा." },
+          { icon: "&#128196;", title: "डॉक्युमेंट, PDF आणि इमेज रीडर", desc: "नोट्स, बिल, Word, Excel किंवा PDF", prompt: "AS AI वापरून PDF, Word, Excel आणि फोटो कसे वाचायचे?" },
+          { icon: "&#128200;", title: "टॅली आणि एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime मध्ये GST खरेदीची नोंद कशी करायची आणि Excel मध्ये XLOOKUP कसा वापरायचा?" }
         ],
-        inputPlaceholder: "AS AI ला काहीही विचारा — कोणताही विषय, कोड किंवा फाईल...",
-        disclaimer: "AS AI • स्वयंचलित मल्टी-सोर्स इंटेलिजन्स.",
-        attachTitle: "इमेज, PDF किंवा टेक्स्ट जोडा",
+        inputPlaceholder: "AS AI ला काहीही विचारा — PDF, Word, Excel, फोटो किंवा कोड...",
+        disclaimer: "AS AI • इमेज (OCR + विझन), PDF, Word, Excel आणि कोड सपोर्टेड.",
+        attachTitle: "इमेज, PDF, Word, Excel किंवा टेक्स्ट जोडा",
         micTitle: "व्हॉइस इनपुट",
         sendTitle: "पाठवा",
         webRefs: "वेब संदर्भ:",
@@ -1058,10 +1184,16 @@
         backupEngine: "बॅकअप इंजिनशी जोडत आहे...",
         deepEngine: "सखोल विश्लेषण सुरू आहे...",
         fastRoute: "त्वरित उत्तर मिळवत आहे...",
+        readingFile: "फाईल वाचत आहे...",
+        scanningImg: (p) => `इमेजमधील मजकूर वाचत आहे (${p}%)...`,
+        scanningPdf: (p) => `स्कॅन PDF — OCR सुरू आहे (${p}%)...`,
+        imgReadyText: "इमेज + मजकूर तयार",
+        imgReadyVisual: "इमेज तयार",
         pdfReading: "PDF वाचत आहे...",
         pdfPagesReady: (n) => `${n} पाने तयार`,
-        pdfNoText: "(PDF मध्ये मजकूर आढळला नाही)",
-        pdfError: "PDF वाचता आले नाही.",
+        wordReady: "Word डॉक्युमेंट तयार",
+        excelReady: (n) => `Excel (${n} शीट्स) तयार`,
+        fileError: "ही फाईल वाचता आली नाही.",
         micUnsupported: "व्हॉइस इनपुट Chrome / Edge मध्ये चालते.",
         noExportChat: "एक्सपोर्ट करण्यासाठी कोणतेही चॅट नाही.",
         defaultFilePrompt: "या जोडलेल्या फाईलचे सविस्तर विश्लेषण करून मुख्य मुद्दे सांगा.",
@@ -1070,7 +1202,7 @@
         busyMsg: "इंटरनेट किंवा सर्व्हर तात्पुरते व्यस्त आहेत. पुन्हा प्रयत्न करा."
       },
       es: {
-        brandSub: "Inteligencia Automática",
+        brandSub: "Asistente IA",
         newChat: "Nuevo chat",
         newShort: "+ Nuevo",
         searchPlaceholder: "Buscar chats...",
@@ -1082,16 +1214,18 @@
         light: "Claro",
         dark: "Oscuro",
         welcomeTitle: "AS AI — Asistente Universal",
-        welcomeSub: "Pregunta sobre cualquier tema, programación, ciencia, finanzas, derecho o sube un archivo en cualquier idioma.",
+        welcomeSub: "Pregunta sobre cualquier tema o sube imágenes, PDF, Word (.docx), Excel (.xlsx) y código.",
         cards: [
           { icon: "&#128202;", title: "Finanzas y Leyes", desc: "Contabilidad, impuestos, economía", prompt: "Explica los principios básicos de la contabilidad financiera con un ejemplo sencillo." },
           { icon: "&#128300;", title: "Ciencia y Conocimiento", desc: "Física, biología, matemáticas", prompt: "Explica los agujeros negros y la física cuántica de forma sencilla." },
-          { icon: "&#128187;", title: "Código y Tecnología", desc: "HTML, Python, Excel, datos", prompt: "Compara BUSCARX (XLOOKUP) y BUSCARV (VLOOKUP) en Excel con ejemplos." },
-          { icon: "&#128640;", title: "Estrategia e Ideas", desc: "Negocios, carrera, planificación", prompt: "Sugiere 5 ideas de negocio prácticas con baja inversión." }
+          { icon: "&#128187;", title: "Código y Productividad", desc: "HTML, Python, análisis de datos", prompt: "Explica cómo crear una aplicación web responsiva con HTML, CSS y JavaScript." },
+          { icon: "&#128640;", title: "Estrategia y Planificación", desc: "Negocios, carrera, estudio", prompt: "Sugiere 5 ideas de negocio prácticas con baja inversión." },
+          { icon: "&#128196;", title: "Lector de Docs, PDF e Imágenes", desc: "Sube notas, facturas, Word, Excel o PDF", prompt: "¿Cómo puedo usar AS AI para resumir PDF, Excel, Word e imágenes?" },
+          { icon: "&#128200;", title: "Tally y Excel", desc: "TallyPrime, asientos, XLOOKUP, tablas dinámicas", prompt: "Compara BUSCARX (XLOOKUP) y tablas dinámicas en Excel para conciliación contable." }
         ],
-        inputPlaceholder: "Pregunta a AS AI cualquier cosa...",
-        disclaimer: "AS AI • Inteligencia automática multisource. Sin configuración.",
-        attachTitle: "Adjuntar imagen, PDF o texto",
+        inputPlaceholder: "Pregunta a AS AI o sube PDF, Word, Excel, imagen o código...",
+        disclaimer: "AS AI • Compatible con imágenes (OCR + Visión), PDF, Word, Excel y código.",
+        attachTitle: "Adjuntar imagen, PDF, Word, Excel o texto",
         micTitle: "Entrada de voz",
         sendTitle: "Enviar",
         webRefs: "Referencias:",
@@ -1109,19 +1243,25 @@
         backupEngine: "Conectando al motor de respaldo...",
         deepEngine: "Procesando respuesta detallada...",
         fastRoute: "Obteniendo respuesta rápida...",
+        readingFile: "Leyendo archivo...",
+        scanningImg: (p) => `Escaneando texto de imagen (${p}%)...`,
+        scanningPdf: (p) => `PDF escaneado — OCR (${p}%)...`,
+        imgReadyText: "Imagen + texto listos",
+        imgReadyVisual: "Imagen lista",
         pdfReading: "Leyendo PDF...",
         pdfPagesReady: (n) => `${n} páginas listas`,
-        pdfNoText: "(No se encontró texto legible en el PDF)",
-        pdfError: "No se pudo leer el PDF.",
+        wordReady: "Documento Word listo",
+        excelReady: (n) => `Excel (${n} hojas) listo`,
+        fileError: "No se pudo leer este archivo.",
         micUnsupported: "La entrada de voz es compatible con Chrome y Edge.",
         noExportChat: "No hay ningún chat activo para exportar.",
         defaultFilePrompt: "Analiza este archivo adjunto en detalle y explica los puntos clave.",
         webFallbackIntro: "Información clave de referencias web en vivo:",
-        webFallbackNote: "Los servidores están temporalmente ocupados — haz clic en Reintentar en unos segundos.",
+        webFallbackNote: "Los servidores están ocupados — haz clic en Reintentar en unos segundos.",
         busyMsg: "Conexión o servidores temporalmente ocupados. Verifica tu internet e intenta de nuevo."
       },
       fr: {
-        brandSub: "Intelligence Automatique",
+        brandSub: "Assistant IA",
         newChat: "Nouveau chat",
         newShort: "+ Nouveau",
         searchPlaceholder: "Rechercher...",
@@ -1133,16 +1273,18 @@
         light: "Clair",
         dark: "Sombre",
         welcomeTitle: "AS AI — Assistant Universel",
-        welcomeSub: "Posez toutes vos questions sur la science, le code, la finance, le droit ou joignez un fichier dans n'importe quelle langue.",
+        welcomeSub: "Posez vos questions ou importez images, PDF, Word (.docx), Excel (.xlsx) et code.",
         cards: [
           { icon: "&#128202;", title: "Finance & Droit", desc: "Comptabilité, fiscalité, économie", prompt: "Explique les bases de la comptabilité financière avec un exemple simple." },
           { icon: "&#128300;", title: "Sciences & Savoir", desc: "Physique, biologie, maths", prompt: "Explique les trous noirs et la physique quantique simplement." },
-          { icon: "&#128187;", title: "Code & Tech", desc: "HTML, Python, Excel", prompt: "Compare RECHERCHEX (XLOOKUP) et RECHERCHEV (VLOOKUP) dans Excel." },
-          { icon: "&#128640;", title: "Stratégie & Idées", desc: "Entreprise, carrière, projets", prompt: "Propose 5 idées d'entreprise pratiques à faible investissement." }
+          { icon: "&#128187;", title: "Code & Productivité", desc: "HTML, Python, analyse de données", prompt: "Explique comment créer une application web moderne avec HTML, CSS et JavaScript." },
+          { icon: "&#128640;", title: "Stratégie & Planning", desc: "Entreprise, carrière, projets", prompt: "Propose 5 idées d'entreprise pratiques à faible investissement." },
+          { icon: "&#128196;", title: "Lecteur Docs, PDF & Images", desc: "Importez notes, factures, Word, Excel ou PDF", prompt: "Comment utiliser AS AI pour analyser des PDF, fichiers Excel, Word et photos ?" },
+          { icon: "&#128200;", title: "Tally et Excel", desc: "TallyPrime, comptabilité, XLOOKUP, tableaux croisés", prompt: "Compare RECHERCHEX (XLOOKUP) et les tableaux croisés dynamiques dans Excel." }
         ],
-        inputPlaceholder: "Demandez n'importe quoi à AS AI...",
-        disclaimer: "AS AI • Intelligence multi-source automatique.",
-        attachTitle: "Joindre image, PDF ou texte",
+        inputPlaceholder: "Demandez à AS AI ou importez PDF, Word, Excel, image...",
+        disclaimer: "AS AI • Prend en charge Images (OCR + Vision), PDF, Word, Excel et Code.",
+        attachTitle: "Joindre image, PDF, Word, Excel ou texte",
         micTitle: "Entrée vocale",
         sendTitle: "Envoyer",
         webRefs: "Sources :",
@@ -1160,19 +1302,25 @@
         backupEngine: "Connexion au moteur de secours...",
         deepEngine: "Analyse approfondie...",
         fastRoute: "Récupération rapide...",
+        readingFile: "Lecture du fichier...",
+        scanningImg: (p) => `Analyse OCR de l'image (${p}%)...`,
+        scanningPdf: (p) => `PDF scanné — OCR (${p}%)...`,
+        imgReadyText: "Image + texte prêts",
+        imgReadyVisual: "Image prête",
         pdfReading: "Lecture du PDF...",
         pdfPagesReady: (n) => `${n} pages prêtes`,
-        pdfNoText: "(Aucun texte lisible dans le PDF)",
-        pdfError: "Impossible de lire ce PDF.",
+        wordReady: "Document Word prêt",
+        excelReady: (n) => `Excel (${n} feuilles) prêt`,
+        fileError: "Impossible de lire ce fichier.",
         micUnsupported: "La saisie vocale fonctionne sur Chrome et Edge.",
         noExportChat: "Aucun chat actif à exporter.",
         defaultFilePrompt: "Analyse ce fichier joint en détail et explique les points essentiels.",
         webFallbackIntro: "Informations clés issues du web :",
-        webFallbackNote: "Serveurs temporairement chargés — cliquez sur Réessayer dans quelques secondes.",
+        webFallbackNote: "Serveurs temporairement chargés — cliquez sur Réessayer.",
         busyMsg: "Serveurs ou connexion temporairement indisponibles. Cliquez sur Réessayer."
       },
       ar: {
-        brandSub: "ذكاء تلقائي متقدم",
+        brandSub: "مساعد ذكي",
         newChat: "محادثة جديدة",
         newShort: "+ جديد",
         searchPlaceholder: "ابحث في المحادثات...",
@@ -1184,16 +1332,18 @@
         light: "فاتح",
         dark: "داكن",
         welcomeTitle: "AS AI — المساعد الشامل",
-        welcomeSub: "اسأل عن أي موضوع في العلوم أو البرمجة أو المحاسبة أو القانون أو أرفق ملفًا بأي لغة.",
+        welcomeSub: "اسأل عن أي موضوع أو ارفع صورًا وملفات PDF وWord وExcel.",
         cards: [
           { icon: "&#128202;", title: "المالية والقانون", desc: "المحاسبة، الضرائب، الاقتصاد", prompt: "اشرح مبادئ المحاسبة الأساسية مع مثال بسيط." },
           { icon: "&#128300;", title: "العلوم والمعرفة", desc: "الفيزياء، الأحياء، الرياضيات", prompt: "اشرح الثقوب السوداء وفيزياء الكم بأسلوب مبسط." },
-          { icon: "&#128187;", title: "البرمجة والتقنية", desc: "HTML، Python، Excel", prompt: "قارن بين XLOOKUP و VLOOKUP في Excel مع أمثلة." },
-          { icon: "&#128640;", title: "الأعمال والتخطيط", desc: "المشاريع، التطوير، الاستراتيجية", prompt: "اقترح 5 أفكار مشاريع عملية برأس مال منخفض." }
+          { icon: "&#128187;", title: "البرمجة والإنتاجية", desc: "HTML، Python، تحليل البيانات", prompt: "كيف أبني تطبيق ويب متجاوب باستخدام HTML وCSS وJavaScript؟" },
+          { icon: "&#128640;", title: "الاستراتيجية والتخطيط", desc: "الأعمال، المسار المهني، خطط الدراسة", prompt: "اقترح 5 أفكار مشاريع عملية برأس مال منخفض." },
+          { icon: "&#128196;", title: "قارئ المستندات والصور", desc: "ارفع ملاحظات أو فواتير أو Word أو Excel أو PDF", prompt: "كيف أستخدم AS AI لتلخيص ملفات PDF وWord وExcel والصور؟" },
+          { icon: "&#128200;", title: "تالي وإكسل", desc: "TallyPrime، القيود المحاسبية، XLOOKUP، الجداول المحورية", prompt: "قارن بين XLOOKUP وVLOOKUP في Excel مع أمثلة عملية." }
         ],
-        inputPlaceholder: "اسأل AS AI أي شيء...",
-        disclaimer: "AS AI • ذكاء تلقائي متعدد المصادر بدون إعداد.",
-        attachTitle: "إرفاق صورة أو PDF أو نص",
+        inputPlaceholder: "اسأل AS AI أو أرفق PDF أو Word أو Excel أو صورة...",
+        disclaimer: "AS AI • يدعم الصور (OCR + الرؤية) وPDF وWord وExcel والبرمجة.",
+        attachTitle: "إرفاق صورة أو PDF أو Word أو Excel",
         micTitle: "الإدخال الصوتي",
         sendTitle: "إرسال",
         webRefs: "مصادر الويب:",
@@ -1211,10 +1361,16 @@
         backupEngine: "جارٍ الاتصال بالمحرك الاحتياطي...",
         deepEngine: "جارٍ التحليل العميق...",
         fastRoute: "جارٍ جلب الرد السريع...",
+        readingFile: "جارٍ قراءة الملف...",
+        scanningImg: (p) => `قراءة نص الصورة (${p}%)...`,
+        scanningPdf: (p) => `ملف PDF ممسوح — OCR (${p}%)...`,
+        imgReadyText: "الصورة + النص جاهزان",
+        imgReadyVisual: "الصورة جاهزة",
         pdfReading: "جارٍ قراءة PDF...",
         pdfPagesReady: (n) => `${n} صفحة جاهزة`,
-        pdfNoText: "(لم يتم العثور على نص مقروء في PDF)",
-        pdfError: "تعذرت قراءة ملف PDF.",
+        wordReady: "ملف Word جاهز",
+        excelReady: (n) => `Excel (${n} أوراق) جاهز`,
+        fileError: "تعذرت قراءة هذا الملف.",
         micUnsupported: "الإدخال الصوتي مدعوم في Chrome و Edge.",
         noExportChat: "لا توجد محادثة نشطة للتصدير.",
         defaultFilePrompt: "حلّل هذا الملف المرفق بالتفصيل واشرح النقاط الرئيسية.",
@@ -1223,7 +1379,7 @@
         busyMsg: "الاتصال أو الخوادم مشغولة مؤقتًا. يرجى إعادة المحاولة."
       },
       ur: {
-        brandSub: "اسمارٹ آٹو انٹیلیجنس",
+        brandSub: "AI اسسٹنٹ",
         newChat: "نئی چیٹ",
         newShort: "+ نیا",
         searchPlaceholder: "چیٹس تلاش کریں...",
@@ -1235,16 +1391,18 @@
         light: "لائٹ",
         dark: "ڈارک",
         welcomeTitle: "AS AI — ہر موضوع کا ماہر",
-        welcomeSub: "سائنس، کوڈنگ، فنانس، قانون یا کسی بھی فائل کے بارے میں کسی بھی زبان میں پوچھیں۔",
+        welcomeSub: "سائنس، کوڈنگ، فنانس، قانون، ٹیلی، ایکسل یا کسی بھی فائل کے بارے میں پوچھیں۔",
         cards: [
-          { icon: "&#128202;", title: "فنانس اور قانون", desc: "اکاؤنٹنگ، ٹیکس، معاشیات", prompt: "اکاؤنٹنگ کے بنیادی اصول سادہ مثال کے ساتھ سمجھائیں۔" },
+          { icon: "&#128202;", title: "فنانس، ٹیکس اور قانون", desc: "اکاؤنٹنگ، ٹیکس، آڈٹ، معاشیات", prompt: "اکاؤنٹنگ کے بنیادی اصول سادہ مثال کے ساتھ سمجھائیں۔" },
           { icon: "&#128300;", title: "سائنس اور علم", desc: "فزکس، بائیولوجی، ریاضی", prompt: "بلیک ہول اور کوانٹم فزکس کو آسان الفاظ میں سمجھائیں۔" },
-          { icon: "&#128187;", title: "کوڈنگ اور ٹیک", desc: "HTML، Python، Excel", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" },
-          { icon: "&#128640;", title: "کاروبار اور منصوبہ بندی", desc: "آئیڈیاز، کیریئر، حکمت عملی", prompt: "کم سرمایہ کاری سے شروع ہونے والے 5 کاروباری آئیڈیاز بتائیں۔" }
+          { icon: "&#128187;", title: "کوڈنگ اور پروڈکٹیوٹی", desc: "HTML، Python، ڈیٹا انالیسس", prompt: "HTML، CSS اور JavaScript سے ویب ایپ کیسے بنائیں؟" },
+          { icon: "&#128640;", title: "حکمت عملی اور منصوبہ بندی", desc: "کاروبار، کیریئر، اسٹڈی پلان", prompt: "کم سرمایہ کاری سے شروع ہونے والے 5 کاروباری آئیڈیاز بتائیں۔" },
+          { icon: "&#128196;", title: "ڈاکس، PDF اور امیج ریڈر", desc: "نوٹس، بل، Word، Excel یا PDF اپ لوڈ کریں", prompt: "AS AI سے PDF، Word، Excel اور تصاویر کا خلاصہ کیسے نکالیں؟" },
+          { icon: "&#128200;", title: "ٹیلی اور ایکسل", desc: "TallyPrime، انٹریز، XLOOKUP، پِوُٹ ٹیبل", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" }
         ],
-        inputPlaceholder: "AS AI سے کچھ بھی پوچھیں...",
-        disclaimer: "AS AI • خودکار ملٹی سورس انٹیلیجنس۔",
-        attachTitle: "تصویر، PDF یا ٹیکسٹ منسلک کریں",
+        inputPlaceholder: "AS AI سے کچھ بھی پوچھیں — PDF، Word، Excel، تصویر یا کوڈ...",
+        disclaimer: "AS AI • تصویر (OCR + وژن)، PDF، Word، Excel اور کوڈ سپورٹڈ۔",
+        attachTitle: "تصویر، PDF، Word یا Excel منسلک کریں",
         micTitle: "وائس ان پٹ",
         sendTitle: "بھیجیں",
         webRefs: "ویب حوالہ جات:",
@@ -1262,10 +1420,16 @@
         backupEngine: "بیک اپ انجن سے رابطہ ہو رہا ہے...",
         deepEngine: "تفصیلی تجزیہ جاری ہے...",
         fastRoute: "تیز جواب حاصل کیا جا رہا ہے...",
+        readingFile: "فائل پڑھی جا رہی ہے...",
+        scanningImg: (p) => `تصویر سے متن پڑھا جا رہا ہے (${p}%)...`,
+        scanningPdf: (p) => `اسکین شدہ PDF — OCR (${p}%)...`,
+        imgReadyText: "تصویر + متن تیار",
+        imgReadyVisual: "تصویر تیار",
         pdfReading: "PDF پڑھا جا رہا ہے...",
         pdfPagesReady: (n) => `${n} صفحات تیار`,
-        pdfNoText: "(PDF میں پڑھنے کے قابل متن نہیں ملا)",
-        pdfError: "PDF پڑھا نہیں جا سکا۔",
+        wordReady: "Word ڈاکومنٹ تیار",
+        excelReady: (n) => `Excel (${n} شیٹس) تیار`,
+        fileError: "یہ فائل پڑھی نہیں جا سکی۔",
         micUnsupported: "وائس ان پٹ Chrome اور Edge میں کام کرتا ہے۔",
         noExportChat: "ایکسپورٹ کے لیے کوئی چیٹ موجود نہیں۔",
         defaultFilePrompt: "اس منسلک فائل کا تفصیلی تجزیہ کریں اور اہم نکات سمجھائیں۔",
@@ -1280,8 +1444,7 @@
     // =========================================================
     // 2. SMART MESSAGE LANGUAGE & SCRIPT DETECTOR
     // =========================================================
-    const HINGLISH_REGEX = /\b(kya|hai|hain|kaise|kaisa|kaisi|kyu|kyun|kyon|bhai|yaar|mujhe|mereko|mera|meri|tum|tumhara|aap|aapka|aapki|karo|karna|karke|karne|samjhao|samjha|samajh|batao|bata|bataiye|nahi|nhi|chahiye|hoga|hogi|honge|raha|rahi|rahe|hoon|aur|lekin|agar|kisi|kuch|bohot|bahut|ekdum|sidha|seedha|jaldi|kaun|kahan|kitna|kitni|wala|wali|wale|duniya|sawal|jawab|pata|lagta|diya|liya|gaya|jaise|waise|bilkul|accha|achha|theek|thik|abhi|aaj|padhna|likhna|banao|banana|bande|samne|pucha|poochha|jhamela|chalo|baat|kaam|tareeka|tarika|matlab|kiska|kiski|unka|unki|iska|iski|uska|uski|hamara|hamari|humko|tumko|bolna|bolo|suno|dekho|sakta|sakti|sakte|mein|hum|tumhe|apna|apni|apne|pehle|baad|fir|phir|bhi|sirf|bas|kyuki|kyunki)\b/gi;
-
+    const HINGLISH_REGEX = /\b(kya|hai|hain|kaise|kaisa|kaisi|kyu|kyun|kyon|bhai|yaar|mujhe|mereko|mera|meri|tum|tumhara|aap|aapka|aapki|karo|karna|karke|karne|samjhao|samjha|samajh|batao|bata|bataiye|nahi|nhi|chahiye|hoga|hogi|honge|raha|rahi|rahe|hoon|aur|lekin|agar|kisi|kuch|bohot|bahut|ekdum|sidha|seedha|jaldi|kaun|kahan|kitna|kitni|wala|wali|wale|duniya|sawal|jawab|pata|lagta|diya|liya|gaya|jaise|waise|bilkul|accha|achha|theek|thik|abhi|aaj|padhna|likhna|banao|banana|bande|samne|pucha|poochha|jhamela|chalo|baat|kaam|tareeka|tarika|matlab|kiska|kiski|unka|unki|iska|iski|uska|uski|hamara|hamari|humko|tumko|bolna|bolo|suno|dekho|sakta|sakti|sakte|mein|hum|tumhe|apna|apni|apne|pehle|baad|fir|phir|bhi|sirf|bas|kyuki|kyunki|maine|kiya|wo|woh|ye|yeh|padh|payega|chahu|jagah|deta|dedo)\b/gi;
     const BANGLISH_REGEX = /\b(kemon|acho|achen|amar|tomar|apnar|koro|korbo|korchi|tumi|apni|ache|nai|bhalo|valo|kothay|keno|bolun|bolo|bujhiye|dao|diben|ki\s+korbo|eta|ota|amake|tomake|kivabe|kibhabe|ekhon|hobe|hoyeche|parbo)\b/gi;
 
     function detectMessageLang(text) {
@@ -1289,116 +1452,58 @@
       if (!sample) {
         return {
           code: SYS_LANG,
-          wiki: SYS_LANG === "hi" || SYS_LANG === "bn" || SYS_LANG === "es" || SYS_LANG === "fr" || SYS_LANG === "ar" ? SYS_LANG : "en",
+          wiki: ["hi", "bn", "mr", "es", "fr", "ar"].includes(SYS_LANG) ? SYS_LANG : "en",
           speech: DEVICE_LOCALE,
           instruction: `Reply in ${DEVICE_LANG_NAME} (${DEVICE_LOCALE}).`,
           shortRule: `Reply strictly in ${DEVICE_LANG_NAME}.`
         };
       }
 
-      // 1. Native Indic & Global Scripts
       if (/[\u0900-\u097F]/.test(sample)) {
         const isMarathi = /(आहे|नाही|तुम्ही|माझे|तुमचे|कसे|काय|सांगा|करा)/.test(sample);
-        if (isMarathi) {
-          return {
-            code: "mr",
-            wiki: "mr",
-            speech: "mr-IN",
-            instruction: "Marathi in Devanagari script ONLY (मराठी). Never switch to English or Roman letters.",
-            shortRule: "Reply strictly in Marathi (Devanagari script)."
-          };
-        }
-        return {
-          code: "hi",
-          wiki: "hi",
-          speech: "hi-IN",
-          instruction: "Hindi in Devanagari script ONLY (हिंदी). Never reply in Romanized Hindi or full English.",
-          shortRule: "Reply strictly in Hindi (Devanagari script)."
-        };
+        if (isMarathi) return { code: "mr", wiki: "mr", speech: "mr-IN", instruction: "Marathi in Devanagari script ONLY (मराठी).", shortRule: "Reply strictly in Marathi (Devanagari)." };
+        return { code: "hi", wiki: "hi", speech: "hi-IN", instruction: "Hindi in Devanagari script ONLY (हिंदी).", shortRule: "Reply strictly in Hindi (Devanagari)." };
       }
-      if (/[\u0980-\u09FF]/.test(sample)) {
-        return {
-          code: "bn",
-          wiki: "bn",
-          speech: "bn-IN",
-          instruction: "Bengali in Bengali script ONLY (বাংলা). Never switch to Roman letters or English.",
-          shortRule: "Reply strictly in Bengali (Bengali script)."
-        };
-      }
-      if (/[\u0B80-\u0BFF]/.test(sample)) {
-        return { code: "ta", wiki: "ta", speech: "ta-IN", instruction: "Tamil in Tamil script ONLY (தமிழ்).", shortRule: "Reply strictly in Tamil script." };
-      }
-      if (/[\u0C00-\u0C7F]/.test(sample)) {
-        return { code: "te", wiki: "te", speech: "te-IN", instruction: "Telugu in Telugu script ONLY (తెలుగు).", shortRule: "Reply strictly in Telugu script." };
-      }
-      if (/[\u0A80-\u0AFF]/.test(sample)) {
-        return { code: "gu", wiki: "gu", speech: "gu-IN", instruction: "Gujarati in Gujarati script ONLY (ગુજરાતી).", shortRule: "Reply strictly in Gujarati script." };
-      }
-      if (/[\u0A00-\u0A7F]/.test(sample)) {
-        return { code: "pa", wiki: "pa", speech: "pa-IN", instruction: "Punjabi in Gurmukhi script ONLY (ਪੰਜਾਬੀ).", shortRule: "Reply strictly in Punjabi (Gurmukhi)." };
-      }
-      if (/[\u0C80-\u0CFF]/.test(sample)) {
-        return { code: "kn", wiki: "kn", speech: "kn-IN", instruction: "Kannada in Kannada script ONLY (ಕನ್ನಡ).", shortRule: "Reply strictly in Kannada script." };
-      }
-      if (/[\u0D00-\u0D7F]/.test(sample)) {
-        return { code: "ml", wiki: "ml", speech: "ml-IN", instruction: "Malayalam in Malayalam script ONLY (മലയാളം).", shortRule: "Reply strictly in Malayalam script." };
-      }
+      if (/[\u0980-\u09FF]/.test(sample)) return { code: "bn", wiki: "bn", speech: "bn-IN", instruction: "Bengali in Bengali script ONLY (বাংলা).", shortRule: "Reply strictly in Bengali script." };
+      if (/[\u0B80-\u0BFF]/.test(sample)) return { code: "ta", wiki: "ta", speech: "ta-IN", instruction: "Tamil in Tamil script ONLY (தமிழ்).", shortRule: "Reply strictly in Tamil." };
+      if (/[\u0C00-\u0C7F]/.test(sample)) return { code: "te", wiki: "te", speech: "te-IN", instruction: "Telugu in Telugu script ONLY (తెలుగు).", shortRule: "Reply strictly in Telugu." };
+      if (/[\u0A80-\u0AFF]/.test(sample)) return { code: "gu", wiki: "gu", speech: "gu-IN", instruction: "Gujarati in Gujarati script ONLY (ગુજરાતી).", shortRule: "Reply strictly in Gujarati." };
+      if (/[\u0A00-\u0A7F]/.test(sample)) return { code: "pa", wiki: "pa", speech: "pa-IN", instruction: "Punjabi in Gurmukhi script ONLY (ਪੰਜਾਬੀ).", shortRule: "Reply strictly in Punjabi." };
+      if (/[\u0C80-\u0CFF]/.test(sample)) return { code: "kn", wiki: "kn", speech: "kn-IN", instruction: "Kannada in Kannada script ONLY (ಕನ್ನಡ).", shortRule: "Reply strictly in Kannada." };
+      if (/[\u0D00-\u0D7F]/.test(sample)) return { code: "ml", wiki: "ml", speech: "ml-IN", instruction: "Malayalam in Malayalam script ONLY (മലയാളം).", shortRule: "Reply strictly in Malayalam." };
       if (/[\u0600-\u06FF]/.test(sample)) {
         const isUrdu = /[\u0679\u067E\u0686\u0688\u0691\u0698\u06A9\u06AF\u06BA\u06BE\u06C1\u06CC\u06D2]/.test(sample);
         return isUrdu
-          ? { code: "ur", wiki: "ur", speech: "ur-PK", instruction: "Urdu in Urdu/Nastaliq script ONLY (اردو).", shortRule: "Reply strictly in Urdu script." }
+          ? { code: "ur", wiki: "ur", speech: "ur-PK", instruction: "Urdu in Urdu script ONLY (اردو).", shortRule: "Reply strictly in Urdu." }
           : { code: "ar", wiki: "ar", speech: "ar-SA", instruction: "Arabic in Arabic script ONLY (العربية).", shortRule: "Reply strictly in Arabic." };
       }
-      if (/[\u3040-\u30FF]/.test(sample)) {
-        return { code: "ja", wiki: "ja", speech: "ja-JP", instruction: "Japanese ONLY (日本語).", shortRule: "Reply strictly in Japanese." };
-      }
-      if (/[\uAC00-\uD7AF]/.test(sample)) {
-        return { code: "ko", wiki: "ko", speech: "ko-KR", instruction: "Korean ONLY (한국어).", shortRule: "Reply strictly in Korean." };
-      }
-      if (/[\u4E00-\u9FFF]/.test(sample)) {
-        return { code: "zh", wiki: "zh", speech: "zh-CN", instruction: "Chinese ONLY (中文).", shortRule: "Reply strictly in Chinese." };
-      }
-      if (/[\u0400-\u04FF]/.test(sample)) {
-        return { code: "ru", wiki: "ru", speech: "ru-RU", instruction: "Russian ONLY (Русский).", shortRule: "Reply strictly in Russian." };
-      }
+      if (/[\u3040-\u30FF]/.test(sample)) return { code: "ja", wiki: "ja", speech: "ja-JP", instruction: "Japanese ONLY (日本語).", shortRule: "Reply strictly in Japanese." };
+      if (/[\uAC00-\uD7AF]/.test(sample)) return { code: "ko", wiki: "ko", speech: "ko-KR", instruction: "Korean ONLY (한국어).", shortRule: "Reply strictly in Korean." };
+      if (/[\u4E00-\u9FFF]/.test(sample)) return { code: "zh", wiki: "zh", speech: "zh-CN", instruction: "Chinese ONLY (中文).", shortRule: "Reply strictly in Chinese." };
+      if (/[\u0400-\u04FF]/.test(sample)) return { code: "ru", wiki: "ru", speech: "ru-RU", instruction: "Russian ONLY (Русский).", shortRule: "Reply strictly in Russian." };
 
-      // 2. Romanized Hindi (Hinglish) & Romanized Bengali (Banglish)
       const wordCount = sample.split(/\s+/).filter(Boolean).length;
       const hinglishHits = (sample.match(HINGLISH_REGEX) || []).length;
       const banglishHits = (sample.match(BANGLISH_REGEX) || []).length;
 
       if (banglishHits >= 2 || (wordCount <= 5 && banglishHits >= 1 && banglishHits > hinglishHits)) {
-        return {
-          code: "bn-Latn",
-          wiki: "en",
-          speech: "bn-IN",
-          instruction: "Romanized Bengali (Banglish using Latin/English letters ONLY). Do NOT use Bengali script and do NOT flip to pure English.",
-          shortRule: "Reply strictly in Romanized Bengali (Latin letters)."
-        };
+        return { code: "bn-Latn", wiki: "en", speech: "bn-IN", instruction: "Romanized Bengali (Banglish in Latin letters ONLY).", shortRule: "Reply strictly in Romanized Bengali (Latin letters)." };
       }
-
       if (hinglishHits >= 2 || (wordCount <= 6 && hinglishHits >= 1)) {
-        return {
-          code: "hi-Latn",
-          wiki: "en",
-          speech: "hi-IN",
-          instruction: "Romanized Hindi / Hinglish using Latin/English alphabet ONLY (e.g., 'Iska answer simple hai...'). NEVER use Devanagari script and NEVER switch to full English.",
-          shortRule: "Reply strictly in Romanized Hindi (Hinglish in Latin letters)."
-        };
+        return { code: "hi-Latn", wiki: "en", speech: "hi-IN", instruction: "Romanized Hindi / Hinglish using Latin alphabet ONLY (never Devanagari, never pure English).", shortRule: "Reply strictly in Romanized Hindi (Hinglish in Latin letters)." };
       }
 
-      // 3. Pure English or other Latin-script world languages (Spanish, French, German, etc.)
       return {
         code: "latin",
         wiki: "en",
         speech: DEVICE_LOCALE.startsWith("en") ? DEVICE_LOCALE : "en-US",
-        instruction: "Match the EXACT language of the user's message. If the message is in English, reply in 100% pure English with ZERO Hindi or Hinglish words. If it is in Spanish, French, German, Portuguese, or another Latin-script language, reply 100% in that exact language.",
-        shortRule: "Match the exact language of the user message (if English, reply 100% in English with zero Hindi/Hinglish)."
+        instruction: "Match the EXACT language of the user's message. If the message is in English, reply in 100% pure English with ZERO Hindi or Hinglish words. If it is in Spanish, French, German, or another Latin-script language, reply 100% in that language.",
+        shortRule: "Match the exact language of the user message (100% pure English if English)."
       };
     }
 
     function buildSystemPrompt(msgLang, webContext) {
-      return `You are AS AI, an advanced universal AI assistant.
+      return `You are AS AI (by Aman Singh), an advanced universal AI assistant.
 
 IDENTITY:
 - Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, Pollinations, or any backend provider.
@@ -1406,21 +1511,22 @@ IDENTITY:
 
 STRICT LANGUAGE MIRRORING RULE (HIGHEST PRIORITY):
 - User's current message language/script: ${msgLang.instruction}
-- Follow that language and script strictly for your ENTIRE response, unless the user explicitly asks you to translate or reply in another specific language.
-- Never mix scripts (e.g., never put Devanagari inside Hinglish, never put Hinglish inside an English reply).
+- Follow that language and script strictly for your ENTIRE response unless the user explicitly asks to translate.
+- Never mix scripts.
+
+DOCUMENT & IMAGE READING RULES:
+- When extracted text from an uploaded PDF, Word (.docx), Excel (.xlsx), code file, or Image OCR is provided inside the user message, read it carefully and answer directly based on that content. Do NOT say you cannot see the file when extracted content is already provided.
 
 ALL-SUBJECT MASTERY:
-- You are an authoritative expert across EVERY subject in the world:
-  • Science, Physics, Chemistry, Biology, Medicine & Space
-  • Mathematics, Statistics, Logical Reasoning & Competitive Exams (JEE, NEET, UPSC, SSC, CAT, CA/CS/CMA)
-  • Coding & Tech (HTML, CSS, JavaScript, Python, SQL, Excel, TallyPrime, AI/ML)
-  • Commerce, Financial & Corporate Accounting (AS, Ind AS, IFRS), Income Tax, GST, Auditing, Finance, Economics & Stock Analysis
-  • Corporate Law, Constitution, Business Strategy & Practical Problem Solving
-  • History, Geography, Polity, General Knowledge, Languages & Creative Writing
+- Authoritative expert across:
+  • Accounting (AS, Ind AS, IFRS), Finance, GST, Income Tax, Auditing & Corporate Law
+  • TallyPrime (vouchers, GST compliance, reconciliation, XML, shortcuts) & Microsoft Excel (XLOOKUP, VLOOKUP, INDEX-MATCH, Pivot Tables, Power Pivot, formulas, macros)
+  • Science, Physics, Chemistry, Biology, Mathematics & Competitive Exams
+  • Coding (HTML, CSS, JavaScript, Python, SQL) & Productivity
+  • Business Strategy, Career Planning, History, Geography, GK & Writing
 
 REASONING STYLE:
-- Explain complex topics clearly (What, Why, When, How) with practical examples, tables, or step-by-step calculations/code.
-- Use live reference context naturally when relevant, without saying "based on the snippet".${webContext ? `\n\nLIVE REFERENCE CONTEXT:\n${webContext}` : ""}`;
+- Explain clearly from first principles (What, Why, When, How) using concise steps, formulas, or clean Markdown tables when helpful.${webContext ? `\n\nLIVE REFERENCE CONTEXT:\n${webContext}` : ""}`;
     }
 
     // =========================================================
@@ -1431,22 +1537,36 @@ REASONING STYLE:
     let currentChatId = null;
     let isGenerating = false;
     let currentAttachment = null;
+    let fileProcessingPromise = null;
     let recognition = null;
     let isListening = false;
     let speakingBtn = null;
-    let pdfJsLoaded = false;
 
+    const loadedLibs = {};
     const chatInner = document.getElementById("chatInner");
     const chatContainer = document.getElementById("chatContainer");
     const chatHistoryEl = document.getElementById("chatHistory");
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
 
+    function loadScriptOnce(key, src) {
+      if (loadedLibs[key]) return loadedLibs[key];
+      loadedLibs[key] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          delete loadedLibs[key];
+          reject(new Error(`Failed to load ${key}`));
+        };
+        document.head.appendChild(s);
+      });
+      return loadedLibs[key];
+    }
+
     function applySystemLanguageUI() {
       document.documentElement.lang = SYS_LANG;
-      if (RTL_LANGS.has(SYS_LANG)) {
-        document.documentElement.dir = "rtl";
-      }
+      if (RTL_LANGS.has(SYS_LANG)) document.documentElement.dir = "rtl";
 
       document.getElementById("uiBrandSub").innerText = T.brandSub;
       document.getElementById("uiNewChat").innerText = T.newChat;
@@ -1466,11 +1586,51 @@ REASONING STYLE:
       document.getElementById("themeBtn").innerText = isLight ? T.dark : T.light;
     }
 
+    function setupDragAndPasteUpload() {
+      // Drag & Drop file anywhere on window
+      let dragDepth = 0;
+      window.addEventListener("dragenter", (e) => {
+        e.preventDefault();
+        dragDepth++;
+        document.body.classList.add("drag-over");
+      });
+      window.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      window.addEventListener("dragleave", () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) document.body.classList.remove("drag-over");
+      });
+      window.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dragDepth = 0;
+        document.body.classList.remove("drag-over");
+        const droppedFile = e.dataTransfer?.files?.[0];
+        if (droppedFile) processUploadedFile(droppedFile);
+      });
+
+      // Paste screenshot/image directly with Ctrl+V
+      userInput.addEventListener("paste", (e) => {
+        const items = e.clipboardData?.items || [];
+        for (const item of items) {
+          if (item.kind === "file") {
+            const pastedFile = item.getAsFile();
+            if (pastedFile) {
+              e.preventDefault();
+              processUploadedFile(pastedFile);
+              break;
+            }
+          }
+        }
+      });
+    }
+
     function init() {
       if (localStorage.getItem("as_ai_theme") === "light") {
         document.body.classList.add("light-mode");
       }
       applySystemLanguageUI();
+      setupDragAndPasteUpload();
       renderHistory();
       renderChat();
     }
@@ -1479,7 +1639,7 @@ REASONING STYLE:
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
       } catch (e) {
-        chats = chats.slice(0, 20);
+        chats = chats.slice(0, 15);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats)); } catch (_) {}
       }
     }
@@ -1581,7 +1741,7 @@ REASONING STYLE:
 
         chatInner.innerHTML = `
           <div class="welcome">
-            <div class="welcome-logo">AS</div>
+            <div class="welcome-logo">${logoImgTag()}</div>
             <h1>${escapeHtml(T.welcomeTitle)}</h1>
             <p>${escapeHtml(T.welcomeSub)}</p>
             <div class="quick-grid">${cardsHtml}</div>
@@ -1600,10 +1760,11 @@ REASONING STYLE:
       row.className = "message-row " + msg.role;
 
       if (msg.role === "user") {
+        const thumbHtml = msg.thumbUrl ? `<img class="msg-thumb" src="${msg.thumbUrl}" alt="" />` : "";
         const fileTag = msg.attachmentName
           ? `<div style="font-size:12px;opacity:0.88;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
           : "";
-        row.innerHTML = `<div class="bubble">${fileTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
+        row.innerHTML = `<div class="bubble">${thumbHtml}${fileTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
       } else {
         let sourcesHtml = "";
         if (msg.sources && msg.sources.length > 0) {
@@ -1618,7 +1779,7 @@ REASONING STYLE:
         const googleLink = `https://www.google.com/search?q=${encodeURIComponent(prevQ.slice(0, 140))}`;
 
         row.innerHTML = `
-          <div class="avatar ai">AS</div>
+          <div class="avatar ai">${logoImgTag()}</div>
           <div class="bubble">
             <div class="msg-content">${formatMarkdown(msg.text)}</div>
             ${sourcesHtml}
@@ -1640,7 +1801,7 @@ REASONING STYLE:
       row.className = "message-row ai";
       row.id = "typingIndicator";
       row.innerHTML = `
-        <div class="avatar ai">AS</div>
+        <div class="avatar ai">${logoImgTag()}</div>
         <div class="bubble">
           <div class="typing">
             <span></span><span></span><span></span>
@@ -1667,85 +1828,204 @@ REASONING STYLE:
     }
 
     // =========================================================
-    // 5. FILE UPLOAD (IMAGE + AUTO PDF EXTRACT + TEXT/CODE)
+    // 5. UNIVERSAL FILE READER (IMAGE OCR+VISION, PDF, DOCX, XLSX, TEXT)
     // =========================================================
-    async function loadPdfJs() {
-      if (pdfJsLoaded && window.pdfjsLib) return;
-      await new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-        s.onload = () => {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-          pdfJsLoaded = true;
-          resolve();
+    async function compressImageFile(file, maxDim = 800, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const ratio = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({ dataUrl, width: img.width, height: img.height });
+          };
+          img.src = reader.result;
         };
-        s.onerror = reject;
-        document.head.appendChild(s);
+        reader.readAsDataURL(file);
       });
     }
 
-    async function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      event.target.value = "";
-
-      if (file.type.startsWith("image/")) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          currentAttachment = {
-            name: file.name,
-            kind: "image",
-            mimeType: file.type,
-            dataUrl: reader.result
-          };
-          showAttachmentBadge(file.name);
-        };
-        reader.readAsDataURL(file);
-      } else if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
-        showAttachmentBadge(`${file.name} (${T.pdfReading})`);
-        try {
-          await loadPdfJs();
-          const buf = await file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-          let fullText = "";
-          const maxPages = Math.min(pdf.numPages, 15);
-          for (let p = 1; p <= maxPages; p++) {
-            const page = await pdf.getPage(p);
-            const content = await page.getTextContent();
-            fullText += `\n--- Page ${p} ---\n` + content.items.map(it => it.str).join(" ");
+    async function runLocalOCR(imageSource, onProgress) {
+      try {
+        await loadScriptOnce("tesseract", "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+        const result = await window.Tesseract.recognize(imageSource, "eng", {
+          logger: (m) => {
+            if (m.status === "recognizing text" && typeof m.progress === "number" && onProgress) {
+              onProgress(Math.round(m.progress * 100));
+            }
           }
-          currentAttachment = {
-            name: file.name,
-            kind: "text",
-            content: fullText.trim().slice(0, 18000) || T.pdfNoText
-          };
-          showAttachmentBadge(`${file.name} (${T.pdfPagesReady(maxPages)})`);
-        } catch (err) {
-          clearAttachment();
-          alert(T.pdfError);
-        }
-      } else {
-        const reader = new FileReader();
-        reader.onload = () => {
-          currentAttachment = {
-            name: file.name,
-            kind: "text",
-            content: String(reader.result).slice(0, 18000)
-          };
-          showAttachmentBadge(file.name);
-        };
-        reader.readAsText(file);
+        });
+        return (result?.data?.text || "").replace(/\s+\n/g, "\n").trim();
+      } catch (_) {
+        return "";
       }
     }
 
-    function showAttachmentBadge(label) {
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (file) processUploadedFile(file);
+    }
+
+    function processUploadedFile(file) {
+      const lowerName = (file.name || "attachment").toLowerCase();
+      showAttachmentBadge(`${file.name} (${T.readingFile})`, null);
+
+      fileProcessingPromise = (async () => {
+        try {
+          // 1. IMAGE (Compress for Vision + In-Browser OCR for Text/Bills/Notes/Screenshots)
+          if (file.type.startsWith("image/")) {
+            const compressed = await compressImageFile(file, 800, 0.8);
+            showAttachmentBadge(`${file.name} — ${T.scanningImg(0)}`, compressed.dataUrl);
+
+            const ocrText = await runLocalOCR(compressed.dataUrl, (pct) => {
+              showAttachmentBadge(`${file.name} — ${T.scanningImg(pct)}`, compressed.dataUrl);
+            });
+
+            currentAttachment = {
+              name: file.name || "pasted-image.jpg",
+              kind: "image",
+              mimeType: "image/jpeg",
+              dataUrl: compressed.dataUrl,
+              ocrText: ocrText.slice(0, 12000),
+              dimensions: `${compressed.width}x${compressed.height}`
+            };
+
+            const readyLabel = ocrText.length > 8
+              ? `${currentAttachment.name} (${T.imgReadyText})`
+              : `${currentAttachment.name} (${T.imgReadyVisual})`;
+            showAttachmentBadge(readyLabel, compressed.dataUrl);
+            return;
+          }
+
+          // 2. PDF (Digital Text + Automatic OCR Fallback for Scanned PDFs)
+          if (file.type === "application/pdf" || lowerName.endsWith(".pdf")) {
+            showAttachmentBadge(`${file.name} (${T.pdfReading})`, null);
+            await loadScriptOnce("pdfjs", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+              "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+            const buf = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+            let fullText = "";
+            const maxPages = Math.min(pdf.numPages, 25);
+            for (let p = 1; p <= maxPages; p++) {
+              const page = await pdf.getPage(p);
+              const content = await page.getTextContent();
+              fullText += `\n--- Page ${p} ---\n` + content.items.map(it => it.str).join(" ");
+            }
+
+            let finalText = fullText.trim();
+
+            // Scanned PDF auto-OCR fallback (up to 3 pages)
+            if (finalText.replace(/---\s*Page\s*\d+\s*---/g, "").trim().length < 30) {
+              let ocrPagesText = "";
+              const ocrLimit = Math.min(pdf.numPages, 3);
+              for (let p = 1; p <= ocrLimit; p++) {
+                const page = await pdf.getPage(p);
+                const viewport = page.getViewport({ scale: 1.5 });
+                const canvas = document.createElement("canvas");
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                const pageOcr = await runLocalOCR(canvas, (pct) => {
+                  showAttachmentBadge(`${file.name} — ${T.scanningPdf(pct)}`, null);
+                });
+                if (pageOcr) ocrPagesText += `\n--- Scanned Page ${p} ---\n${pageOcr}`;
+              }
+              if (ocrPagesText.trim()) finalText = ocrPagesText.trim();
+            }
+
+            currentAttachment = {
+              name: file.name,
+              kind: "text",
+              content: finalText.slice(0, 22000) || "(PDF contained no readable text)"
+            };
+            showAttachmentBadge(`${file.name} (${T.pdfPagesReady(maxPages)})`, null);
+            return;
+          }
+
+          // 3. WORD DOCUMENT (.docx)
+          if (lowerName.endsWith(".docx")) {
+            await loadScriptOnce("mammoth", "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+            const buf = await file.arrayBuffer();
+            const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+            currentAttachment = {
+              name: file.name,
+              kind: "text",
+              content: (res.value || "").trim().slice(0, 22000) || "(Empty Word document)"
+            };
+            showAttachmentBadge(`${file.name} (${T.wordReady})`, null);
+            return;
+          }
+
+          // 4. EXCEL SPREADSHEET (.xlsx / .xls)
+          if (lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls")) {
+            await loadScriptOnce("xlsx", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+            const buf = await file.arrayBuffer();
+            const wb = window.XLSX.read(buf, { type: "array" });
+            let sheetText = "";
+            const sheetLimit = Math.min(wb.SheetNames.length, 5);
+            for (let i = 0; i < sheetLimit; i++) {
+              const name = wb.SheetNames[i];
+              const csv = window.XLSX.utils.sheet_to_csv(wb.Sheets[name]);
+              sheetText += `\n=== Sheet: ${name} ===\n${csv}`;
+            }
+            currentAttachment = {
+              name: file.name,
+              kind: "text",
+              content: sheetText.trim().slice(0, 22000) || "(Empty Excel workbook)"
+            };
+            showAttachmentBadge(`${file.name} (${T.excelReady(wb.SheetNames.length)})`, null);
+            return;
+          }
+
+          // 5. PLAIN TEXT / CSV / CODE / JSON / HTML / XML
+          const textContent = await file.text();
+          currentAttachment = {
+            name: file.name,
+            kind: "text",
+            content: String(textContent).slice(0, 22000)
+          };
+          showAttachmentBadge(file.name, null);
+        } catch (err) {
+          clearAttachment();
+          alert(T.fileError);
+        }
+      })();
+    }
+
+    function showAttachmentBadge(label, thumbUrl) {
       document.getElementById("attachmentName").innerText = label;
+      const thumb = document.getElementById("attachmentThumb");
+      if (thumbUrl) {
+        thumb.src = thumbUrl;
+        thumb.style.display = "block";
+      } else {
+        thumb.style.display = "none";
+      }
       document.getElementById("attachmentPreview").classList.add("active");
     }
 
     function clearAttachment() {
       currentAttachment = null;
+      fileProcessingPromise = null;
+      document.getElementById("attachmentThumb").style.display = "none";
       document.getElementById("attachmentPreview").classList.remove("active");
     }
 
@@ -1816,7 +2096,7 @@ REASONING STYLE:
     // =========================================================
     // 7. AUTOMATIC MULTI-ENGINE AI + LIVE KNOWLEDGE PIPELINE
     // =========================================================
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 22000) {
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 24000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -1826,7 +2106,8 @@ REASONING STYLE:
       }
     }
 
-    function needsLiveKnowledge(text) {
+    function needsLiveKnowledge(text, hasAttachment) {
+      if (hasAttachment) return false;
       if (!text || text.trim().length < 4) return false;
       const lower = text.toLowerCase().trim();
       if (/^(hi|hello|hey|hii|namaste|good morning|good night|ok|okay|thanks|thank you|bye|hola|bonjour|salam)$/i.test(lower)) {
@@ -1835,8 +2116,8 @@ REASONING STYLE:
       return true;
     }
 
-    async function fetchLiveWebReferences(query, wikiLang = "en") {
-      if (!needsLiveKnowledge(query)) return { context: "", sources: [] };
+    async function fetchLiveWebReferences(query, wikiLang = "en", hasAttachment = false) {
+      if (!needsLiveKnowledge(query, hasAttachment)) return { context: "", sources: [] };
       const cleanQ = query.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().slice(0, 120);
       if (!cleanQ) return { context: "", sources: [] };
 
@@ -1854,9 +2135,7 @@ REASONING STYLE:
 
       try {
         let sources = await tryWiki(wikiLang);
-        if (sources.length === 0 && wikiLang !== "en") {
-          sources = await tryWiki("en");
-        }
+        if (sources.length === 0 && wikiLang !== "en") sources = await tryWiki("en");
         if (sources.length === 0) return { context: "", sources: [] };
         const context = sources.map((s, i) => `[Ref ${i + 1}] ${s.title}: ${s.snippet}`).join("\n");
         return { context, sources };
@@ -1873,24 +2152,41 @@ REASONING STYLE:
       return text;
     }
 
+    function isVisionBlindReply(text) {
+      return /(cannot see|can't see|unable to view|no image|not see any image|didn't receive.*image|image dikh nahi|photo dikh nahi|tasveer nahi|koi image nahi)/i.test(text || "");
+    }
+
     function buildOpenAIMessages(chatMessages, msgLang, webContext, allowVision = true) {
       const systemContent = buildSystemPrompt(msgLang, webContext);
 
       const history = chatMessages.slice(-14).map(m => {
         if (m.role === "user" && m.attachment) {
-          if (m.attachment.kind === "image" && allowVision && m.attachment.dataUrl) {
+          if (m.attachment.kind === "image") {
+            const ocrBlock = m.attachment.ocrText && m.attachment.ocrText.length > 5
+              ? `\n\n[Extracted Text from Image "${m.attachment.name}"]:\n${m.attachment.ocrText}`
+              : "";
+
+            if (allowVision && m.attachment.dataUrl) {
+              return {
+                role: "user",
+                content: [
+                  { type: "text", text: `${m.text}${ocrBlock}` },
+                  { type: "image_url", image_url: { url: m.attachment.dataUrl } }
+                ]
+              };
+            }
             return {
               role: "user",
-              content: [
-                { type: "text", text: m.text },
-                { type: "image_url", image_url: { url: m.attachment.dataUrl } }
-              ]
+              content: ocrBlock
+                ? `${m.text}${ocrBlock}`
+                : `[Image attached: ${m.attachment.name}]\n${m.text}`
             };
           }
+
           if (m.attachment.kind === "text" && m.attachment.content) {
             return {
               role: "user",
-              content: `[Attached File: ${m.attachment.name}]\n${m.attachment.content}\n\nUser Question: ${m.text}`
+              content: `[Attached Document: ${m.attachment.name}]\n${m.attachment.content}\n\nUser Question: ${m.text}`
             };
           }
         }
@@ -1903,7 +2199,7 @@ REASONING STYLE:
       return [{ role: "system", content: systemContent }, ...history];
     }
 
-    async function tryCloudOpenAI(messages, modelName, timeoutMs = 24000) {
+    async function tryCloudOpenAI(messages, modelName, timeoutMs = 26000) {
       const res = await fetchWithTimeout("https://text.pollinations.ai/openai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1940,7 +2236,7 @@ REASONING STYLE:
           model: modelName,
           private: true
         })
-      }, 22000);
+      }, 24000);
 
       const raw = await res.text();
       if (!res.ok || !raw || raw.trim().startsWith("<")) throw new Error(`HTTP ${res.status}`);
@@ -1949,11 +2245,18 @@ REASONING STYLE:
       return cleaned;
     }
 
-    async function tryCloudDirectGet(latestUserText, msgLang, webContext) {
+    async function tryCloudDirectGet(latestUserText, msgLang, webContext, attachment) {
+      let extra = "";
+      if (attachment?.kind === "text" && attachment.content) {
+        extra = `\nDocument:\n${attachment.content.slice(0, 700)}\n`;
+      } else if (attachment?.kind === "image" && attachment.ocrText) {
+        extra = `\nImage Text:\n${attachment.ocrText.slice(0, 700)}\n`;
+      }
       const prompt = (
         `You are AS AI. ${msgLang.shortRule} Be clear, direct, and expert.\n` +
-        (webContext ? `Context:\n${webContext.slice(0, 500)}\n` : "") +
-        `User: ${latestUserText.slice(0, 900)}`
+        (webContext ? `Context:\n${webContext.slice(0, 400)}\n` : "") +
+        extra +
+        `User: ${latestUserText.slice(0, 700)}`
       );
       const url = `https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=openai&seed=${Date.now()}`;
       const res = await fetchWithTimeout(url, { method: "GET" }, 22000);
@@ -1967,33 +2270,53 @@ REASONING STYLE:
     async function runAutoAIRouter(chatMessages) {
       const lastUserMsg = chatMessages[chatMessages.length - 1];
       const userText = lastUserMsg?.text || "";
-      const hasImage = !!(lastUserMsg?.attachment && lastUserMsg.attachment.kind === "image");
+      const att = lastUserMsg?.attachment || null;
+      const hasImage = !!(att && att.kind === "image");
+      const hasOcrText = !!(hasImage && att.ocrText && att.ocrText.length > 5);
 
-      // Detect exact language/script of this specific message
       const msgLang = detectMessageLang(userText);
 
       updateTypingStatus(T.gathering);
-      const liveRef = await fetchLiveWebReferences(userText, msgLang.wiki);
+      const liveRef = await fetchLiveWebReferences(userText, msgLang.wiki, !!att);
 
-      const isCurrentQuery = /(today|latest|news|2025|2026|current|price|aaj|abhi|live|score|weather|आज|ताज़ा)/i.test(userText);
+      const isCurrentQuery = !att && /(today|latest|news|2025|2026|current|price|aaj|abhi|live|score|weather|आज|ताज़ा)/i.test(userText);
       const msgsVision = buildOpenAIMessages(chatMessages, msgLang, liveRef.context, true);
       const msgsTextOnly = buildOpenAIMessages(chatMessages, msgLang, liveRef.context, false);
 
-      const attempts = [];
+      if (hasImage) {
+        const visionModels = ["openai", "openai-large", "gemini"];
+        let fallbackReply = "";
 
-      if (isCurrentQuery && !hasImage) {
+        for (let i = 0; i < visionModels.length; i++) {
+          try {
+            updateTypingStatus(i === 0 ? T.analyzingImg : T.backupEngine);
+            const reply = await tryCloudOpenAI(msgsVision, visionModels[i], 28000);
+            if (reply && !isVisionBlindReply(reply)) {
+              return { text: reply, sources: [] };
+            }
+            if (reply && !fallbackReply) fallbackReply = reply;
+          } catch (_) {}
+        }
+
+        if (hasOcrText) {
+          try {
+            updateTypingStatus(T.deepEngine);
+            const ocrReply = await tryCloudOpenAI(msgsTextOnly, "openai", 24000);
+            if (ocrReply) return { text: ocrReply, sources: [] };
+          } catch (_) {}
+        }
+
+        if (fallbackReply) return { text: fallbackReply, sources: [] };
+      }
+
+      const attempts = [];
+      if (isCurrentQuery) {
         attempts.push({ label: T.searching, fn: () => tryCloudOpenAI(msgsTextOnly, "searchgpt", 25000) });
       }
-
-      if (hasImage) {
-        attempts.push({ label: T.analyzingImg, fn: () => tryCloudOpenAI(msgsVision, "openai", 26000) });
-        attempts.push({ label: T.backupEngine, fn: () => tryCloudOpenAI(msgsVision, "openai-large", 26000) });
-      } else {
-        attempts.push({ label: T.thinking, fn: () => tryCloudOpenAI(msgsTextOnly, "openai", 24000) });
-        attempts.push({ label: T.backupEngine, fn: () => tryCloudOpenAI(msgsTextOnly, "mistral", 22000) });
-        attempts.push({ label: T.deepEngine, fn: () => tryCloudDirectPost(msgsTextOnly, "openai") });
-        attempts.push({ label: T.fastRoute, fn: () => tryCloudDirectGet(userText, msgLang, liveRef.context) });
-      }
+      attempts.push({ label: T.thinking, fn: () => tryCloudOpenAI(msgsTextOnly, "openai", 25000) });
+      attempts.push({ label: T.backupEngine, fn: () => tryCloudOpenAI(msgsTextOnly, "mistral", 22000) });
+      attempts.push({ label: T.deepEngine, fn: () => tryCloudDirectPost(msgsTextOnly, "openai") });
+      attempts.push({ label: T.fastRoute, fn: () => tryCloudDirectGet(userText, msgLang, liveRef.context, att) });
 
       for (const step of attempts) {
         try {
@@ -2022,8 +2345,17 @@ REASONING STYLE:
     // 8. SEND & REGENERATE HANDLERS
     // =========================================================
     async function sendMessage() {
+      if (isGenerating) return;
+
+      if (fileProcessingPromise) {
+        sendBtn.disabled = true;
+        await fileProcessingPromise;
+        fileProcessingPromise = null;
+        sendBtn.disabled = false;
+      }
+
       const text = userInput.value.trim();
-      if ((!text && !currentAttachment) || isGenerating) return;
+      if (!text && !currentAttachment) return;
 
       let chat = chats.find(c => c.id === currentChatId);
       if (!chat) {
@@ -2041,6 +2373,7 @@ REASONING STYLE:
         role: "user",
         text: text || T.defaultFilePrompt,
         attachmentName: currentAttachment ? currentAttachment.name : null,
+        thumbUrl: currentAttachment?.kind === "image" ? currentAttachment.dataUrl : null,
         attachment: currentAttachment ? { ...currentAttachment } : null
       };
 
@@ -2081,8 +2414,9 @@ REASONING STYLE:
 
       chat.messages.forEach(m => {
         if (m.attachment && m.attachment.kind === "image") {
-          m.attachment = null;
+          m.attachment.dataUrl = null;
         }
+        m.thumbUrl = null;
       });
 
       saveChats();
