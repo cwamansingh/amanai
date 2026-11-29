@@ -477,6 +477,34 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
+    .stream-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 15px;
+      background: var(--accent-2);
+      vertical-align: middle;
+      margin-inline-start: 3px;
+      border-radius: 2px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .mode-chip-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-inline-start: auto;
+    }
+
     /* Generated AI Image Card */
     .gen-image-wrap {
       margin-top: 6px;
@@ -663,6 +691,7 @@
       margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
     }
 
@@ -989,7 +1018,7 @@
         <button class="menu-btn" onclick="toggleSidebar(true)">&#9776;</button>
         <div class="status-badge">
           <span class="dot"></span>
-          <span id="uiTopBadge">AS AI &bull; Auto-Smart</span>
+          <span id="uiTopBadge">AS AI &bull; Adaptive Turbo</span>
         </div>
       </div>
       <div class="topbar-right">
@@ -1030,13 +1059,13 @@
         <textarea
           id="userInput"
           rows="1"
-          placeholder="Ask AS AI anything — generate images, PDFs, or upload any file..."
+          placeholder="Ask AS AI anything — quick replies, deep analysis, AI images, PDFs..."
           oninput="autoResize(this)"
           onkeydown="handleKey(event)"
         ></textarea>
         <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">&#10148;</button>
       </div>
-      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; AI Image Generator, 1-Click PDF Creator, Docs/OCR Reader &amp; Live Search.</div>
+      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; Adaptive Speed Engine, AI Image Generator, 1-Click PDF Creator &amp; Live Search.</div>
     </div>
   </main>
 
@@ -1090,11 +1119,11 @@
         exportChat: "Export Chat (.md)",
         clearAll: "Clear All History",
         confirmClear: "Delete all chat history?",
-        topBadge: "AS AI • Auto-Smart",
+        topBadge: "AS AI • Adaptive Turbo",
         light: "Light",
         dark: "Dark",
         welcomeTitle: "AS AI — All-in-One Assistant",
-        welcomeSub: "Ask anything across any subject, generate AI images & PDFs, or upload files......",
+        welcomeSub: "Instant answers for quick doubts, deep analysis for long prompts, AI images & PDFs.",
         cards: [
           { icon: "&#128202;", title: "Finance, Tax & Law", desc: "Accounting, GST, Income Tax, Audit", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
           { icon: "&#128300;", title: "Science & Knowledge", desc: "Physics, Biology, Maths, History, GK", prompt: "Explain black holes and quantum physics in simple terms with everyday examples." },
@@ -1103,10 +1132,10 @@
           { icon: "&#128196;", title: "Docs, PDF & Image Reader", desc: "Read or generate PDFs, notes, bills & images", prompt: "Create structured study notes on GST Input Tax Credit (Section 16) ready to download as a PDF." },
           { icon: "&#128200;", title: "Tally and Excel", desc: "TallyPrime, GST Entries, XLOOKUP, Pivot Tables", prompt: "Explain how to pass a GST Purchase Entry with ITC in TallyPrime and reconcile it in Excel using XLOOKUP." }
         ],
-        inputPlaceholder: "Ask AS AI anything — generate images, PDFs, or upload any file...",
+        inputPlaceholder: "Ask AS AI anything — quick replies, deep analysis, AI images, PDFs...",
         imageInputPlaceholder: "Describe the image you want AS AI to generate...",
         imageModeText: "Image Generator Mode ON — Describe any image to create",
-        disclaimer: "AS AI • AI Image Generator, 1-Click PDF Creator, Docs/OCR Reader & Live Search.",
+        disclaimer: "AS AI • Adaptive Speed Engine, AI Image Generator, 1-Click PDF Creator & Live Search.",
         attachTitle: "Attach Image, PDF, Word (.docx), Excel (.xlsx), or Text",
         imgModeTitle: "Generate AI Image",
         micTitle: "Voice Input",
@@ -1125,11 +1154,13 @@
         google: "Google",
         deleteTitle: "Delete",
         thinking: "AS AI is thinking...",
-        generatingImg: "Generating your AI image...",
-        gathering: "Gathering information...",
+        quickThinking: "Quick reply...",
+        deepThinking: "Deep analysis in progress...",
+        generatingImgFast: "Creating fast image...",
+        generatingImgHD: "Analyzing prompt & rendering HD image...",
         searching: "Searching live web info...",
         analyzingImg: "Analyzing image...",
-        backupEngine: "Connecting to backup engine...",
+        backupEngine: "Switching to backup engine...",
         readingFile: "Reading file...",
         scanningImg: (p) => `Scanning image text (${p}%)...`,
         scanningPdf: (p) => `Scanned PDF detected — OCR (${p}%)...`,
@@ -1155,11 +1186,11 @@
         exportChat: "चैट एक्सपोर्ट (.md)",
         clearAll: "सारी हिस्ट्री हटाएँ",
         confirmClear: "क्या आप पूरी चैट हिस्ट्री डिलीट करना चाहते हैं?",
-        topBadge: "AS AI • ऑटो-स्मार्ट",
+        topBadge: "AS AI • एडैप्टिव टर्बो",
         light: "लाइट",
         dark: "डार्क",
         welcomeTitle: "AS AI — हर विषय का मास्टर",
-        welcomeSub: "सवाल पूछें, AI इमेज और PDF बनाएँ, या कोई भी फ़ाइल अपलोड करें।",
+        welcomeSub: "छोटे सवालों का तुरंत जवाब, लंबे प्रॉम्प्ट का गहन विश्लेषण, AI इमेज और PDF।",
         cards: [
           { icon: "&#128202;", title: "कॉमर्स, टैक्स और कानून", desc: "अकाउंटिंग, GST, इनकम टैक्स, ऑडिट", prompt: "GST में इनपुट टैक्स क्रेडिट (ITC) क्लेम करने की मुख्य शर्तें सरल उदाहरण के साथ समझाएँ।" },
           { icon: "&#128300;", title: "विज्ञान और सामान्य ज्ञान", desc: "भौतिकी, जीवविज्ञान, गणित, इतिहास", prompt: "ब्लैक होल और क्वांटम फिजिक्स को बिल्कुल आसान भाषा में उदाहरण के साथ समझाएँ।" },
@@ -1168,10 +1199,10 @@
           { icon: "&#128196;", title: "डॉक्यूमेंट, PDF और इमेज रीडर", desc: "PDF, नोट्स, बिल और इमेज पढ़ें या बनाएँ", prompt: "GST इनपुट टैक्स क्रेडिट (Section 16) पर PDF डाउनलोड के लिए स्ट्रक्चर्ड स्टडी नोट्स बनाएँ।" },
           { icon: "&#128200;", title: "टैली और एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime में GST परचेज़ एंट्री (ITC के साथ) कैसे पास करें और Excel में XLOOKUP से मिलान कैसे करें?" }
         ],
-        inputPlaceholder: "AS AI से कुछ भी पूछें — इमेज बनाएँ, PDF बनाएँ या फ़ाइल अपलोड करें...",
+        inputPlaceholder: "AS AI से कुछ भी पूछें — तेज़ जवाब, गहन विश्लेषण, इमेज या PDF...",
         imageInputPlaceholder: "कैसी इमेज बनानी है, यहाँ लिखें...",
         imageModeText: "इमेज जनरेटर मोड ON — अपनी इमेज का विवरण लिखें",
-        disclaimer: "AS AI • AI इमेज जनरेटर, 1-क्लिक PDF क्रिएटर, डॉक्स/OCR रीडर और लाइव सर्च।",
+        disclaimer: "AS AI • एडैप्टिव स्पीड इंजन, AI इमेज जनरेटर, 1-क्लिक PDF क्रिएटर और लाइव सर्च।",
         attachTitle: "इमेज, PDF, Word, Excel या टेक्स्ट जोड़ें",
         imgModeTitle: "AI इमेज बनाएँ",
         micTitle: "वॉइस इनपुट",
@@ -1190,8 +1221,10 @@
         google: "गूगल",
         deleteTitle: "हटाएँ",
         thinking: "AS AI सोच रहा है...",
-        generatingImg: "AI इमेज बन रही है...",
-        gathering: "जानकारी इकट्ठा हो रही है...",
+        quickThinking: "त्वरित उत्तर...",
+        deepThinking: "गहन विश्लेषण चल रहा है...",
+        generatingImgFast: "तेज़ इमेज बन रही है...",
+        generatingImgHD: "प्रॉम्प्ट विश्लेषण और HD इमेज बन रही है...",
         searching: "लाइव वेब सर्च चल रहा है...",
         analyzingImg: "इमेज का विश्लेषण हो रहा है...",
         backupEngine: "बैकअप इंजन से जुड़ रहा है...",
@@ -1220,11 +1253,11 @@
         exportChat: "চ্যাট এক্সপোর্ট (.md)",
         clearAll: "সব হিস্ট্রি মুছুন",
         confirmClear: "সব চ্যাট হিস্ট্রি মুছে ফেলতে চান?",
-        topBadge: "AS AI • অটো-স্মার্ট",
+        topBadge: "AS AI • অ্যাডাপ্টিভ টার্বো",
         light: "লাইট",
         dark: "ডার্ক",
         welcomeTitle: "AS AI — সব বিষয়ের সহকারী",
-        welcomeSub: "যেকোনো প্রশ্ন করুন, AI ছবি ও PDF তৈরি করুন অথবা ফাইল আপলোড করুন।",
+        welcomeSub: "ছোট প্রশ্নের দ্রুত উত্তর, বড় প্রম্পটের গভীর বিশ্লেষণ, AI ছবি ও PDF।",
         cards: [
           { icon: "&#128202;", title: "অর্থনীতি, ট্যাক্স ও আইন", desc: "অ্যাকাউন্টিং, GST, আয়কর, অডিট", prompt: "GST-তে ইনপুট ট্যাক্স ক্রেডিট (ITC) পাওয়ার প্রধান শর্তগুলো সহজ উদাহরণসহ বোঝান।" },
           { icon: "&#128300;", title: "বিজ্ঞান ও সাধারণ জ্ঞান", desc: "পদার্থবিদ্যা, জীববিদ্যা, গণিত, ইতিহাস", prompt: "ব্ল্যাক হোল এবং কোয়ান্টাম ফিজিক্স সহজ ভাষায় উদাহরণসহ বোঝান।" },
@@ -1233,10 +1266,10 @@
           { icon: "&#128196;", title: "ডকুমেন্ট, PDF ও ইমেজ রিডার", desc: "PDF ও ছবি পড়ুন বা তৈরি করুন", prompt: "GST ইনপুট ট্যাক্স ক্রেডিট (Section 16) নিয়ে PDF ডাউনলোডের জন্য নোটস তৈরি করুন।" },
           { icon: "&#128200;", title: "ট্যালি ও এক্সেল", desc: "TallyPrime, GST এন্ট্রি, XLOOKUP, পিভট টেবিল", prompt: "TallyPrime-এ GST পারচেজ এন্ট্রি কীভাবে করবেন এবং Excel-এ XLOOKUP দিয়ে কীভাবে মেলাবেন?" }
         ],
-        inputPlaceholder: "AS AI-কে প্রশ্ন করুন — ছবি তৈরি, PDF বা ফাইল আপলোড...",
+        inputPlaceholder: "AS AI-কে প্রশ্ন করুন — দ্রুত উত্তর, গভীর বিশ্লেষণ, ছবি বা PDF...",
         imageInputPlaceholder: "কী ধরনের ছবি তৈরি করতে চান লিখুন...",
         imageModeText: "ইমেজ জেনারেটর মোড ON — ছবির বিবরণ লিখুন",
-        disclaimer: "AS AI • AI ছবি জেনারেটর, ১-ক্লিক PDF ক্রিয়েটর ও লাইভ সার্চ।",
+        disclaimer: "AS AI • অ্যাডাপ্টিভ স্পিড ইঞ্জিন, AI ছবি জেনারেটর ও ১-ক্লিক PDF।",
         attachTitle: "ছবি, PDF, Word, Excel বা টেক্সট যুক্ত করুন",
         imgModeTitle: "AI ছবি তৈরি করুন",
         micTitle: "ভয়েস ইনপুট",
@@ -1255,8 +1288,10 @@
         google: "গুগল",
         deleteTitle: "মুছুন",
         thinking: "AS AI ভাবছে...",
-        generatingImg: "AI ছবি তৈরি হচ্ছে...",
-        gathering: "তথ্য সংগ্রহ হচ্ছে...",
+        quickThinking: "দ্রুত উত্তর...",
+        deepThinking: "গভীর বিশ্লেষণ চলছে...",
+        generatingImgFast: "দ্রুত ছবি তৈরি হচ্ছে...",
+        generatingImgHD: "প্রম্পট বিশ্লেষণ ও HD ছবি তৈরি হচ্ছে...",
         searching: "লাইভ ওয়েব অনুসন্ধান চলছে...",
         analyzingImg: "ছবি বিশ্লেষণ হচ্ছে...",
         backupEngine: "ব্যাকআপ ইঞ্জিনে সংযোগ হচ্ছে...",
@@ -1285,11 +1320,11 @@
         exportChat: "चॅट एक्सपोर्ट (.md)",
         clearAll: "सर्व हिस्ट्री मिटवा",
         confirmClear: "सर्व चॅट हिस्ट्री हटवायची का?",
-        topBadge: "AS AI • ऑटो-स्मार्ट",
+        topBadge: "AS AI • एडॅप्टिव्ह टर्बो",
         light: "लाईट",
         dark: "डार्क",
         welcomeTitle: "AS AI — सर्व विषयांचा सहाय्यक",
-        welcomeSub: "कोणताही प्रश्न विचारा, AI इमेज आणि PDF तयार करा किंवा फाईल अपलोड करा.",
+        welcomeSub: "लहान प्रश्नांची झटपट उत्तरे, मोठ्या प्रॉम्प्टचे सखोल विश्लेषण, AI इमेज व PDF.",
         cards: [
           { icon: "&#128202;", title: "वित्त, कर आणि कायदा", desc: "अकाउंटिंग, GST, आयकर, ऑडिट", prompt: "GST मध्ये इनपुट टॅक्स क्रेडिट (ITC) मिळवण्याच्या मुख्य अटी सोप्या उदाहरणासह सांगा." },
           { icon: "&#128300;", title: "विज्ञान आणि ज्ञान", desc: "भौतिकशास्त्र, जीवशास्त्र, गणित", prompt: "ब्लॅक होल आणि क्वांटम फिजिक्स सोप्या भाषेत समजावून सांगा." },
@@ -1301,7 +1336,7 @@
         inputPlaceholder: "AS AI ला काहीही विचारा — इमेज, PDF किंवा फाईल...",
         imageInputPlaceholder: "कशी इमेज बनवायची आहे ते लिहा...",
         imageModeText: "इमेज जनरेटर मोड ON — इमेजचे वर्णन लिहा",
-        disclaimer: "AS AI • AI इमेज जनरेटर, 1-क्लिक PDF क्रिएटर आणि डॉक्स रीडर.",
+        disclaimer: "AS AI • एडॅप्टिव्ह स्पीड इंजिन, AI इमेज जनरेटर आणि 1-क्लिक PDF.",
         attachTitle: "इमेज, PDF, Word, Excel किंवा टेक्स्ट जोडा",
         imgModeTitle: "AI इमेज बनवा",
         micTitle: "व्हॉइस इनपुट",
@@ -1320,8 +1355,10 @@
         google: "गूगल",
         deleteTitle: "हटवा",
         thinking: "AS AI विचार करत आहे...",
-        generatingImg: "AI इमेज तयार होत आहे...",
-        gathering: "माहिती गोळा होत आहे...",
+        quickThinking: "झटपट उत्तर...",
+        deepThinking: "सखोल विश्लेषण सुरू आहे...",
+        generatingImgFast: "वेगवान इमेज तयार होत आहे...",
+        generatingImgHD: "प्रॉम्प्ट विश्लेषण आणि HD इमेज तयार होत आहे...",
         searching: "लाईव्ह वेब शोध सुरू आहे...",
         analyzingImg: "इमेजचे विश्लेषण होत आहे...",
         backupEngine: "बॅकअप इंजिनशी जोडत आहे...",
@@ -1350,11 +1387,11 @@
         exportChat: "Exportar chat (.md)",
         clearAll: "Borrar historial",
         confirmClear: "¿Eliminar todo el historial de chats?",
-        topBadge: "AS AI • Auto-Inteligente",
+        topBadge: "AS AI • Turbo Adaptativo",
         light: "Claro",
         dark: "Oscuro",
         welcomeTitle: "AS AI — Asistente Universal",
-        welcomeSub: "Pregunta sobre cualquier tema, genera imágenes IA y PDFs, o sube archivos.",
+        welcomeSub: "Respuestas rápidas para dudas simples, análisis profundo para prompts largos, imágenes IA y PDFs.",
         cards: [
           { icon: "&#128202;", title: "Finanzas y Leyes", desc: "Contabilidad, impuestos, economía", prompt: "Explica los principios básicos de la contabilidad financiera con un ejemplo sencillo." },
           { icon: "&#128300;", title: "Ciencia y Conocimiento", desc: "Física, biología, matemáticas", prompt: "Explica los agujeros negros y la física cuántica de forma sencilla." },
@@ -1366,7 +1403,7 @@
         inputPlaceholder: "Pregunta a AS AI, genera imágenes, PDFs o sube un archivo...",
         imageInputPlaceholder: "Describe la imagen que quieres generar...",
         imageModeText: "Modo Generador de Imágenes ON — Describe tu imagen",
-        disclaimer: "AS AI • Generador de Imágenes IA, Creador de PDF 1-Clic y Lector de Docs.",
+        disclaimer: "AS AI • Motor Adaptativo, Generador de Imágenes IA y Creador de PDF 1-Clic.",
         attachTitle: "Adjuntar imagen, PDF, Word, Excel o texto",
         imgModeTitle: "Generar Imagen IA",
         micTitle: "Entrada de voz",
@@ -1385,8 +1422,10 @@
         google: "Google",
         deleteTitle: "Eliminar",
         thinking: "AS AI está pensando...",
-        generatingImg: "Generando imagen IA...",
-        gathering: "Recopilando información...",
+        quickThinking: "Respuesta rápida...",
+        deepThinking: "Análisis profundo en curso...",
+        generatingImgFast: "Creando imagen rápida...",
+        generatingImgHD: "Analizando prompt y renderizando imagen HD...",
         searching: "Buscando en la web...",
         analyzingImg: "Analizando imagen...",
         backupEngine: "Conectando al motor de respaldo...",
@@ -1415,11 +1454,11 @@
         exportChat: "Exporter (.md)",
         clearAll: "Effacer tout",
         confirmClear: "Supprimer tout l'historique ?",
-        topBadge: "AS AI • Auto-Smart",
+        topBadge: "AS AI • Turbo Adaptatif",
         light: "Clair",
         dark: "Sombre",
         welcomeTitle: "AS AI — Assistant Universel",
-        welcomeSub: "Posez vos questions, générez des images IA et PDF, ou importez vos fichiers.",
+        welcomeSub: "Réponses instantanées, analyse approfondie pour longs prompts, images IA et PDF.",
         cards: [
           { icon: "&#128202;", title: "Finance & Droit", desc: "Comptabilité, fiscalité, économie", prompt: "Explique les bases de la comptabilité financière avec un exemple simple." },
           { icon: "&#128300;", title: "Sciences & Savoir", desc: "Physique, biologie, maths", prompt: "Explique les trous noirs et la physique quantique simplement." },
@@ -1431,7 +1470,7 @@
         inputPlaceholder: "Demandez à AS AI, générez une image, un PDF ou importez un fichier...",
         imageInputPlaceholder: "Décrivez l'image à générer...",
         imageModeText: "Mode Générateur d'Images ON — Décrivez votre image",
-        disclaimer: "AS AI • Générateur d'Images IA, Créateur PDF 1-Clic et Lecteur de Docs.",
+        disclaimer: "AS AI • Moteur Adaptatif, Générateur d'Images IA et Créateur PDF 1-Clic.",
         attachTitle: "Joindre image, PDF, Word, Excel ou texte",
         imgModeTitle: "Générer une image IA",
         micTitle: "Entrée vocale",
@@ -1450,8 +1489,10 @@
         google: "Google",
         deleteTitle: "Supprimer",
         thinking: "AS AI réfléchit...",
-        generatingImg: "Génération de l'image IA...",
-        gathering: "Collecte des informations...",
+        quickThinking: "Réponse rapide...",
+        deepThinking: "Analyse approfondie en cours...",
+        generatingImgFast: "Création d'image rapide...",
+        generatingImgHD: "Analyse du prompt et rendu HD...",
         searching: "Recherche sur le web...",
         analyzingImg: "Analyse de l'image...",
         backupEngine: "Connexion au moteur de secours...",
@@ -1480,11 +1521,11 @@
         exportChat: "تصدير المحادثة (.md)",
         clearAll: "مسح السجل",
         confirmClear: "هل تريد حذف جميع المحادثات؟",
-        topBadge: "AS AI • تلقائي",
+        topBadge: "AS AI • تيربو ذكي",
         light: "فاتح",
         dark: "داكن",
         welcomeTitle: "AS AI — المساعد الشامل",
-        welcomeSub: "اسأل عن أي موضوع، أنشئ صورًا وملفات PDF، أو ارفع مستنداتك.",
+        welcomeSub: "ردود سريعة للأسئلة البسيطة، تحليل معمق للنصوص الطويلة، صور وملفات PDF.",
         cards: [
           { icon: "&#128202;", title: "المالية والقانون", desc: "المحاسبة، الضرائب، الاقتصاد", prompt: "اشرح مبادئ المحاسبة الأساسية مع مثال بسيط." },
           { icon: "&#128300;", title: "العلوم والمعرفة", desc: "الفيزياء، الأحياء، الرياضيات", prompt: "اشرح الثقوب السوداء وفيزياء الكم بأسلوب مبسط." },
@@ -1496,7 +1537,7 @@
         inputPlaceholder: "اسأل AS AI أو أنشئ صورًا وملفات PDF...",
         imageInputPlaceholder: "صف الصورة التي تريد إنشاءها...",
         imageModeText: "وضع إنشاء الصور مفعّل — صف الصورة المطلوبة",
-        disclaimer: "AS AI • منشئ صور بالذكاء الاصطناعي، منشئ PDF بضغطة زر وبحث مباشر.",
+        disclaimer: "AS AI • محرك سرعة ذكي، منشئ صور بالذكاء الاصطناعي وPDF بضغطة زر.",
         attachTitle: "إرفاق صورة أو PDF أو Word أو Excel",
         imgModeTitle: "إنشاء صورة بالذكاء الاصطناعي",
         micTitle: "الإدخال الصوتي",
@@ -1515,8 +1556,10 @@
         google: "جوجل",
         deleteTitle: "حذف",
         thinking: "AS AI يفكر...",
-        generatingImg: "جارٍ إنشاء الصورة...",
-        gathering: "جارٍ جمع المعلومات...",
+        quickThinking: "رد سريع...",
+        deepThinking: "جارٍ التحليل العميق...",
+        generatingImgFast: "إنشاء صورة سريعة...",
+        generatingImgHD: "تحليل الوصف وإنشاء صورة عالية الدقة...",
         searching: "جارٍ البحث على الويب...",
         analyzingImg: "جارٍ تحليل الصورة...",
         backupEngine: "جارٍ الاتصال بالمحرك الاحتياطي...",
@@ -1545,11 +1588,11 @@
         exportChat: "چیٹ ایکسپورٹ (.md)",
         clearAll: "ساری ہسٹری صاف کریں",
         confirmClear: "کیا آپ پوری چیٹ ہسٹری حذف کرنا چاہتے ہیں؟",
-        topBadge: "AS AI • آٹو اسمارٹ",
+        topBadge: "AS AI • ایڈاپٹو ٹربو",
         light: "لائٹ",
         dark: "ڈارک",
         welcomeTitle: "AS AI — ہر موضوع کا ماہر",
-        welcomeSub: "سوال پوچھیں، AI تصاویر اور PDF بنائیں یا کوئی بھی فائل اپ لوڈ کریں۔",
+        welcomeSub: "سادہ سوالوں کا فوری جواب، لمبے پرامپٹ کا گہرا تجزیہ، AI تصاویر اور PDF۔",
         cards: [
           { icon: "&#128202;", title: "فنانس، ٹیکس اور قانون", desc: "اکاؤنٹنگ، ٹیکس، آڈٹ، معاشیات", prompt: "اکاؤنٹنگ کے بنیادی اصول سادہ مثال کے ساتھ سمجھائیں۔" },
           { icon: "&#128300;", title: "سائنس اور علم", desc: "فزکس، بائیولوجی، ریاضی", prompt: "بلیک ہول اور کوانٹم فزکس کو آسان الفاظ میں سمجھائیں۔" },
@@ -1558,10 +1601,10 @@
           { icon: "&#128196;", title: "ڈاکس، PDF اور امیج ریڈر", desc: "PDF اور تصاویر پڑھیں یا بنائیں", prompt: "اکاؤنٹنگ کے بنیادی اصولوں پر PDF کے لیے منظم نوٹس تیار کریں۔" },
           { icon: "&#128200;", title: "ٹیلی اور ایکسل", desc: "TallyPrime، انٹریز، XLOOKUP", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" }
         ],
-        inputPlaceholder: "AS AI سے پوچھیں — تصویر بنائیں، PDF بنائیں یا فائل اپ لوڈ کریں...",
+        inputPlaceholder: "AS AI سے پوچھیں — فوری جواب، گہرا تجزیہ، تصویر یا PDF...",
         imageInputPlaceholder: "کیسی تصویر بنانی ہے یہاں لکھیں...",
         imageModeText: "امیج جنریٹر موڈ ON — اپنی تصویر کی تفصیل لکھیں",
-        disclaimer: "AS AI • AI امیج جنریٹر، 1-کلک PDF کریئیٹر اور لائیو سرچ۔",
+        disclaimer: "AS AI • ایڈاپٹو اسپیڈ انجن، AI امیج جنریٹر اور 1-کلک PDF۔",
         attachTitle: "تصویر، PDF، Word یا Excel منسلک کریں",
         imgModeTitle: "AI تصویر بنائیں",
         micTitle: "وائس ان پٹ",
@@ -1580,8 +1623,10 @@
         google: "گوگل",
         deleteTitle: "حذف کریں",
         thinking: "AS AI سوچ رہا ہے...",
-        generatingImg: "AI تصویر بن رہی ہے...",
-        gathering: "معلومات اکٹھی ہو رہی ہیں...",
+        quickThinking: "فوری جواب...",
+        deepThinking: "گہرا تجزیہ جاری ہے...",
+        generatingImgFast: "تیز تصویر بن رہی ہے...",
+        generatingImgHD: "تفصیلی HD تصویر بن رہی ہے...",
         searching: "لائیو ویب سرچ جاری ہے...",
         analyzingImg: "تصویر کا تجزیہ ہو رہا ہے...",
         backupEngine: "بیک اپ انجن سے رابطہ ہو رہا ہے...",
@@ -1665,7 +1710,63 @@
       };
     }
 
-    function buildSystemPrompt(msgLang, isPdfRequest) {
+    // =========================================================
+    // 2B. ADAPTIVE COMPLEXITY & DEPTH CLASSIFIER
+    // =========================================================
+    function analyzePromptProfile(text, hasAttachment, wantsPdf) {
+      const clean = String(text || "").trim();
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+      const words = clean.split(/\s+/).filter(Boolean).length;
+      const chars = clean.length;
+
+      // Tier 0: Instant greetings / ultra-short casual chat (1-2 sec target)
+      const isGreeting = !hasAttachment && words <= 5 && /^(hi+|hello+|hey+|hii+|helo|namaste|namaskar|pranam|good\s*(morning|afternoon|evening|night)|gm|gn|ok|okay|thanks|thank\s*you|thx|bye+|tata|hola|bonjour|salam|assalam.*|kaise\s*ho|kaisa\s*hai|kya\s*haal(\s*hai)?|how\s*are\s*you|who\s*are\s*you|tum\s*kaun\s*ho|aap\s*kaun\s*ho|sup|yo)[\s!?.]*$/i.test(clean);
+
+      if (isGreeting) {
+        return { mode: "instant", webSearch: false, badge: "⚡ Instant" };
+      }
+
+      // Check if live web search is actually needed (time-sensitive / current facts)
+      const needsSearch = !hasAttachment && /\b(today|latest|recent|current|currently|now|live|news|update|updates|2025|2026|2027|price|stock|share\s*price|gold\s*rate|weather|score|match|winner|ipl|election|budget|amendment|notification|circular|new\s+income\s*tax|income[\s-]*tax\s*act\s*2025|new\s+act|new\s+law|new\s+rule|section\s*\d+|aaj|abhi|taaza|taza|naya|naye|latest\s+gst|ceo\s+of|pm\s+of|president\s+of|who\s+won)\b/i.test(clean);
+
+      // Tier 3: Deep / Long / Analytical prompts (40-50 lines, long text, files, PDFs, explicit depth)
+      const asksForDepth = /\b(in[\s-]*depth|deep\s*dive|detailed|detail\s*me|full\s*analysis|analyze|analyse|analysis|comprehensive|step[\s-]*by[\s-]*step|case\s*study|complete\s*guide|audit|compare\s*in\s*detail|full\s*notes|study\s*notes|research|report|explain\s*thoroughly|vistar\s*se|poora\s*samjhao|pura\s*detail|write\s*a\s*(complete|full|long)|essay|project|business\s*plan|strategy|roadmap)\b/i.test(clean);
+
+      const isLongPrompt = lines >= 8 || words >= 95 || chars >= 550;
+
+      if (hasAttachment || wantsPdf || isLongPrompt || asksForDepth) {
+        return {
+          mode: "deep",
+          webSearch: needsSearch,
+          badge: needsSearch ? "🧠 Deep + Web" : "🧠 Deep Analysis"
+        };
+      }
+
+      // Tier 2: Live Web Search query (short/medium current-info question)
+      if (needsSearch) {
+        return { mode: "search", webSearch: true, badge: "🌐 Live Web" };
+      }
+
+      // Tier 1: Quick & direct answer for simple/medium questions
+      return { mode: "quick", webSearch: false, badge: "⚡ Quick" };
+    }
+
+    function analyzeImageComplexity(promptText) {
+      const clean = String(promptText || "")
+        .replace(/^\/(image|img|draw)\s+/i, "")
+        .trim();
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+      const words = clean.split(/\s+/).filter(Boolean).length;
+
+      const hasRichArtDirectives = /\b(cinematic|hyper[\s-]*realistic|photorealistic|8k|4k|lighting|volumetric|composition|perspective|background|foreground|camera|lens|bokeh|cyberpunk|portrait\s+of|infographic|poster|thumbnail|banner|detailed|intricate|ultra|dramatic|studio\s+light|isometric|architectural|oil\s+painting|watercolor|scene\s+where|with\s+multiple)\b/i.test(clean);
+
+      if (lines >= 3 || words >= 16 || clean.length >= 100 || hasRichArtDirectives) {
+        return { complexity: "detailed", badge: "🎨 HD Detailed" };
+      }
+      return { complexity: "basic", badge: "🎨 Fast Image" };
+    }
+
+    function buildSystemPrompt(msgLang, profile, isPdfRequest) {
       const nowStr = new Date().toLocaleString("en-IN", {
         weekday: "long",
         day: "numeric",
@@ -1675,6 +1776,17 @@
         minute: "2-digit"
       });
 
+      let depthRule = "";
+      if (profile.mode === "instant") {
+        depthRule = "RESPONSE STYLE: Ultra-brief, warm, natural 1-2 line reply. Be direct.";
+      } else if (profile.mode === "quick") {
+        depthRule = "RESPONSE STYLE: Concise, crystal-clear, straight to the point. Answer directly in short paragraphs or tight bullets without unnecessary fluff.";
+      } else if (profile.mode === "search") {
+        depthRule = "RESPONSE STYLE: Accurate, crisp, up-to-date answer grounded in live Google Search facts. Use a clean table or bullets if helpful.";
+      } else {
+        depthRule = "RESPONSE STYLE: Thorough, in-depth, structured expert analysis. Cover every point in the user's prompt systematically using clear headings, Markdown tables, formulas/code, practical examples, and nuanced reasoning.";
+      }
+
       const pdfInstruction = isPdfRequest
         ? `\n\nPDF OUTPUT FORMATTING:\n- The user wants a downloadable PDF. Do NOT say you cannot generate PDFs (the app automatically converts your response into a downloadable PDF file). Write clean, publication-ready content with clear headings (#, ##, ###), bullet points, bold key terms, and Markdown tables where helpful.`
         : "";
@@ -1682,30 +1794,24 @@
       return `You are AS AI (by Aman Singh), an advanced universal AI assistant.
 
 CURRENT DATE & TIME:
-- ${nowStr}. Always rely on live web search for current laws, acts, news, prices, and recent facts. Never give outdated information when newer official facts exist.
+- ${nowStr}. When live search is enabled, rely on the newest verified official facts.
 
 IDENTITY:
-- Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, Pollinations, or any backend provider.
-- Start directly with the answer—warm, clear, practical, and zero filler.
+- Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, or any backend provider.
+- Start directly with the answer—zero filler.
 
 STRICT LANGUAGE MIRRORING RULE (HIGHEST PRIORITY):
 - User's current message language/script: ${msgLang.instruction}
 - Follow that language and script strictly for your ENTIRE response unless the user explicitly asks to translate.
 - Never mix scripts.
 
+${depthRule}
+
 DOCUMENT & IMAGE READING RULES:
-- When extracted text from an uploaded PDF, Word (.docx), Excel (.xlsx), code file, or Image OCR is provided inside the user message, read it carefully and answer directly based on that content. Do NOT say you cannot see the file when extracted content is already provided.
+- When extracted text from an uploaded PDF, Word (.docx), Excel (.xlsx), code file, or Image OCR is provided inside the user message, read it carefully and answer directly based on that content.
 
 ALL-SUBJECT MASTERY:
-- Authoritative expert across:
-  • Accounting (AS, Ind AS, IFRS), Finance, GST, Income Tax, Auditing & Corporate Law
-  • TallyPrime (vouchers, GST compliance, reconciliation, XML, shortcuts) & Microsoft Excel (XLOOKUP, VLOOKUP, INDEX-MATCH, Pivot Tables, Power Pivot, formulas, macros)
-  • Science, Physics, Chemistry, Biology, Mathematics & Competitive Exams
-  • Coding (HTML, CSS, JavaScript, Python, SQL) & Productivity
-  • Business Strategy, Career Planning, History, Geography, GK & Writing
-
-REASONING STYLE:
-- Explain clearly from first principles (What, Why, When, How) using concise steps, formulas, or clean Markdown tables when helpful.${pdfInstruction}`;
+- Authoritative expert across Accounting (AS, Ind AS, IFRS), Finance, GST, Income Tax, Auditing, Corporate Law, TallyPrime, Microsoft Excel, Science, Mathematics, Coding (HTML/CSS/JS/Python/SQL), Business Strategy, History, Geography, GK & Writing.${pdfInstruction}`;
     }
 
     // =========================================================
@@ -1837,7 +1943,6 @@ REASONING STYLE:
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
       } catch (e) {
-        // If quota exceeded due to generated images, strip older image dataUrls while preserving chat text
         const slim = chats.slice(0, 15).map((c, cIdx) => ({
           ...c,
           messages: c.messages.map((m, mIdx) => {
@@ -1960,7 +2065,7 @@ REASONING STYLE:
 
       chatInner.innerHTML = "";
       chat.messages.forEach((msg, index) => appendMessageDOM(msg, index));
-      scrollToBottom();
+      scrollToBottom(true);
     }
 
     function appendMessageDOM(msg, index) {
@@ -2010,11 +2115,13 @@ REASONING STYLE:
 
         const prevQ = chats.find(c => c.id === currentChatId)?.messages[index - 1]?.text || "";
         const googleLink = `https://www.google.com/search?q=${encodeURIComponent(prevQ.slice(0, 140))}`;
+        const badgeHtml = msg.modeBadge ? `<span class="mode-chip-inline">${escapeHtml(msg.modeBadge)}</span>` : "";
 
         const actionButtons = msg.generatedImage
           ? `
               <button class="msg-btn" onclick="downloadGeneratedImage(${index})">&#8681; ${escapeHtml(T.downloadImg)}</button>
               <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
+              ${badgeHtml}
             `
           : `
               <button class="msg-btn" onclick="copyMessage(this, ${index})">${escapeHtml(T.copy)}</button>
@@ -2022,6 +2129,7 @@ REASONING STYLE:
               <button class="msg-btn" onclick="speakMessage(this, ${index})">${escapeHtml(T.listen)}</button>
               <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
               <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(T.google)} &#8599;</a>
+              ${badgeHtml}
             `;
 
         row.innerHTML = `
@@ -2051,7 +2159,7 @@ REASONING STYLE:
         </div>
       `;
       chatInner.appendChild(row);
-      scrollToBottom();
+      scrollToBottom(true);
     }
 
     function updateTypingStatus(text) {
@@ -2064,8 +2172,35 @@ REASONING STYLE:
       if (el) el.remove();
     }
 
-    function scrollToBottom() {
-      chatContainer.scrollTop = chatContainer.scrollHeight;
+    function isNearBottom() {
+      return chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight < 140;
+    }
+
+    function scrollToBottom(force = false) {
+      if (force || isNearBottom()) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+    }
+
+    function createLiveStreamBubble() {
+      removeTyping();
+      const row = document.createElement("div");
+      row.className = "message-row ai";
+      row.id = "liveStreamRow";
+      row.innerHTML = `
+        <div class="avatar ai">${logoImgTag()}</div>
+        <div class="bubble">
+          <div class="msg-content" id="liveStreamContent"><span class="stream-cursor"></span></div>
+        </div>
+      `;
+      chatInner.appendChild(row);
+      scrollToBottom(true);
+      return document.getElementById("liveStreamContent");
+    }
+
+    function removeLiveStreamBubble() {
+      const el = document.getElementById("liveStreamRow");
+      if (el) el.remove();
     }
 
     // =========================================================
@@ -2329,7 +2464,7 @@ REASONING STYLE:
     }
 
     // =========================================================
-    // 7. DEDICATED CLOUDFLARE AI PIPELINE (CHAT + LIVE SEARCH + IMAGE GEN)
+    // 7. ADAPTIVE STREAMING CLOUDFLARE AI PIPELINE (CHAT + SEARCH + IMAGE)
     // =========================================================
     const WORKER_API_URL = "https://as-ai-api-key.amansingh70231.workers.dev";
 
@@ -2337,7 +2472,6 @@ REASONING STYLE:
       if (explicitMode) return true;
       if (hasAttachment || !text) return false;
       const t = text.trim();
-      // Exclude "how to" or question-about-capability queries
       if (/^(how\s+to|can\s+you|kya\s+ye|kya\s+tum|kaise\s+)/i.test(t) && !/(banao|bana\s*do|generate\s+kar|create\s+an?\s+image)/i.test(t)) {
         return false;
       }
@@ -2353,20 +2487,10 @@ REASONING STYLE:
       return /\b(pdf\s+(banao|bana\s*do|generate|create|make|download|export|ready|बनाओ|बनाएँ)|make\s+a\s+pdf|create\s+a\s+pdf|generate\s+a\s+pdf|as\s+a\s+pdf|in\s+pdf|into\s+pdf)\b/i.test(text);
     }
 
-    function needsLiveSearch(text, hasAttachment) {
-      if (hasAttachment) return false;
-      if (!text || text.trim().length < 4) return false;
-      const lower = text.toLowerCase().trim();
-      if (/^(hi|hello|hey|hii|namaste|good morning|good night|ok|okay|thanks|thank you|bye|hola|bonjour|salam)$/i.test(lower)) {
-        return false;
-      }
-      return true;
-    }
-
-    function buildWorkerMessages(chatMessages, allowVision = true) {
+    function buildWorkerMessages(chatMessages, allowVision = true, maxHistory = 16) {
       let recent = chatMessages
         .filter(m => !m.generatedImage)
-        .slice(-16);
+        .slice(-maxHistory);
       while (recent.length > 1 && recent[0].role !== "user") {
         recent = recent.slice(1);
       }
@@ -2409,18 +2533,75 @@ REASONING STYLE:
       });
     }
 
-    async function callWorkerEndpoint(messages, systemPrompt, webSearch) {
+    // Supports BOTH real-time NDJSON streaming (new Worker) AND standard JSON (backward-compatible)
+    async function callWorkerStream(messages, systemPrompt, mode, webSearch, onDelta) {
       const res = await fetch(WORKER_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "chat",
+          stream: true,
+          mode,
           messages,
           systemPrompt,
           webSearch
         })
       });
 
+      const contentType = (res.headers.get("content-type") || "").toLowerCase();
+
+      // Streaming NDJSON response
+      if (res.ok && contentType.includes("application/x-ndjson") && res.body) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let fullText = "";
+        let sources = [];
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed) continue;
+            try {
+              const evt = JSON.parse(trimmed);
+              if (evt.type === "delta" && evt.text) {
+                fullText += evt.text;
+                if (onDelta) onDelta(fullText);
+              } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
+                sources = evt.sources;
+              } else if (evt.type === "error") {
+                throw new Error(evt.error || "Stream error");
+              }
+            } catch (parseErr) {
+              if (parseErr.message && parseErr.message !== "Unexpected end of JSON input") {
+                if (trimmed.includes('"type":"error"')) throw parseErr;
+              }
+            }
+          }
+        }
+
+        if (buffer.trim()) {
+          try {
+            const evt = JSON.parse(buffer.trim());
+            if (evt.type === "delta" && evt.text) {
+              fullText += evt.text;
+              if (onDelta) onDelta(fullText);
+            } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
+              sources = evt.sources;
+            }
+          } catch (_) {}
+        }
+
+        return { text: fullText.trim(), sources };
+      }
+
+      // Standard JSON response fallback
       let data = null;
       try {
         data = await res.json();
@@ -2431,20 +2612,23 @@ REASONING STYLE:
       if (!res.ok || data.error) {
         throw new Error(data.error || `HTTP ${res.status}`);
       }
+      const text = (data.text || "").trim();
+      if (text && onDelta) onDelta(text);
       return {
-        text: (data.text || "").trim(),
+        text,
         sources: Array.isArray(data.sources) ? data.sources : []
       };
     }
 
-    async function callWorkerImageGen(prompt) {
+    async function callWorkerImageGen(prompt, complexity) {
       const cleanPrompt = String(prompt || "").replace(/^\/(image|img|draw)\s+/i, "").trim();
       const res = await fetch(WORKER_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "generate_image",
-          prompt: cleanPrompt
+          prompt: cleanPrompt,
+          complexity
         })
       });
 
@@ -2474,17 +2658,21 @@ REASONING STYLE:
       const att = lastUserMsg?.attachment || null;
       const hasImage = !!(att && att.kind === "image");
 
-      // 1. IMAGE GENERATION ROUTE
+      // 1. ADAPTIVE IMAGE GENERATION ROUTE (Basic = Fast, Long/Complex = Analyzed HD)
       if (lastUserMsg?.isImageGenRequest) {
-        updateTypingStatus(T.generatingImg);
+        const imgProfile = analyzeImageComplexity(userText);
+        updateTypingStatus(
+          imgProfile.complexity === "basic" ? T.generatingImgFast : T.generatingImgHD
+        );
         try {
-          const imgRes = await callWorkerImageGen(userText);
+          const imgRes = await callWorkerImageGen(userText, imgProfile.complexity);
           if (imgRes.imageDataUrl) {
             return {
               text: imgRes.promptUsed,
               generatedImage: imgRes.imageDataUrl,
               sources: [],
-              isPdfReady: false
+              isPdfReady: false,
+              modeBadge: imgProfile.badge
             };
           }
         } catch (err) {
@@ -2492,52 +2680,97 @@ REASONING STYLE:
             return {
               text: `**Image Generator Setup 1 Step Baki Hai:**\n1. Cloudflare Dashboard me apna **as-ai-api-key** Worker kholo → **Settings** → **Bindings** → **+ Add binding**.\n2. **Workers AI** select karo, **Variable name** me capital **` + "`AI`" + `** likho aur **Deploy** dabao.\n3. Uske baad yahan **Retry** click karo — free Flux AI image turant ban jayegi!`,
               sources: [],
-              isPdfReady: false
+              isPdfReady: false,
+              modeBadge: ""
             };
           }
           return {
             text: `${T.busyMsg}\n\n*(Details: ${err.message})*`,
             sources: [],
-            isPdfReady: false
+            isPdfReady: false,
+            modeBadge: ""
           };
         }
       }
 
-      // 2. CHAT + LIVE GOOGLE SEARCH + DOCUMENT ANALYSIS ROUTE
+      // 2. ADAPTIVE CHAT + STREAMING + LIVE SEARCH + DEEP ANALYSIS ROUTE
       const msgLang = detectMessageLang(userText);
       const wantsPdf = isPdfIntent(userText);
-      const systemPrompt = buildSystemPrompt(msgLang, wantsPdf);
-      const useWebSearch = needsLiveSearch(userText, !!att);
+      const profile = analyzePromptProfile(userText, !!att, wantsPdf);
+      const systemPrompt = buildSystemPrompt(msgLang, profile, wantsPdf);
 
-      updateTypingStatus(
-        hasImage ? T.analyzingImg : (useWebSearch ? T.searching : T.thinking)
-      );
+      if (hasImage) updateTypingStatus(T.analyzingImg);
+      else if (profile.mode === "instant" || profile.mode === "quick") updateTypingStatus(T.quickThinking);
+      else if (profile.mode === "search") updateTypingStatus(T.searching);
+      else updateTypingStatus(T.deepThinking);
+
+      // Prepare smooth throttled live-streaming DOM updater
+      let liveEl = null;
+      let pendingText = "";
+      let rafScheduled = false;
+
+      const handleDelta = (accumulated) => {
+        pendingText = accumulated;
+        if (!liveEl) {
+          liveEl = createLiveStreamBubble();
+        }
+        if (!rafScheduled) {
+          rafScheduled = true;
+          requestAnimationFrame(() => {
+            rafScheduled = false;
+            if (liveEl) {
+              liveEl.innerHTML = formatMarkdown(pendingText) + '<span class="stream-cursor"></span>';
+              scrollToBottom(false);
+            }
+          });
+        }
+      };
+
+      // Smaller history window for instant/quick messages makes replies much faster
+      const historyLimit = profile.mode === "instant" ? 4 : (profile.mode === "quick" ? 10 : 16);
 
       try {
-        const msgs = buildWorkerMessages(chatMessages, true);
-        const result = await callWorkerEndpoint(msgs, systemPrompt, useWebSearch);
+        const msgs = buildWorkerMessages(chatMessages, true, historyLimit);
+        const result = await callWorkerStream(msgs, systemPrompt, profile.mode, profile.webSearch, handleDelta);
+        removeLiveStreamBubble();
         if (result.text) {
-          return { text: result.text, sources: result.sources, isPdfReady: wantsPdf };
+          return {
+            text: result.text,
+            sources: result.sources,
+            isPdfReady: wantsPdf,
+            modeBadge: profile.badge
+          };
         }
       } catch (err) {
+        removeLiveStreamBubble();
+        liveEl = null;
         try {
-          updateTypingStatus(T.backupEngine);
-          const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage);
-          const retryResult = await callWorkerEndpoint(fallbackMsgs, systemPrompt, false);
+          showTyping(T.backupEngine);
+          const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage, 10);
+          const retryResult = await callWorkerStream(fallbackMsgs, systemPrompt, "quick", false, handleDelta);
+          removeLiveStreamBubble();
           if (retryResult.text) {
-            return { text: retryResult.text, sources: retryResult.sources, isPdfReady: wantsPdf };
+            return {
+              text: retryResult.text,
+              sources: retryResult.sources,
+              isPdfReady: wantsPdf,
+              modeBadge: profile.badge
+            };
           }
         } catch (err2) {
+          removeLiveStreamBubble();
           const reason = err2?.message || err?.message || "Connection error";
           return {
             text: `${T.busyMsg}\n\n*(Details: ${reason})*`,
             sources: [],
-            isPdfReady: false
+            isPdfReady: false,
+            modeBadge: ""
           };
         }
       }
 
-      return { text: T.busyMsg, sources: [], isPdfReady: false };
+      removeLiveStreamBubble();
+      return { text: T.busyMsg, sources: [], isPdfReady: false, modeBadge: "" };
     }
 
     // =========================================================
@@ -2609,12 +2842,14 @@ REASONING STYLE:
       const result = await runAutoAIRouter(chat.messages);
 
       removeTyping();
+      removeLiveStreamBubble();
       chat.messages.push({
         role: "ai",
         text: result.text || "",
         generatedImage: result.generatedImage || null,
         sources: result.sources || [],
-        isPdfReady: !!result.isPdfReady
+        isPdfReady: !!result.isPdfReady,
+        modeBadge: result.modeBadge || ""
       });
 
       chat.messages.forEach(m => {
@@ -2709,7 +2944,6 @@ REASONING STYLE:
           .from(wrapper)
           .save();
       } catch (_) {
-        // Unbreakable fallback: clean print-to-PDF window
         const win = window.open("", "_blank");
         if (win) {
           win.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(docTitle)}</title></head><body style="margin:20px;">${styledHtml}</body></html>`);
