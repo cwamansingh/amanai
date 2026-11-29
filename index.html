@@ -3,24 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AS AI — Universal Intelligence</title>
-  <!-- Optional Free Zero-Key Cloud Engine (Puter.js) -->
-  <script src="https://js.puter.com/v2/" defer></script>
+  <title>AS AI</title>
   <style>
     :root {
       --bg-main: #090d16;
-      --bg-sidebar: #0f1624;
-      --bg-surface: #172133;
-      --bg-hover: #213049;
+      --bg-sidebar: #0e1525;
+      --bg-surface: #162033;
+      --bg-hover: #1f2e47;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --border-color: #24324a;
+      --border-color: #233149;
       --accent-1: #3b82f6;
       --accent-2: #06b6d4;
       --user-bubble: #1d4ed8;
-      --ai-bubble: #131c2e;
+      --ai-bubble: #121b2d;
       --success: #10b981;
-      --warning: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -54,14 +51,14 @@
 
     /* Sidebar */
     .sidebar {
-      width: 275px;
+      width: 270px;
       background: var(--bg-sidebar);
-      border-right: 1px solid var(--border-color);
+      border-inline-end: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
       padding: 16px 12px;
       transition: transform 0.25s ease;
-      z-index: 25;
+      z-index: 30;
       flex-shrink: 0;
     }
 
@@ -84,11 +81,6 @@
       color: #fff;
       font-size: 14px;
       letter-spacing: 0.5px;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
     }
 
     .brand-name {
@@ -220,25 +212,6 @@
       background: var(--bg-hover);
     }
 
-    .status-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--warning);
-    }
-
-    .dot.live {
-      background: var(--success);
-    }
-
     /* Main Area */
     .main {
       flex: 1;
@@ -264,7 +237,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
     }
 
     .menu-btn {
@@ -278,26 +250,24 @@
       font-size: 16px;
     }
 
-    .engine-badge {
+    .status-badge {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 240px;
+      gap: 7px;
     }
 
-    .engine-badge:hover {
-      border-color: var(--accent-1);
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
     }
 
     .topbar-right {
@@ -310,18 +280,17 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 12.5px;
-      white-space: nowrap;
     }
 
     .top-btn:hover {
       background: var(--bg-hover);
     }
 
-    /* Chat Area */
+    /* Chat Container */
     .chat-container {
       flex: 1;
       overflow-y: auto;
@@ -344,12 +313,12 @@
       text-align: center;
       margin: auto;
       padding: 20px 10px;
-      max-width: 640px;
+      max-width: 650px;
     }
 
     .welcome-logo {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 16px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
@@ -370,28 +339,29 @@
     .welcome p {
       color: var(--text-secondary);
       font-size: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      text-align: left;
+      text-align: start;
     }
 
     .quick-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
     .quick-card:hover {
       border-color: var(--accent-1);
       background: var(--bg-hover);
+      transform: translateY(-1px);
     }
 
     .quick-card strong {
@@ -451,14 +421,14 @@
     .message-row.user .bubble {
       background: var(--user-bubble);
       color: #ffffff;
-      border-bottom-right-radius: 4px;
+      border-end-end-radius: 4px;
     }
 
     .message-row.ai .bubble {
       background: var(--ai-bubble);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      border-top-left-radius: 4px;
+      border-start-start-radius: 4px;
     }
 
     .msg-content h1, .msg-content h2, .msg-content h3 {
@@ -467,7 +437,7 @@
     }
 
     .msg-content ul, .msg-content ol {
-      margin: 6px 0 8px 20px;
+      margin: 6px 0 8px 22px;
     }
 
     .msg-content li {
@@ -480,8 +450,8 @@
     }
 
     .msg-content blockquote {
-      border-left: 3px solid var(--accent-1);
-      padding-left: 10px;
+      border-inline-start: 3px solid var(--accent-1);
+      padding-inline-start: 10px;
       margin: 8px 0;
       color: var(--text-secondary);
     }
@@ -502,8 +472,8 @@
     .md-table th, .md-table td {
       padding: 8px 11px;
       border-bottom: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
-      text-align: left;
+      border-inline-end: 1px solid var(--border-color);
+      text-align: start;
     }
 
     .md-table th {
@@ -526,6 +496,8 @@
       border: 1px solid var(--border-color);
       background: #070a12;
       color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
     }
 
     .code-header {
@@ -590,12 +562,6 @@
       border-color: var(--accent-2);
     }
 
-    .meta-note {
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
     .msg-actions {
       margin-top: 8px;
       display: flex;
@@ -611,6 +577,7 @@
       cursor: pointer;
       padding: 3px 8px;
       border-radius: 6px;
+      text-decoration: none;
     }
 
     .msg-btn:hover {
@@ -619,7 +586,7 @@
       border-color: var(--border-color);
     }
 
-    /* Typing Dots */
+    /* Typing Indicator */
     .typing {
       display: flex;
       gap: 5px;
@@ -641,7 +608,7 @@
     .typing-status {
       font-size: 12px;
       color: var(--text-secondary);
-      margin-left: 8px;
+      margin-inline-start: 8px;
     }
 
     @keyframes bounce {
@@ -658,38 +625,6 @@
       align-items: center;
     }
 
-    .input-controls-bar {
-      width: 100%;
-      max-width: 820px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 7px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 16px;
-      font-size: 12px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .toggle-pill.active {
-      border-color: var(--accent-2);
-      color: var(--accent-2);
-      background: rgba(6, 182, 212, 0.12);
-      font-weight: 600;
-    }
-
     .attachment-preview {
       width: 100%;
       max-width: 820px;
@@ -698,7 +633,7 @@
       justify-content: space-between;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 10px;
       margin-bottom: 8px;
       font-size: 12.5px;
@@ -714,7 +649,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: 22px;
-      padding: 8px 10px 8px 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: flex-end;
       gap: 6px;
@@ -789,158 +724,15 @@
       cursor: not-allowed;
     }
 
+    .send-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
     .disclaimer {
       font-size: 11px;
       color: var(--text-secondary);
       margin-top: 7px;
       text-align: center;
-    }
-
-    /* Settings Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 60;
-      padding: 16px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .modal h2 {
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .modal-sub {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text-primary);
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--accent-1);
-    }
-
-    .field-hint {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      margin-top: 5px;
-      line-height: 1.4;
-    }
-
-    .row-flex {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .test-box {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      margin-top: 10px;
-      display: none;
-      line-height: 1.45;
-    }
-
-    .test-box.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid var(--success);
-      color: #6ee7b7;
-    }
-
-    .test-box.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid var(--danger);
-      color: #fca5a5;
-    }
-
-    body.light-mode .test-box.ok { color: #065f46; }
-    body.light-mode .test-box.err { color: #991b1b; }
-
-    .modal-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .btn-secondary {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .btn-primary {
-      padding: 9px 18px;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent-1);
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .btn-accent {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--accent-2);
-      background: rgba(6, 182, 212, 0.12);
-      color: var(--accent-2);
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 12.5px;
     }
 
     .sidebar-backdrop {
@@ -955,11 +747,15 @@
       .sidebar {
         position: fixed;
         top: 0;
-        left: 0;
+        inset-inline-start: 0;
         bottom: 0;
         transform: translateX(-100%);
       }
-      .sidebar.open {
+      [dir="rtl"] .sidebar {
+        transform: translateX(100%);
+      }
+      .sidebar.open,
+      [dir="rtl"] .sidebar.open {
         transform: translateX(0);
       }
       .sidebar-backdrop.open {
@@ -985,32 +781,29 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-icon">AS</div>
-      <div class="brand-text">
+      <div>
         <div class="brand-name">AS AI</div>
-        <div class="brand-sub">Universal AI Assistant</div>
+        <div class="brand-sub" id="uiBrandSub">Smart Auto-Intelligence</div>
       </div>
     </div>
 
     <button class="new-chat-btn" onclick="startNewChat()">
-      <span>+</span> <span>New Chat</span>
+      <span>+</span> <span id="uiNewChat">New Chat</span>
     </button>
 
     <input type="text" class="search-history" id="searchHistory" placeholder="Search chats..." oninput="renderHistory()" />
 
-    <div class="history-label">Recent Chats</div>
+    <div class="history-label" id="uiRecent">Recent Chats</div>
     <div class="chat-history" id="chatHistory"></div>
 
     <div class="sidebar-footer">
       <button class="sidebar-action" onclick="exportCurrentChat()">
-        <span>Export Chat (.md)</span>
+        <span id="uiExport">Export Chat (.md)</span>
         <span>&#8681;</span>
       </button>
-      <button class="sidebar-action" onclick="openSettings()">
-        <span>AI Engine &amp; Keys</span>
-        <span class="status-pill">
-          <span id="statusText">Ready</span>
-          <span class="dot live" id="statusDot"></span>
-        </span>
+      <button class="sidebar-action" onclick="clearAllChats()">
+        <span id="uiClearAll">Clear All History</span>
+        <span>&#128465;</span>
       </button>
     </div>
   </aside>
@@ -1020,13 +813,13 @@
     <header class="topbar">
       <div class="topbar-left">
         <button class="menu-btn" onclick="toggleSidebar(true)">&#9776;</button>
-        <button class="engine-badge" id="engineBadge" onclick="openSettings()" title="Click to change AI engine">
-          <span class="dot live" id="topDot"></span>
-          <span id="engineBadgeText">Free AI (No Key)</span>
-        </button>
+        <div class="status-badge">
+          <span class="dot"></span>
+          <span id="uiTopBadge">AS AI &bull; Auto-Smart</span>
+        </div>
       </div>
       <div class="topbar-right">
-        <button class="top-btn" onclick="openSettings()">Settings</button>
+        <button class="top-btn" id="uiNewShort" onclick="startNewChat()">+ New</button>
         <button class="top-btn" id="themeBtn" onclick="toggleTheme()">Light</button>
       </div>
     </header>
@@ -1036,18 +829,6 @@
     </div>
 
     <div class="input-wrapper">
-      <div class="input-controls-bar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="toggle-pill active" id="webSearchToggle" onclick="toggleWebSearch()" title="Live Google Search Grounding (Works automatically with Gemini)">
-            <span>&#127760;</span>
-            <span id="webSearchLabel">Live Web Search: ON</span>
-          </button>
-        </div>
-        <div style="font-size:11.5px;color:var(--text-secondary);" id="modeHelperText">
-          Auto-detects your language &amp; solves any subject
-        </div>
-      </div>
-
       <div class="attachment-preview" id="attachmentPreview">
         <span id="attachmentName"></span>
         <button onclick="clearAttachment()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:700;font-size:16px;">&times;</button>
@@ -1055,202 +836,605 @@
 
       <div class="input-box">
         <input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.csv,.json,.md,.xml,.html,.js,.py,.css" onchange="handleFileUpload(event)" />
-        <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, or Code/Text file">&#128206;</button>
+        <button class="icon-btn" id="attachBtn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, Code or Text">&#128206;</button>
         <button class="icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input">&#127908;</button>
         <textarea
           id="userInput"
           rows="1"
-          placeholder="Ask AS AI anything — Science, Coding, Tax, Law, Maths, GK..."
+          placeholder="Ask AS AI anything — any subject, doubt, code, news, or file..."
           oninput="autoResize(this)"
           onkeydown="handleKey(event)"
         ></textarea>
         <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">&#10148;</button>
       </div>
-      <div class="disclaimer">AS AI &bull; Universal Knowledge Engine. Verify critical legal, medical, or financial decisions.</div>
+      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; Automatic Multi-Source Intelligence. Zero setup required.</div>
     </div>
   </main>
 
-  <!-- Advanced Multi-Engine Settings Modal -->
-  <div class="modal-overlay" id="settingsModal">
-    <div class="modal">
-      <h2>AS AI — Engine &amp; Auto-Fix Settings</h2>
-      <p class="modal-sub">
-        Koi bhi AI engine choose karein. <b>Free Mode (No API Key)</b> bina key ke chalta hai, aur <b>Google Gemini</b> me Live Google Search + Auto-Model Discovery built-in hai (expired model errors ab kabhi nahi aayenge).
-      </p>
-
-      <div class="field">
-        <label for="providerSelect">Select AI Provider</label>
-        <select id="providerSelect" onchange="onProviderChange()">
-          <option value="puter">Free Instant AI — No API Key Needed (GPT / Gemini / Claude)</option>
-          <option value="gemini">Google Gemini API (Best + Live Google Search + Auto-Models)</option>
-          <option value="groq">Groq API (Free Tier — Ultra-Fast Llama / DeepSeek / Qwen)</option>
-          <option value="openai">OpenAI API (Official ChatGPT — GPT-4o / GPT-4.1)</option>
-          <option value="openrouter">OpenRouter API (100+ AI Models &amp; Free Models)</option>
-          <option value="custom">Custom OpenAI-Compatible API (Future-Proof)</option>
-        </select>
-      </div>
-
-      <div class="field" id="customUrlGroup" style="display:none;">
-        <label for="customUrlInput">Custom Endpoint URL</label>
-        <input type="text" id="customUrlInput" placeholder="https://api.example.com/v1/chat/completions" />
-      </div>
-
-      <div class="field" id="apiKeyGroup">
-        <label for="apiKeyInput" id="apiKeyLabel">API Key</label>
-        <div class="row-flex">
-          <input type="password" id="apiKeyInput" placeholder="Paste your API key here..." />
-          <button type="button" class="btn-secondary" onclick="toggleKeyVisibility()">Show</button>
-        </div>
-        <div class="field-hint" id="apiKeyHint">Key stays 100% inside your own browser (localStorage).</div>
-      </div>
-
-      <div class="field">
-        <label for="modelSelect">Model Selection</label>
-        <div class="row-flex">
-          <select id="modelSelect" style="flex:1;"></select>
-          <button type="button" class="btn-accent" id="fetchModelsBtn" onclick="discoverLiveModels()" style="display:none;">Auto-Fetch</button>
-        </div>
-        <input type="text" id="customModelInput" placeholder="Or type any exact model name (optional)" style="margin-top:8px;" />
-        <div class="field-hint" id="modelHint">Auto-Fallback is enabled: if one model is busy or deprecated, AS AI switches automatically.</div>
-      </div>
-
-      <div class="test-box" id="testBox"></div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-accent" onclick="testAndAutoFix()">&#9889; Test &amp; Auto-Fix</button>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn-secondary" onclick="closeSettings()">Cancel</button>
-          <button type="button" class="btn-primary" onclick="saveSettings()">Save Settings</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     // =========================================================
-    // 1. UNIVERSAL MASTER SYSTEM PROMPT (AS AI IDENTITY)
+    // 1. AUTO SYSTEM-LANGUAGE PACKS (UI MATCHES USER'S DEVICE)
     // =========================================================
-    const DEVICE_LANG = (navigator.languages && navigator.languages[0]) || navigator.language || "en-IN";
+    const DEVICE_LOCALE = (navigator.languages && navigator.languages[0]) || navigator.language || "en-US";
+    const SYS_LANG = DEVICE_LOCALE.toLowerCase().split("-")[0];
+    const RTL_LANGS = new Set(["ar", "ur", "he", "fa"]);
 
-    const AS_AI_SYSTEM_PROMPT = `You are AS AI, an advanced, all-knowing universal AI assistant.
+    let DEVICE_LANG_NAME = "English";
+    try {
+      DEVICE_LANG_NAME = new Intl.DisplayNames(["en"], { type: "language" }).of(SYS_LANG) || DEVICE_LOCALE;
+    } catch (_) {}
 
-IDENTITY & RULES:
-- Your name is strictly "AS AI". Never claim to be ChatGPT, Gemini, OpenAI, Google, or any other brand.
-- Always reply in the exact language and script the user uses (e.g., Romanized Hindi/Hinglish -> natural Romanized Hindi; Devanagari Hindi -> Devanagari Hindi; Bengali -> Bengali; English -> clear English). If unclear, match device locale (${DEVICE_LANG}).
-- Be direct, warm, practical, and deeply knowledgeable. Start directly with the answer—no robotic filler or lecturing.
-
-UNIVERSAL SUBJECT MASTERY:
-- You are a world-class expert across EVERY domain:
-  1. Science, Physics, Chemistry, Biology, Space & Medicine concepts.
-  2. Mathematics, Statistics, Reasoning & Competitive Exams (JEE, NEET, UPSC, SSC, CAT, CA/CS/CMA).
-  3. Computer Science, Coding (HTML, CSS, JS, Python, SQL, Excel, Tally, AI/ML) & Troubleshooting.
-  4. Commerce, Accounting (AS, Ind AS, IFRS), Direct Tax (Income Tax), Indirect Tax (GST), Auditing, Finance, Stock Market & Economics.
-  5. Law, Constitution, Corporate Governance & Business Strategy.
-  6. History, Geography, Polity, Current Affairs, World Knowledge, Languages & Creative Writing.
-
-REASONING FRAMEWORK:
-- Explain complex topics using first principles (What, Why, When, How) with crisp examples, tables, or step-by-step math/code whenever helpful.
-- When live web/search info is available, synthesize the latest facts accurately. If something is uncertain or time-sensitive without web search, state it clearly rather than guessing.`;
-
-    // =========================================================
-    // 2. PROVIDER CONFIGS & DEFAULT MODELS
-    // =========================================================
-    const PROVIDERS = {
-      puter: {
-        name: "Free Instant AI (No Key)",
-        needsKey: false,
-        hint: "No API key needed! First message may open a free Puter sign-in popup once.",
-        models: [
-          { id: "gpt-4o-mini", label: "GPT-4o Mini (Fast & Smart — Free)" },
-          { id: "gpt-4o", label: "GPT-4o (Deep Reasoning — Free)" },
-          { id: "google/gemini-2.5-flash", label: "Gemini Flash (Free Cloud)" },
-          { id: "claude-3-5-sonnet", label: "Claude Sonnet (Writing & Code — Free)" }
-        ]
+    const UI_PACKS = {
+      en: {
+        brandSub: "Smart Auto-Intelligence",
+        newChat: "New Chat",
+        newShort: "+ New",
+        searchPlaceholder: "Search chats...",
+        recent: "Recent Chats",
+        exportChat: "Export Chat (.md)",
+        clearAll: "Clear All History",
+        confirmClear: "Delete all chat history?",
+        topBadge: "AS AI • Auto-Smart",
+        light: "Light",
+        dark: "Dark",
+        welcomeTitle: "AS AI — All-in-One Assistant",
+        welcomeSub: "Ask anything across any subject, coding, science, finance, law, or upload a file — in any language.",
+        cards: [
+          { icon: "&#128202;", title: "Finance, Tax & Law", desc: "Accounting, GST, Income Tax, Audit", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
+          { icon: "&#128300;", title: "Science & Knowledge", desc: "Physics, Biology, Maths, History, GK", prompt: "Explain black holes and quantum physics in simple terms with everyday examples." },
+          { icon: "&#128187;", title: "Coding & Productivity", desc: "HTML, Python, Excel, Data Analysis", prompt: "Compare XLOOKUP and VLOOKUP in Excel with practical examples." },
+          { icon: "&#128640;", title: "Strategy & Planning", desc: "Business, Career, Study Plans", prompt: "Suggest 5 practical low-investment business ideas with strong growth potential." }
+        ],
+        inputPlaceholder: "Ask AS AI anything — any subject, doubt, code, or file...",
+        disclaimer: "AS AI • Automatic Multi-Source Intelligence. Zero setup required.",
+        attachTitle: "Attach Image, PDF, Code or Text",
+        micTitle: "Voice Input",
+        sendTitle: "Send",
+        webRefs: "Web Refs:",
+        copy: "Copy",
+        copied: "Copied",
+        listen: "Listen",
+        stop: "Stop",
+        retry: "Retry",
+        google: "Google",
+        deleteTitle: "Delete",
+        thinking: "AS AI is thinking...",
+        gathering: "Gathering information...",
+        searching: "Searching live web info...",
+        analyzingImg: "Analyzing image...",
+        backupEngine: "Connecting to backup engine...",
+        deepEngine: "Running deep reasoning...",
+        fastRoute: "Fetching fast response...",
+        pdfReading: "Reading PDF...",
+        pdfPagesReady: (n) => `${n} pages ready`,
+        pdfNoText: "(No readable text found in PDF)",
+        pdfError: "Could not read this PDF. Try a text-based PDF or image.",
+        micUnsupported: "Voice input is supported in Chrome and Edge browsers.",
+        noExportChat: "No active chat to export.",
+        defaultFilePrompt: "Analyze this attached file in detail and explain the key points.",
+        webFallbackIntro: "Here is key information from live web references:",
+        webFallbackNote: "Cloud AI servers are temporarily experiencing high traffic — click Retry in a few seconds for a full AI answer.",
+        busyMsg: "Cloud AI servers or your internet connection are temporarily busy. Please check your connection and click Retry."
       },
-      gemini: {
-        name: "Google Gemini",
-        needsKey: true,
-        keyPlaceholder: "AIzaSy...",
-        hint: "Free key milta hai aistudio.google.com se. Click 'Auto-Fetch' ya 'Test & Auto-Fix' to load latest live models automatically.",
-        models: [
-          { id: "auto", label: "Auto-Select Best Live Model (Recommended)" }
-        ]
+      hi: {
+        brandSub: "स्मार्ट ऑटो-इंटेलिजेंस",
+        newChat: "नई चैट",
+        newShort: "+ नया",
+        searchPlaceholder: "चैट खोजें...",
+        recent: "हाल की चैट",
+        exportChat: "चैट एक्सपोर्ट (.md)",
+        clearAll: "सारी हिस्ट्री हटाएँ",
+        confirmClear: "क्या आप पूरी चैट हिस्ट्री डिलीट करना चाहते हैं?",
+        topBadge: "AS AI • ऑटो-स्मार्ट",
+        light: "लाइट",
+        dark: "डार्क",
+        welcomeTitle: "AS AI — हर विषय का मास्टर",
+        welcomeSub: "किसी भी विषय, कोडिंग, विज्ञान, गणित, टैक्स, कानून या फ़ाइल के बारे में किसी भी भाषा में पूछें।",
+        cards: [
+          { icon: "&#128202;", title: "कॉमर्स, टैक्स और कानून", desc: "अकाउंटिंग, GST, इनकम टैक्स, ऑडिट", prompt: "GST में इनपुट टैक्स क्रेडिट (ITC) क्लेम करने की मुख्य शर्तें सरल उदाहरण के साथ समझाएँ।" },
+          { icon: "&#128300;", title: "विज्ञान और सामान्य ज्ञान", desc: "भौतिकी, जीवविज्ञान, गणित, इतिहास", prompt: "ब्लैक होल और क्वांटम फिजिक्स को बिल्कुल आसान भाषा में उदाहरण के साथ समझाएँ।" },
+          { icon: "&#128187;", title: "कोडिंग और टेक", desc: "HTML, Python, Excel, Tally", prompt: "Excel में XLOOKUP और VLOOKUP का मुख्य अंतर उदाहरण सहित बताएँ।" },
+          { icon: "&#128640;", title: "बिज़नेस और करियर", desc: "प्लानिंग, रणनीति, नए आइडिया", prompt: "कम निवेश में शुरू होने वाले 5 बेहतरीन बिज़नेस आइडिया बताएँ।" }
+        ],
+        inputPlaceholder: "AS AI से कुछ भी पूछें — कोई भी विषय, सवाल, कोड या फ़ाइल...",
+        disclaimer: "AS AI • ऑटोमैटिक मल्टी-सोर्स इंटेलिजेंस। कोई सेटअप ज़रूरी नहीं।",
+        attachTitle: "इमेज, PDF, कोड या टेक्स्ट जोड़ें",
+        micTitle: "वॉइस इनपुट",
+        sendTitle: "भेजें",
+        webRefs: "वेब संदर्भ:",
+        copy: "कॉपी",
+        copied: "कॉपी हुआ",
+        listen: "सुनें",
+        stop: "रोकें",
+        retry: "फिर से प्रयास",
+        google: "गूगल",
+        deleteTitle: "हटाएँ",
+        thinking: "AS AI सोच रहा है...",
+        gathering: "जानकारी इकट्ठा हो रही है...",
+        searching: "लाइव वेब सर्च चल रहा है...",
+        analyzingImg: "इमेज का विश्लेषण हो रहा है...",
+        backupEngine: "बैकअप इंजन से जुड़ रहा है...",
+        deepEngine: "गहन विश्लेषण चल रहा है...",
+        fastRoute: "तेज़ उत्तर प्राप्त हो रहा है...",
+        pdfReading: "PDF पढ़ा जा रहा है...",
+        pdfPagesReady: (n) => `${n} पेज तैयार`,
+        pdfNoText: "(PDF में पढ़ने योग्य टेक्स्ट नहीं मिला)",
+        pdfError: "PDF पढ़ा नहीं जा सका। कोई अन्य टेक्स्ट PDF या इमेज आज़माएँ।",
+        micUnsupported: "वॉइस इनपुट Chrome और Edge ब्राउज़र में काम करता है।",
+        noExportChat: "एक्सपोर्ट करने के लिए कोई सक्रिय चैट नहीं है।",
+        defaultFilePrompt: "इस संलग्न फ़ाइल का विस्तार से विश्लेषण करें और मुख्य बिंदु समझाएँ।",
+        webFallbackIntro: "लाइव वेब संदर्भों के अनुसार मुख्य जानकारी:",
+        webFallbackNote: "क्लाउड AI सर्वर अभी व्यस्त हैं — कुछ सेकंड बाद फिर से प्रयास करें।",
+        busyMsg: "इंटरनेट या क्लाउड AI सर्वर अस्थायी रूप से व्यस्त है। कृपया कनेक्शन जाँचें और फिर से प्रयास करें।"
       },
-      groq: {
-        name: "Groq (Ultra-Fast)",
-        needsKey: true,
-        endpoint: "https://api.groq.com/openai/v1/chat/completions",
-        keyPlaceholder: "gsk_...",
-        hint: "Free API key milta hai console.groq.com se. Super fast replies.",
-        models: [
-          { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B Versatile (Best Free)" },
-          { id: "llama-3.1-8b-instant", label: "Llama 3.1 8B Instant (Fastest)" },
-          { id: "deepseek-r1-distill-llama-70b", label: "DeepSeek R1 70B (Reasoning)" },
-          { id: "qwen-qwq-32b", label: "Qwen QwQ 32B" }
-        ]
+      bn: {
+        brandSub: "স্মার্ট অটো-ইন্টেলিজেন্স",
+        newChat: "নতুন চ্যাট",
+        newShort: "+ নতুন",
+        searchPlaceholder: "চ্যাট খুঁজুন...",
+        recent: "সাম্প্রতিক চ্যাট",
+        exportChat: "চ্যাট এক্সপোর্ট (.md)",
+        clearAll: "সব হিস্ট্রি মুছুন",
+        confirmClear: "সব চ্যাট হিস্ট্রি মুছে ফেলতে চান?",
+        topBadge: "AS AI • অটো-স্মার্ট",
+        light: "লাইট",
+        dark: "ডার্ক",
+        welcomeTitle: "AS AI — সব বিষয়ের সহকারী",
+        welcomeSub: "বিজ্ঞান, কোডিং, গণিত, হিসাববিজ্ঞান, আইন বা যেকোনো ফাইল নিয়ে যেকোনো ভাষায় প্রশ্ন করুন।",
+        cards: [
+          { icon: "&#128202;", title: "অর্থনীতি, ট্যাক্স ও আইন", desc: "অ্যাকাউন্টিং, GST, আয়কর, অডিট", prompt: "GST-তে ইনপুট ট্যাক্স ক্রেডিট (ITC) পাওয়ার প্রধান শর্তগুলো সহজ উদাহরণসহ বোঝান।" },
+          { icon: "&#128300;", title: "বিজ্ঞান ও সাধারণ জ্ঞান", desc: "পদার্থবিদ্যা, জীববিদ্যা, গণিত, ইতিহাস", prompt: "ব্ল্যাক হোল এবং কোয়ান্টাম ফিজিক্স সহজ ভাষায় উদাহরণসহ বোঝান।" },
+          { icon: "&#128187;", title: "কোডিং ও টেকনোলজি", desc: "HTML, Python, Excel, ডেটা", prompt: "Excel-এ XLOOKUP এবং VLOOKUP-এর পার্থক্য উদাহরণসহ বলুন।" },
+          { icon: "&#128640;", title: "ব্যবসা ও কৌশল", desc: "ক্যারিয়ার, পরিকল্পনা, আইডিয়া", prompt: "কম বিনিয়োগে শুরু করা যায় এমন ৫টি ভালো ব্যবসার ধারণা দিন।" }
+        ],
+        inputPlaceholder: "AS AI-কে যেকোনো প্রশ্ন করুন — বিষয়, কোড বা ফাইল...",
+        disclaimer: "AS AI • স্বয়ংক্রিয় মাল্টি-সোর্স ইন্টেলিজেন্স। কোনো সেটআপের প্রয়োজন নেই।",
+        attachTitle: "ছবি, PDF, কোড বা টেক্সট যুক্ত করুন",
+        micTitle: "ভয়েস ইনপুট",
+        sendTitle: "পাঠান",
+        webRefs: "ওয়েব সূত্র:",
+        copy: "কপি",
+        copied: "কপি হয়েছে",
+        listen: "শুনুন",
+        stop: "থামান",
+        retry: "আবার চেষ্টা",
+        google: "গুগল",
+        deleteTitle: "মুছুন",
+        thinking: "AS AI ভাবছে...",
+        gathering: "তথ্য সংগ্রহ হচ্ছে...",
+        searching: "লাইভ ওয়েব অনুসন্ধান চলছে...",
+        analyzingImg: "ছবি বিশ্লেষণ হচ্ছে...",
+        backupEngine: "ব্যাকআপ ইঞ্জিনে সংযোগ হচ্ছে...",
+        deepEngine: "গভীর বিশ্লেষণ চলছে...",
+        fastRoute: "দ্রুত উত্তর আনা হচ্ছে...",
+        pdfReading: "PDF পড়া হচ্ছে...",
+        pdfPagesReady: (n) => `${n} পৃষ্ঠা প্রস্তুত`,
+        pdfNoText: "(PDF-এ পাঠযোগ্য টেক্সট পাওয়া যায়নি)",
+        pdfError: "PDF পড়া যায়নি। অন্য ফাইল বা ছবি চেষ্টা করুন।",
+        micUnsupported: "ভয়েস ইনপুট Chrome এবং Edge ব্রাউজারে কাজ করে।",
+        noExportChat: "এক্সপোর্ট করার জন্য কোনো সক্রিয় চ্যাট নেই।",
+        defaultFilePrompt: "সংযুক্ত ফাইলটি বিস্তারিত বিশ্লেষণ করে মূল বিষয়গুলো বোঝান।",
+        webFallbackIntro: "লাইভ ওয়েব সূত্র অনুযায়ী মূল তথ্য:",
+        webFallbackNote: "ক্লাউড AI সার্ভার এখন ব্যস্ত — কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।",
+        busyMsg: "ইন্টারনেট বা ক্লাউড AI সার্ভার সাময়িকভাবে ব্যস্ত। সংযোগ যাচাই করে আবার চেষ্টা করুন।"
       },
-      openai: {
-        name: "OpenAI (ChatGPT)",
-        needsKey: true,
-        endpoint: "https://api.openai.com/v1/chat/completions",
-        keyPlaceholder: "sk-...",
-        hint: "Official OpenAI API key from platform.openai.com.",
-        models: [
-          { id: "gpt-4o-mini", label: "GPT-4o Mini (Fast & Affordable)" },
-          { id: "gpt-4o", label: "GPT-4o (Flagship)" },
-          { id: "gpt-4.1-mini", label: "GPT-4.1 Mini" },
-          { id: "gpt-4.1", label: "GPT-4.1" }
-        ]
+      mr: {
+        brandSub: "स्मार्ट ऑटो-इंटेलिजन्स",
+        newChat: "नवीन चॅट",
+        newShort: "+ नवीन",
+        searchPlaceholder: "चॅट शोधा...",
+        recent: "अलीकडील चॅट",
+        exportChat: "चॅट एक्सपोर्ट (.md)",
+        clearAll: "सर्व हिस्ट्री मिटवा",
+        confirmClear: "सर्व चॅट हिस्ट्री हटवायची का?",
+        topBadge: "AS AI • ऑटो-स्मार्ट",
+        light: "लाईट",
+        dark: "डार्क",
+        welcomeTitle: "AS AI — सर्व विषयांचा सहाय्यक",
+        welcomeSub: "कोणताही विषय, कोडिंग, विज्ञान, गणित, कर, कायदा किंवा फाईलबाबत कोणत्याही भाषेत विचारा.",
+        cards: [
+          { icon: "&#128202;", title: "वित्त, कर आणि कायदा", desc: "अकाउंटिंग, GST, आयकर, ऑडिट", prompt: "GST मध्ये इनपुट टॅक्स क्रेडिट (ITC) मिळवण्याच्या मुख्य अटी सोप्या उदाहरणासह सांगा." },
+          { icon: "&#128300;", title: "विज्ञान आणि ज्ञान", desc: "भौतिकशास्त्र, जीवशास्त्र, गणित", prompt: "ब्लॅक होल आणि क्वांटम फिजिक्स सोप्या भाषेत समजावून सांगा." },
+          { icon: "&#128187;", title: "कोडिंग आणि टेक", desc: "HTML, Python, Excel", prompt: "Excel मधील XLOOKUP आणि VLOOKUP यातील फरक उदाहरणासह सांगा." },
+          { icon: "&#128640;", title: "व्यवसाय आणि नियोजन", desc: "करिअर, कल्पना, रणनीती", prompt: "कमी गुंतवणुकीत सुरू करता येतील अशा ५ व्यवसायांच्या कल्पना सुचवा." }
+        ],
+        inputPlaceholder: "AS AI ला काहीही विचारा — कोणताही विषय, कोड किंवा फाईल...",
+        disclaimer: "AS AI • स्वयंचलित मल्टी-सोर्स इंटेलिजन्स.",
+        attachTitle: "इमेज, PDF किंवा टेक्स्ट जोडा",
+        micTitle: "व्हॉइस इनपुट",
+        sendTitle: "पाठवा",
+        webRefs: "वेब संदर्भ:",
+        copy: "कॉपी",
+        copied: "कॉपी झाले",
+        listen: "ऐका",
+        stop: "थांबा",
+        retry: "पुन्हा प्रयत्न",
+        google: "गूगल",
+        deleteTitle: "हटवा",
+        thinking: "AS AI विचार करत आहे...",
+        gathering: "माहिती गोळा होत आहे...",
+        searching: "लाईव्ह वेब शोध सुरू आहे...",
+        analyzingImg: "इमेजचे विश्लेषण होत आहे...",
+        backupEngine: "बॅकअप इंजिनशी जोडत आहे...",
+        deepEngine: "सखोल विश्लेषण सुरू आहे...",
+        fastRoute: "त्वरित उत्तर मिळवत आहे...",
+        pdfReading: "PDF वाचत आहे...",
+        pdfPagesReady: (n) => `${n} पाने तयार`,
+        pdfNoText: "(PDF मध्ये मजकूर आढळला नाही)",
+        pdfError: "PDF वाचता आले नाही.",
+        micUnsupported: "व्हॉइस इनपुट Chrome / Edge मध्ये चालते.",
+        noExportChat: "एक्सपोर्ट करण्यासाठी कोणतेही चॅट नाही.",
+        defaultFilePrompt: "या जोडलेल्या फाईलचे सविस्तर विश्लेषण करून मुख्य मुद्दे सांगा.",
+        webFallbackIntro: "लाईव्ह वेब संदर्भांनुसार मुख्य माहिती:",
+        webFallbackNote: "क्लाउड AI सर्व्हर सध्या व्यस्त आहेत — काही सेकंदांनी पुन्हा प्रयत्न करा.",
+        busyMsg: "इंटरनेट किंवा सर्व्हर तात्पुरते व्यस्त आहेत. पुन्हा प्रयत्न करा."
       },
-      openrouter: {
-        name: "OpenRouter (100+ Models)",
-        needsKey: true,
-        endpoint: "https://openrouter.ai/api/v1/chat/completions",
-        keyPlaceholder: "sk-or-v1-...",
-        hint: "One key from openrouter.ai gives access to free & paid models worldwide.",
-        models: [
-          { id: "openrouter/auto", label: "Auto Router (Best Available)" },
-          { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B (Free)" },
-          { id: "deepseek/deepseek-chat-v3-0324:free", label: "DeepSeek V3 (Free)" },
-          { id: "google/gemini-2.0-flash-exp:free", label: "Gemini Flash (Free)" },
-          { id: "openai/gpt-4o-mini", label: "GPT-4o Mini" }
-        ]
+      es: {
+        brandSub: "Inteligencia Automática",
+        newChat: "Nuevo chat",
+        newShort: "+ Nuevo",
+        searchPlaceholder: "Buscar chats...",
+        recent: "Recientes",
+        exportChat: "Exportar chat (.md)",
+        clearAll: "Borrar historial",
+        confirmClear: "¿Eliminar todo el historial de chats?",
+        topBadge: "AS AI • Auto-Inteligente",
+        light: "Claro",
+        dark: "Oscuro",
+        welcomeTitle: "AS AI — Asistente Universal",
+        welcomeSub: "Pregunta sobre cualquier tema, programación, ciencia, finanzas, derecho o sube un archivo en cualquier idioma.",
+        cards: [
+          { icon: "&#128202;", title: "Finanzas y Leyes", desc: "Contabilidad, impuestos, economía", prompt: "Explica los principios básicos de la contabilidad financiera con un ejemplo sencillo." },
+          { icon: "&#128300;", title: "Ciencia y Conocimiento", desc: "Física, biología, matemáticas", prompt: "Explica los agujeros negros y la física cuántica de forma sencilla." },
+          { icon: "&#128187;", title: "Código y Tecnología", desc: "HTML, Python, Excel, datos", prompt: "Compara BUSCARX (XLOOKUP) y BUSCARV (VLOOKUP) en Excel con ejemplos." },
+          { icon: "&#128640;", title: "Estrategia e Ideas", desc: "Negocios, carrera, planificación", prompt: "Sugiere 5 ideas de negocio prácticas con baja inversión." }
+        ],
+        inputPlaceholder: "Pregunta a AS AI cualquier cosa...",
+        disclaimer: "AS AI • Inteligencia automática multisource. Sin configuración.",
+        attachTitle: "Adjuntar imagen, PDF o texto",
+        micTitle: "Entrada de voz",
+        sendTitle: "Enviar",
+        webRefs: "Referencias:",
+        copy: "Copiar",
+        copied: "Copiado",
+        listen: "Escuchar",
+        stop: "Detener",
+        retry: "Reintentar",
+        google: "Google",
+        deleteTitle: "Eliminar",
+        thinking: "AS AI está pensando...",
+        gathering: "Recopilando información...",
+        searching: "Buscando en la web...",
+        analyzingImg: "Analizando imagen...",
+        backupEngine: "Conectando al motor de respaldo...",
+        deepEngine: "Procesando respuesta detallada...",
+        fastRoute: "Obteniendo respuesta rápida...",
+        pdfReading: "Leyendo PDF...",
+        pdfPagesReady: (n) => `${n} páginas listas`,
+        pdfNoText: "(No se encontró texto legible en el PDF)",
+        pdfError: "No se pudo leer el PDF.",
+        micUnsupported: "La entrada de voz es compatible con Chrome y Edge.",
+        noExportChat: "No hay ningún chat activo para exportar.",
+        defaultFilePrompt: "Analiza este archivo adjunto en detalle y explica los puntos clave.",
+        webFallbackIntro: "Información clave de referencias web en vivo:",
+        webFallbackNote: "Los servidores están temporalmente ocupados — haz clic en Reintentar en unos segundos.",
+        busyMsg: "Conexión o servidores temporalmente ocupados. Verifica tu internet e intenta de nuevo."
       },
-      custom: {
-        name: "Custom API",
-        needsKey: true,
-        keyPlaceholder: "Your API Key",
-        hint: "Works with any OpenAI-compatible API server (Ollama, Together, Mistral, Perplexity, etc.).",
-        models: [
-          { id: "custom-model", label: "Type model name below" }
-        ]
+      fr: {
+        brandSub: "Intelligence Automatique",
+        newChat: "Nouveau chat",
+        newShort: "+ Nouveau",
+        searchPlaceholder: "Rechercher...",
+        recent: "Récents",
+        exportChat: "Exporter (.md)",
+        clearAll: "Effacer tout",
+        confirmClear: "Supprimer tout l'historique ?",
+        topBadge: "AS AI • Auto-Smart",
+        light: "Clair",
+        dark: "Sombre",
+        welcomeTitle: "AS AI — Assistant Universel",
+        welcomeSub: "Posez toutes vos questions sur la science, le code, la finance, le droit ou joignez un fichier dans n'importe quelle langue.",
+        cards: [
+          { icon: "&#128202;", title: "Finance & Droit", desc: "Comptabilité, fiscalité, économie", prompt: "Explique les bases de la comptabilité financière avec un exemple simple." },
+          { icon: "&#128300;", title: "Sciences & Savoir", desc: "Physique, biologie, maths", prompt: "Explique les trous noirs et la physique quantique simplement." },
+          { icon: "&#128187;", title: "Code & Tech", desc: "HTML, Python, Excel", prompt: "Compare RECHERCHEX (XLOOKUP) et RECHERCHEV (VLOOKUP) dans Excel." },
+          { icon: "&#128640;", title: "Stratégie & Idées", desc: "Entreprise, carrière, projets", prompt: "Propose 5 idées d'entreprise pratiques à faible investissement." }
+        ],
+        inputPlaceholder: "Demandez n'importe quoi à AS AI...",
+        disclaimer: "AS AI • Intelligence multi-source automatique.",
+        attachTitle: "Joindre image, PDF ou texte",
+        micTitle: "Entrée vocale",
+        sendTitle: "Envoyer",
+        webRefs: "Sources :",
+        copy: "Copier",
+        copied: "Copié",
+        listen: "Écouter",
+        stop: "Arrêter",
+        retry: "Réessayer",
+        google: "Google",
+        deleteTitle: "Supprimer",
+        thinking: "AS AI réfléchit...",
+        gathering: "Collecte des informations...",
+        searching: "Recherche sur le web...",
+        analyzingImg: "Analyse de l'image...",
+        backupEngine: "Connexion au moteur de secours...",
+        deepEngine: "Analyse approfondie...",
+        fastRoute: "Récupération rapide...",
+        pdfReading: "Lecture du PDF...",
+        pdfPagesReady: (n) => `${n} pages prêtes`,
+        pdfNoText: "(Aucun texte lisible dans le PDF)",
+        pdfError: "Impossible de lire ce PDF.",
+        micUnsupported: "La saisie vocale fonctionne sur Chrome et Edge.",
+        noExportChat: "Aucun chat actif à exporter.",
+        defaultFilePrompt: "Analyse ce fichier joint en détail et explique les points essentiels.",
+        webFallbackIntro: "Informations clés issues du web :",
+        webFallbackNote: "Serveurs temporairement chargés — cliquez sur Réessayer dans quelques secondes.",
+        busyMsg: "Serveurs ou connexion temporairement indisponibles. Cliquez sur Réessayer."
+      },
+      ar: {
+        brandSub: "ذكاء تلقائي متقدم",
+        newChat: "محادثة جديدة",
+        newShort: "+ جديد",
+        searchPlaceholder: "ابحث في المحادثات...",
+        recent: "المحادثات الأخيرة",
+        exportChat: "تصدير المحادثة (.md)",
+        clearAll: "مسح السجل",
+        confirmClear: "هل تريد حذف جميع المحادثات؟",
+        topBadge: "AS AI • تلقائي",
+        light: "فاتح",
+        dark: "داكن",
+        welcomeTitle: "AS AI — المساعد الشامل",
+        welcomeSub: "اسأل عن أي موضوع في العلوم أو البرمجة أو المحاسبة أو القانون أو أرفق ملفًا بأي لغة.",
+        cards: [
+          { icon: "&#128202;", title: "المالية والقانون", desc: "المحاسبة، الضرائب، الاقتصاد", prompt: "اشرح مبادئ المحاسبة الأساسية مع مثال بسيط." },
+          { icon: "&#128300;", title: "العلوم والمعرفة", desc: "الفيزياء، الأحياء، الرياضيات", prompt: "اشرح الثقوب السوداء وفيزياء الكم بأسلوب مبسط." },
+          { icon: "&#128187;", title: "البرمجة والتقنية", desc: "HTML، Python، Excel", prompt: "قارن بين XLOOKUP و VLOOKUP في Excel مع أمثلة." },
+          { icon: "&#128640;", title: "الأعمال والتخطيط", desc: "المشاريع، التطوير، الاستراتيجية", prompt: "اقترح 5 أفكار مشاريع عملية برأس مال منخفض." }
+        ],
+        inputPlaceholder: "اسأل AS AI أي شيء...",
+        disclaimer: "AS AI • ذكاء تلقائي متعدد المصادر بدون إعداد.",
+        attachTitle: "إرفاق صورة أو PDF أو نص",
+        micTitle: "الإدخال الصوتي",
+        sendTitle: "إرسال",
+        webRefs: "مصادر الويب:",
+        copy: "نسخ",
+        copied: "تم النسخ",
+        listen: "استماع",
+        stop: "إيقاف",
+        retry: "إعادة المحاولة",
+        google: "جوجل",
+        deleteTitle: "حذف",
+        thinking: "AS AI يفكر...",
+        gathering: "جارٍ جمع المعلومات...",
+        searching: "جارٍ البحث على الويب...",
+        analyzingImg: "جارٍ تحليل الصورة...",
+        backupEngine: "جارٍ الاتصال بالمحرك الاحتياطي...",
+        deepEngine: "جارٍ التحليل العميق...",
+        fastRoute: "جارٍ جلب الرد السريع...",
+        pdfReading: "جارٍ قراءة PDF...",
+        pdfPagesReady: (n) => `${n} صفحة جاهزة`,
+        pdfNoText: "(لم يتم العثور على نص مقروء في PDF)",
+        pdfError: "تعذرت قراءة ملف PDF.",
+        micUnsupported: "الإدخال الصوتي مدعوم في Chrome و Edge.",
+        noExportChat: "لا توجد محادثة نشطة للتصدير.",
+        defaultFilePrompt: "حلّل هذا الملف المرفق بالتفصيل واشرح النقاط الرئيسية.",
+        webFallbackIntro: "معلومات أساسية من مراجع الويب:",
+        webFallbackNote: "الخوادم مشغولة حاليًا — اضغط إعادة المحاولة بعد ثوانٍ.",
+        busyMsg: "الاتصال أو الخوادم مشغولة مؤقتًا. يرجى إعادة المحاولة."
+      },
+      ur: {
+        brandSub: "اسمارٹ آٹو انٹیلیجنس",
+        newChat: "نئی چیٹ",
+        newShort: "+ نیا",
+        searchPlaceholder: "چیٹس تلاش کریں...",
+        recent: "حالیہ چیٹس",
+        exportChat: "چیٹ ایکسپورٹ (.md)",
+        clearAll: "ساری ہسٹری صاف کریں",
+        confirmClear: "کیا آپ پوری چیٹ ہسٹری حذف کرنا چاہتے ہیں؟",
+        topBadge: "AS AI • آٹو اسمارٹ",
+        light: "لائٹ",
+        dark: "ڈارک",
+        welcomeTitle: "AS AI — ہر موضوع کا ماہر",
+        welcomeSub: "سائنس، کوڈنگ، فنانس، قانون یا کسی بھی فائل کے بارے میں کسی بھی زبان میں پوچھیں۔",
+        cards: [
+          { icon: "&#128202;", title: "فنانس اور قانون", desc: "اکاؤنٹنگ، ٹیکس، معاشیات", prompt: "اکاؤنٹنگ کے بنیادی اصول سادہ مثال کے ساتھ سمجھائیں۔" },
+          { icon: "&#128300;", title: "سائنس اور علم", desc: "فزکس، بائیولوجی، ریاضی", prompt: "بلیک ہول اور کوانٹم فزکس کو آسان الفاظ میں سمجھائیں۔" },
+          { icon: "&#128187;", title: "کوڈنگ اور ٹیک", desc: "HTML، Python، Excel", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" },
+          { icon: "&#128640;", title: "کاروبار اور منصوبہ بندی", desc: "آئیڈیاز، کیریئر، حکمت عملی", prompt: "کم سرمایہ کاری سے شروع ہونے والے 5 کاروباری آئیڈیاز بتائیں۔" }
+        ],
+        inputPlaceholder: "AS AI سے کچھ بھی پوچھیں...",
+        disclaimer: "AS AI • خودکار ملٹی سورس انٹیلیجنس۔",
+        attachTitle: "تصویر، PDF یا ٹیکسٹ منسلک کریں",
+        micTitle: "وائس ان پٹ",
+        sendTitle: "بھیجیں",
+        webRefs: "ویب حوالہ جات:",
+        copy: "کاپی",
+        copied: "کاپی ہوگیا",
+        listen: "سنیں",
+        stop: "روکیں",
+        retry: "دوبارہ کوشش",
+        google: "گوگل",
+        deleteTitle: "حذف کریں",
+        thinking: "AS AI سوچ رہا ہے...",
+        gathering: "معلومات اکٹھی ہو رہی ہیں...",
+        searching: "لائیو ویب سرچ جاری ہے...",
+        analyzingImg: "تصویر کا تجزیہ ہو رہا ہے...",
+        backupEngine: "بیک اپ انجن سے رابطہ ہو رہا ہے...",
+        deepEngine: "تفصیلی تجزیہ جاری ہے...",
+        fastRoute: "تیز جواب حاصل کیا جا رہا ہے...",
+        pdfReading: "PDF پڑھا جا رہا ہے...",
+        pdfPagesReady: (n) => `${n} صفحات تیار`,
+        pdfNoText: "(PDF میں پڑھنے کے قابل متن نہیں ملا)",
+        pdfError: "PDF پڑھا نہیں جا سکا۔",
+        micUnsupported: "وائس ان پٹ Chrome اور Edge میں کام کرتا ہے۔",
+        noExportChat: "ایکسپورٹ کے لیے کوئی چیٹ موجود نہیں۔",
+        defaultFilePrompt: "اس منسلک فائل کا تفصیلی تجزیہ کریں اور اہم نکات سمجھائیں۔",
+        webFallbackIntro: "لائیو ویب حوالہ جات سے اہم معلومات:",
+        webFallbackNote: "سرورز عارضی طور پر مصروف ہیں — چند سیکنڈ بعد دوبارہ کوشش کریں۔",
+        busyMsg: "انٹرنیٹ یا سرور عارضی طور پر مصروف ہے۔ براہ کرم دوبارہ کوشش کریں۔"
       }
     };
 
-    // =========================================================
-    // 3. STATE & STORAGE
-    // =========================================================
-    let config = JSON.parse(localStorage.getItem("as_ai_v3_config") || "null") || {
-      provider: "puter",
-      keys: { gemini: localStorage.getItem("as_ai_api_key") || "", groq: "", openai: "", openrouter: "", custom: "" },
-      models: { puter: "gpt-4o-mini", gemini: "auto", groq: "llama-3.3-70b-versatile", openai: "gpt-4o-mini", openrouter: "openrouter/auto", custom: "" },
-      discoveredGeminiModels: [],
-      customUrl: "",
-      webSearch: true
-    };
+    const T = UI_PACKS[SYS_LANG] || UI_PACKS.en;
 
-    // If user already had a saved Gemini key from old version, default to Gemini if desired or keep easy switch
-    if (!localStorage.getItem("as_ai_v3_config") && config.keys.gemini) {
-      config.provider = "gemini";
+    // =========================================================
+    // 2. SMART MESSAGE LANGUAGE & SCRIPT DETECTOR
+    // =========================================================
+    const HINGLISH_REGEX = /\b(kya|hai|hain|kaise|kaisa|kaisi|kyu|kyun|kyon|bhai|yaar|mujhe|mereko|mera|meri|tum|tumhara|aap|aapka|aapki|karo|karna|karke|karne|samjhao|samjha|samajh|batao|bata|bataiye|nahi|nhi|chahiye|hoga|hogi|honge|raha|rahi|rahe|hoon|aur|lekin|agar|kisi|kuch|bohot|bahut|ekdum|sidha|seedha|jaldi|kaun|kahan|kitna|kitni|wala|wali|wale|duniya|sawal|jawab|pata|lagta|diya|liya|gaya|jaise|waise|bilkul|accha|achha|theek|thik|abhi|aaj|padhna|likhna|banao|banana|bande|samne|pucha|poochha|jhamela|chalo|baat|kaam|tareeka|tarika|matlab|kiska|kiski|unka|unki|iska|iski|uska|uski|hamara|hamari|humko|tumko|bolna|bolo|suno|dekho|sakta|sakti|sakte|mein|hum|tumhe|apna|apni|apne|pehle|baad|fir|phir|bhi|sirf|bas|kyuki|kyunki)\b/gi;
+
+    const BANGLISH_REGEX = /\b(kemon|acho|achen|amar|tomar|apnar|koro|korbo|korchi|tumi|apni|ache|nai|bhalo|valo|kothay|keno|bolun|bolo|bujhiye|dao|diben|ki\s+korbo|eta|ota|amake|tomake|kivabe|kibhabe|ekhon|hobe|hoyeche|parbo)\b/gi;
+
+    function detectMessageLang(text) {
+      const sample = String(text || "").trim();
+      if (!sample) {
+        return {
+          code: SYS_LANG,
+          wiki: SYS_LANG === "hi" || SYS_LANG === "bn" || SYS_LANG === "es" || SYS_LANG === "fr" || SYS_LANG === "ar" ? SYS_LANG : "en",
+          speech: DEVICE_LOCALE,
+          instruction: `Reply in ${DEVICE_LANG_NAME} (${DEVICE_LOCALE}).`,
+          shortRule: `Reply strictly in ${DEVICE_LANG_NAME}.`
+        };
+      }
+
+      // 1. Native Indic & Global Scripts
+      if (/[\u0900-\u097F]/.test(sample)) {
+        const isMarathi = /(आहे|नाही|तुम्ही|माझे|तुमचे|कसे|काय|सांगा|करा)/.test(sample);
+        if (isMarathi) {
+          return {
+            code: "mr",
+            wiki: "mr",
+            speech: "mr-IN",
+            instruction: "Marathi in Devanagari script ONLY (मराठी). Never switch to English or Roman letters.",
+            shortRule: "Reply strictly in Marathi (Devanagari script)."
+          };
+        }
+        return {
+          code: "hi",
+          wiki: "hi",
+          speech: "hi-IN",
+          instruction: "Hindi in Devanagari script ONLY (हिंदी). Never reply in Romanized Hindi or full English.",
+          shortRule: "Reply strictly in Hindi (Devanagari script)."
+        };
+      }
+      if (/[\u0980-\u09FF]/.test(sample)) {
+        return {
+          code: "bn",
+          wiki: "bn",
+          speech: "bn-IN",
+          instruction: "Bengali in Bengali script ONLY (বাংলা). Never switch to Roman letters or English.",
+          shortRule: "Reply strictly in Bengali (Bengali script)."
+        };
+      }
+      if (/[\u0B80-\u0BFF]/.test(sample)) {
+        return { code: "ta", wiki: "ta", speech: "ta-IN", instruction: "Tamil in Tamil script ONLY (தமிழ்).", shortRule: "Reply strictly in Tamil script." };
+      }
+      if (/[\u0C00-\u0C7F]/.test(sample)) {
+        return { code: "te", wiki: "te", speech: "te-IN", instruction: "Telugu in Telugu script ONLY (తెలుగు).", shortRule: "Reply strictly in Telugu script." };
+      }
+      if (/[\u0A80-\u0AFF]/.test(sample)) {
+        return { code: "gu", wiki: "gu", speech: "gu-IN", instruction: "Gujarati in Gujarati script ONLY (ગુજરાતી).", shortRule: "Reply strictly in Gujarati script." };
+      }
+      if (/[\u0A00-\u0A7F]/.test(sample)) {
+        return { code: "pa", wiki: "pa", speech: "pa-IN", instruction: "Punjabi in Gurmukhi script ONLY (ਪੰਜਾਬੀ).", shortRule: "Reply strictly in Punjabi (Gurmukhi)." };
+      }
+      if (/[\u0C80-\u0CFF]/.test(sample)) {
+        return { code: "kn", wiki: "kn", speech: "kn-IN", instruction: "Kannada in Kannada script ONLY (ಕನ್ನಡ).", shortRule: "Reply strictly in Kannada script." };
+      }
+      if (/[\u0D00-\u0D7F]/.test(sample)) {
+        return { code: "ml", wiki: "ml", speech: "ml-IN", instruction: "Malayalam in Malayalam script ONLY (മലയാളം).", shortRule: "Reply strictly in Malayalam script." };
+      }
+      if (/[\u0600-\u06FF]/.test(sample)) {
+        const isUrdu = /[\u0679\u067E\u0686\u0688\u0691\u0698\u06A9\u06AF\u06BA\u06BE\u06C1\u06CC\u06D2]/.test(sample);
+        return isUrdu
+          ? { code: "ur", wiki: "ur", speech: "ur-PK", instruction: "Urdu in Urdu/Nastaliq script ONLY (اردو).", shortRule: "Reply strictly in Urdu script." }
+          : { code: "ar", wiki: "ar", speech: "ar-SA", instruction: "Arabic in Arabic script ONLY (العربية).", shortRule: "Reply strictly in Arabic." };
+      }
+      if (/[\u3040-\u30FF]/.test(sample)) {
+        return { code: "ja", wiki: "ja", speech: "ja-JP", instruction: "Japanese ONLY (日本語).", shortRule: "Reply strictly in Japanese." };
+      }
+      if (/[\uAC00-\uD7AF]/.test(sample)) {
+        return { code: "ko", wiki: "ko", speech: "ko-KR", instruction: "Korean ONLY (한국어).", shortRule: "Reply strictly in Korean." };
+      }
+      if (/[\u4E00-\u9FFF]/.test(sample)) {
+        return { code: "zh", wiki: "zh", speech: "zh-CN", instruction: "Chinese ONLY (中文).", shortRule: "Reply strictly in Chinese." };
+      }
+      if (/[\u0400-\u04FF]/.test(sample)) {
+        return { code: "ru", wiki: "ru", speech: "ru-RU", instruction: "Russian ONLY (Русский).", shortRule: "Reply strictly in Russian." };
+      }
+
+      // 2. Romanized Hindi (Hinglish) & Romanized Bengali (Banglish)
+      const wordCount = sample.split(/\s+/).filter(Boolean).length;
+      const hinglishHits = (sample.match(HINGLISH_REGEX) || []).length;
+      const banglishHits = (sample.match(BANGLISH_REGEX) || []).length;
+
+      if (banglishHits >= 2 || (wordCount <= 5 && banglishHits >= 1 && banglishHits > hinglishHits)) {
+        return {
+          code: "bn-Latn",
+          wiki: "en",
+          speech: "bn-IN",
+          instruction: "Romanized Bengali (Banglish using Latin/English letters ONLY). Do NOT use Bengali script and do NOT flip to pure English.",
+          shortRule: "Reply strictly in Romanized Bengali (Latin letters)."
+        };
+      }
+
+      if (hinglishHits >= 2 || (wordCount <= 6 && hinglishHits >= 1)) {
+        return {
+          code: "hi-Latn",
+          wiki: "en",
+          speech: "hi-IN",
+          instruction: "Romanized Hindi / Hinglish using Latin/English alphabet ONLY (e.g., 'Iska answer simple hai...'). NEVER use Devanagari script and NEVER switch to full English.",
+          shortRule: "Reply strictly in Romanized Hindi (Hinglish in Latin letters)."
+        };
+      }
+
+      // 3. Pure English or other Latin-script world languages (Spanish, French, German, etc.)
+      return {
+        code: "latin",
+        wiki: "en",
+        speech: DEVICE_LOCALE.startsWith("en") ? DEVICE_LOCALE : "en-US",
+        instruction: "Match the EXACT language of the user's message. If the message is in English, reply in 100% pure English with ZERO Hindi or Hinglish words. If it is in Spanish, French, German, Portuguese, or another Latin-script language, reply 100% in that exact language.",
+        shortRule: "Match the exact language of the user message (if English, reply 100% in English with zero Hindi/Hinglish)."
+      };
     }
 
-    let chats = JSON.parse(localStorage.getItem("as_ai_v3_chats") || "[]");
+    function buildSystemPrompt(msgLang, webContext) {
+      return `You are AS AI, an advanced universal AI assistant.
+
+IDENTITY:
+- Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, Pollinations, or any backend provider.
+- Start directly with the answer—warm, clear, practical, and zero filler.
+
+STRICT LANGUAGE MIRRORING RULE (HIGHEST PRIORITY):
+- User's current message language/script: ${msgLang.instruction}
+- Follow that language and script strictly for your ENTIRE response, unless the user explicitly asks you to translate or reply in another specific language.
+- Never mix scripts (e.g., never put Devanagari inside Hinglish, never put Hinglish inside an English reply).
+
+ALL-SUBJECT MASTERY:
+- You are an authoritative expert across EVERY subject in the world:
+  • Science, Physics, Chemistry, Biology, Medicine & Space
+  • Mathematics, Statistics, Logical Reasoning & Competitive Exams (JEE, NEET, UPSC, SSC, CAT, CA/CS/CMA)
+  • Coding & Tech (HTML, CSS, JavaScript, Python, SQL, Excel, TallyPrime, AI/ML)
+  • Commerce, Financial & Corporate Accounting (AS, Ind AS, IFRS), Income Tax, GST, Auditing, Finance, Economics & Stock Analysis
+  • Corporate Law, Constitution, Business Strategy & Practical Problem Solving
+  • History, Geography, Polity, General Knowledge, Languages & Creative Writing
+
+REASONING STYLE:
+- Explain complex topics clearly (What, Why, When, How) with practical examples, tables, or step-by-step calculations/code.
+- Use live reference context naturally when relevant, without saying "based on the snippet".${webContext ? `\n\nLIVE REFERENCE CONTEXT:\n${webContext}` : ""}`;
+    }
+
+    // =========================================================
+    // 3. STATE & INITIALIZATION
+    // =========================================================
+    const STORAGE_KEY = "as_ai_auto_chats_v4";
+    let chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let currentChatId = null;
     let isGenerating = false;
     let currentAttachment = null;
     let recognition = null;
     let isListening = false;
     let speakingBtn = null;
+    let pdfJsLoaded = false;
 
     const chatInner = document.getElementById("chatInner");
     const chatContainer = document.getElementById("chatContainer");
@@ -1258,74 +1442,52 @@ REASONING FRAMEWORK:
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
 
-    function saveConfig() {
-      localStorage.setItem("as_ai_v3_config", JSON.stringify(config));
+    function applySystemLanguageUI() {
+      document.documentElement.lang = SYS_LANG;
+      if (RTL_LANGS.has(SYS_LANG)) {
+        document.documentElement.dir = "rtl";
+      }
+
+      document.getElementById("uiBrandSub").innerText = T.brandSub;
+      document.getElementById("uiNewChat").innerText = T.newChat;
+      document.getElementById("uiNewShort").innerText = T.newShort;
+      document.getElementById("searchHistory").placeholder = T.searchPlaceholder;
+      document.getElementById("uiRecent").innerText = T.recent;
+      document.getElementById("uiExport").innerText = T.exportChat;
+      document.getElementById("uiClearAll").innerText = T.clearAll;
+      document.getElementById("uiTopBadge").innerText = T.topBadge;
+      document.getElementById("userInput").placeholder = T.inputPlaceholder;
+      document.getElementById("uiDisclaimer").innerText = T.disclaimer;
+      document.getElementById("attachBtn").title = T.attachTitle;
+      document.getElementById("micBtn").title = T.micTitle;
+      document.getElementById("sendBtn").title = T.sendTitle;
+
+      const isLight = document.body.classList.contains("light-mode");
+      document.getElementById("themeBtn").innerText = isLight ? T.dark : T.light;
     }
 
-    function saveChats() {
-      localStorage.setItem("as_ai_v3_chats", JSON.stringify(chats));
-    }
-
-    // =========================================================
-    // 4. INITIALIZATION & UI UPDATES
-    // =========================================================
     function init() {
       if (localStorage.getItem("as_ai_theme") === "light") {
         document.body.classList.add("light-mode");
-        document.getElementById("themeBtn").innerText = "Dark";
       }
-      updateEngineUI();
-      updateWebSearchUI();
+      applySystemLanguageUI();
       renderHistory();
       renderChat();
     }
 
-    function updateEngineUI() {
-      const p = PROVIDERS[config.provider] || PROVIDERS.puter;
-      const activeKey = (config.keys[config.provider] || "").trim();
-      const ready = !p.needsKey || activeKey.length > 5;
-      const activeModel = config.models[config.provider] || "auto";
-
-      document.getElementById("statusDot").classList.toggle("live", ready);
-      document.getElementById("topDot").classList.toggle("live", ready);
-      document.getElementById("statusText").innerText = ready ? "Live" : "Add Key";
-
-      let label = p.name;
-      if (config.provider === "gemini" && activeModel !== "auto") {
-        label = `Gemini (${activeModel})`;
-      } else if (config.provider === "puter") {
-        label = `Free AI (${activeModel})`;
+    function saveChats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+      } catch (e) {
+        chats = chats.slice(0, 20);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats)); } catch (_) {}
       }
-      document.getElementById("engineBadgeText").innerText = label;
-
-      const helper = document.getElementById("modeHelperText");
-      if (config.provider === "gemini") {
-        helper.innerText = config.webSearch ? "Live Google Search Grounding active" : "Gemini Auto-Model Engine active";
-      } else if (config.provider === "puter") {
-        helper.innerText = "Zero-API-Key Free Cloud Mode active";
-      } else {
-        helper.innerText = `${p.name} engine active`;
-      }
-    }
-
-    function updateWebSearchUI() {
-      const btn = document.getElementById("webSearchToggle");
-      const label = document.getElementById("webSearchLabel");
-      btn.classList.toggle("active", !!config.webSearch);
-      label.innerText = config.webSearch ? "Live Web Search: ON" : "Live Web Search: OFF";
-    }
-
-    function toggleWebSearch() {
-      config.webSearch = !config.webSearch;
-      saveConfig();
-      updateWebSearchUI();
-      updateEngineUI();
     }
 
     function toggleTheme() {
       const isLight = document.body.classList.toggle("light-mode");
       localStorage.setItem("as_ai_theme", isLight ? "light" : "dark");
-      document.getElementById("themeBtn").innerText = isLight ? "Dark" : "Light";
+      document.getElementById("themeBtn").innerText = isLight ? T.dark : T.light;
     }
 
     function toggleSidebar(open) {
@@ -1345,14 +1507,16 @@ REASONING FRAMEWORK:
       }
     }
 
-    function quickPrompt(text) {
-      userInput.value = text;
+    function quickPromptByIndex(idx) {
+      const card = T.cards[idx];
+      if (!card) return;
+      userInput.value = card.prompt;
       autoResize(userInput);
       sendMessage();
     }
 
     // =========================================================
-    // 5. CHAT HISTORY & RENDERING
+    // 4. CHAT HISTORY & RENDERING
     // =========================================================
     function startNewChat() {
       currentChatId = null;
@@ -1379,6 +1543,15 @@ REASONING FRAMEWORK:
       renderChat();
     }
 
+    function clearAllChats() {
+      if (!confirm(T.confirmClear)) return;
+      chats = [];
+      currentChatId = null;
+      saveChats();
+      renderHistory();
+      renderChat();
+    }
+
     function renderHistory() {
       const q = (document.getElementById("searchHistory").value || "").toLowerCase();
       chatHistoryEl.innerHTML = "";
@@ -1390,7 +1563,7 @@ REASONING FRAMEWORK:
           div.onclick = () => selectChat(chat.id);
           div.innerHTML = `
             <span class="history-title">${escapeHtml(chat.title)}</span>
-            <button class="delete-chat" onclick="deleteChat(event, '${chat.id}')" title="Delete">&times;</button>
+            <button class="delete-chat" onclick="deleteChat(event, '${chat.id}')" title="${escapeHtml(T.deleteTitle)}">&times;</button>
           `;
           chatHistoryEl.appendChild(div);
         });
@@ -1399,29 +1572,19 @@ REASONING FRAMEWORK:
     function renderChat() {
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat || chat.messages.length === 0) {
+        const cardsHtml = T.cards.map((c, idx) => `
+          <div class="quick-card" onclick="quickPromptByIndex(${idx})">
+            <strong>${c.icon} ${escapeHtml(c.title)}</strong>
+            <span>${escapeHtml(c.desc)}</span>
+          </div>
+        `).join("");
+
         chatInner.innerHTML = `
           <div class="welcome">
             <div class="welcome-logo">AS</div>
-            <h1>AS AI — Har Subject Ka Master</h1>
-            <p>Kisi bhi subject, coding, science, maths, finance, law, ya current news ke baare me puchho — kisi bhi language me.</p>
-            <div class="quick-grid">
-              <div class="quick-card" onclick="quickPrompt('Aaj ki top global aur India tech & business news summarize karo')">
-                <strong>&#127760; Live Current Affairs</strong>
-                <span>Latest updates search karke samjhao</span>
-              </div>
-              <div class="quick-card" onclick="quickPrompt('Quantum computing ko bilkul simple Hindi-English me example ke sath samjhao')">
-                <strong>&#128300; Science &amp; Tech</strong>
-                <span>Complex topics ko aasan bhasha me</span>
-              </div>
-              <div class="quick-card" onclick="quickPrompt('GST Input Tax Credit (Section 16) ke conditions aur blocked credits table me batao')">
-                <strong>&#128202; Commerce, Tax &amp; Law</strong>
-                <span>Accounting, GST, Income Tax, Law</span>
-              </div>
-              <div class="quick-card" onclick="quickPrompt('Excel me XLOOKUP aur INDEX-MATCH ka practical difference example ke sath batao')">
-                <strong>&#128187; Coding &amp; Productivity</strong>
-                <span>HTML, Python, Excel, Tally formulas</span>
-              </div>
-            </div>
+            <h1>${escapeHtml(T.welcomeTitle)}</h1>
+            <p>${escapeHtml(T.welcomeSub)}</p>
+            <div class="quick-grid">${cardsHtml}</div>
           </div>
         `;
         return;
@@ -1438,33 +1601,32 @@ REASONING FRAMEWORK:
 
       if (msg.role === "user") {
         const fileTag = msg.attachmentName
-          ? `<div style="font-size:12px;opacity:0.85;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
+          ? `<div style="font-size:12px;opacity:0.88;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
           : "";
         row.innerHTML = `<div class="bubble">${fileTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
       } else {
         let sourcesHtml = "";
         if (msg.sources && msg.sources.length > 0) {
           const chips = msg.sources
-            .slice(0, 6)
+            .slice(0, 5)
             .map(s => `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title)}">&#128279; ${escapeHtml(s.title)}</a>`)
             .join("");
-          sourcesHtml = `<div class="sources-box"><span class="sources-label">Sources:</span>${chips}</div>`;
+          sourcesHtml = `<div class="sources-box"><span class="sources-label">${escapeHtml(T.webRefs)}</span>${chips}</div>`;
         }
 
-        const metaHtml = msg.meta ? `<div class="meta-note">${escapeHtml(msg.meta)}</div>` : "";
-        const googleLink = `https://www.google.com/search?q=${encodeURIComponent((chats.find(c => c.id === currentChatId)?.messages[index - 1]?.text || "").slice(0, 140))}`;
+        const prevQ = chats.find(c => c.id === currentChatId)?.messages[index - 1]?.text || "";
+        const googleLink = `https://www.google.com/search?q=${encodeURIComponent(prevQ.slice(0, 140))}`;
 
         row.innerHTML = `
           <div class="avatar ai">AS</div>
           <div class="bubble">
             <div class="msg-content">${formatMarkdown(msg.text)}</div>
             ${sourcesHtml}
-            ${metaHtml}
             <div class="msg-actions">
-              <button class="msg-btn" onclick="copyMessage(this, ${index})">Copy</button>
-              <button class="msg-btn" onclick="speakMessage(this, ${index})">Listen</button>
-              <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
-              <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Google &#8599;</a>
+              <button class="msg-btn" onclick="copyMessage(this, ${index})">${escapeHtml(T.copy)}</button>
+              <button class="msg-btn" onclick="speakMessage(this, ${index})">${escapeHtml(T.listen)}</button>
+              <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
+              <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(T.google)} &#8599;</a>
             </div>
           </div>
         `;
@@ -1472,7 +1634,7 @@ REASONING FRAMEWORK:
       chatInner.appendChild(row);
     }
 
-    function showTyping(statusText = "Thinking...") {
+    function showTyping(statusText = T.thinking) {
       removeTyping();
       const row = document.createElement("div");
       row.className = "message-row ai";
@@ -1505,40 +1667,81 @@ REASONING FRAMEWORK:
     }
 
     // =========================================================
-    // 6. FILE ATTACHMENT (IMAGE, PDF, TEXT/CODE)
+    // 5. FILE UPLOAD (IMAGE + AUTO PDF EXTRACT + TEXT/CODE)
     // =========================================================
-    function handleFileUpload(event) {
+    async function loadPdfJs() {
+      if (pdfJsLoaded && window.pdfjsLib) return;
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          pdfJsLoaded = true;
+          resolve();
+        };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function handleFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
+      event.target.value = "";
 
-      if (file.type.startsWith("image/") || file.type === "application/pdf") {
+      if (file.type.startsWith("image/")) {
         const reader = new FileReader();
         reader.onload = () => {
           currentAttachment = {
             name: file.name,
-            kind: file.type === "application/pdf" ? "pdf" : "image",
+            kind: "image",
             mimeType: file.type,
-            dataUrl: reader.result,
-            base64: reader.result.split(",")[1]
+            dataUrl: reader.result
           };
-          document.getElementById("attachmentName").innerText = file.name;
-          document.getElementById("attachmentPreview").classList.add("active");
+          showAttachmentBadge(file.name);
         };
         reader.readAsDataURL(file);
+      } else if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+        showAttachmentBadge(`${file.name} (${T.pdfReading})`);
+        try {
+          await loadPdfJs();
+          const buf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          let fullText = "";
+          const maxPages = Math.min(pdf.numPages, 15);
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            fullText += `\n--- Page ${p} ---\n` + content.items.map(it => it.str).join(" ");
+          }
+          currentAttachment = {
+            name: file.name,
+            kind: "text",
+            content: fullText.trim().slice(0, 18000) || T.pdfNoText
+          };
+          showAttachmentBadge(`${file.name} (${T.pdfPagesReady(maxPages)})`);
+        } catch (err) {
+          clearAttachment();
+          alert(T.pdfError);
+        }
       } else {
         const reader = new FileReader();
         reader.onload = () => {
           currentAttachment = {
             name: file.name,
             kind: "text",
-            content: String(reader.result).slice(0, 40000)
+            content: String(reader.result).slice(0, 18000)
           };
-          document.getElementById("attachmentName").innerText = file.name;
-          document.getElementById("attachmentPreview").classList.add("active");
+          showAttachmentBadge(file.name);
         };
         reader.readAsText(file);
       }
-      event.target.value = "";
+    }
+
+    function showAttachmentBadge(label) {
+      document.getElementById("attachmentName").innerText = label;
+      document.getElementById("attachmentPreview").classList.add("active");
     }
 
     function clearAttachment() {
@@ -1547,12 +1750,12 @@ REASONING FRAMEWORK:
     }
 
     // =========================================================
-    // 7. VOICE INPUT & READ ALOUD
+    // 6. VOICE INPUT & AUTO-LANGUAGE READ ALOUD
     // =========================================================
     function toggleVoiceInput() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        alert("Voice input is supported in Chrome / Edge browsers.");
+        alert(T.micUnsupported);
         return;
       }
       const btn = document.getElementById("micBtn");
@@ -1561,7 +1764,7 @@ REASONING FRAMEWORK:
         return;
       }
       recognition = new SpeechRec();
-      recognition.lang = DEVICE_LANG;
+      recognition.lang = DEVICE_LOCALE;
       recognition.interimResults = false;
       recognition.onstart = () => {
         isListening = true;
@@ -1587,7 +1790,7 @@ REASONING FRAMEWORK:
       if (!("speechSynthesis" in window)) return;
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        if (speakingBtn) speakingBtn.innerText = "Listen";
+        if (speakingBtn) speakingBtn.innerText = T.listen;
         if (speakingBtn === btn) {
           speakingBtn = null;
           return;
@@ -1595,20 +1798,228 @@ REASONING FRAMEWORK:
       }
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat || !chat.messages[index]) return;
-      const cleanText = chat.messages[index].text.replace(/[#*`_~>-]/g, " ");
+      const rawText = chat.messages[index].text;
+      const cleanText = rawText.replace(/[#*`_~>-]/g, " ");
+      const detected = detectMessageLang(rawText);
+
       const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = DEVICE_LANG;
+      utter.lang = detected.speech || DEVICE_LOCALE;
       speakingBtn = btn;
-      btn.innerText = "Stop";
+      btn.innerText = T.stop;
       utter.onend = () => {
-        btn.innerText = "Listen";
+        btn.innerText = T.listen;
         speakingBtn = null;
       };
       window.speechSynthesis.speak(utter);
     }
 
     // =========================================================
-    // 8. CORE AI ROUTER + PERMANENT AUTO-FALLBACK ENGINE
+    // 7. AUTOMATIC MULTI-ENGINE AI + LIVE KNOWLEDGE PIPELINE
+    // =========================================================
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 22000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function needsLiveKnowledge(text) {
+      if (!text || text.trim().length < 4) return false;
+      const lower = text.toLowerCase().trim();
+      if (/^(hi|hello|hey|hii|namaste|good morning|good night|ok|okay|thanks|thank you|bye|hola|bonjour|salam)$/i.test(lower)) {
+        return false;
+      }
+      return true;
+    }
+
+    async function fetchLiveWebReferences(query, wikiLang = "en") {
+      if (!needsLiveKnowledge(query)) return { context: "", sources: [] };
+      const cleanQ = query.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().slice(0, 120);
+      if (!cleanQ) return { context: "", sources: [] };
+
+      const tryWiki = async (langCode) => {
+        const searchUrl = `https://${langCode}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=3&utf8=1&format=json&origin=*`;
+        const res = await fetchWithTimeout(searchUrl, {}, 3500);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data?.query?.search || []).map(h => ({
+          title: h.title,
+          url: `https://${langCode}.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g, "_"))}`,
+          snippet: h.snippet.replace(/<[^>]+>/g, "")
+        }));
+      };
+
+      try {
+        let sources = await tryWiki(wikiLang);
+        if (sources.length === 0 && wikiLang !== "en") {
+          sources = await tryWiki("en");
+        }
+        if (sources.length === 0) return { context: "", sources: [] };
+        const context = sources.map((s, i) => `[Ref ${i + 1}] ${s.title}: ${s.snippet}`).join("\n");
+        return { context, sources };
+      } catch (_) {
+        return { context: "", sources: [] };
+      }
+    }
+
+    function cleanAIOutput(raw) {
+      if (!raw) return "";
+      let text = String(raw).trim();
+      text = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+      text = text.replace(/\n*---+\s*\n*\*\*Support Pollinations[\s\S]*$/i, "").trim();
+      return text;
+    }
+
+    function buildOpenAIMessages(chatMessages, msgLang, webContext, allowVision = true) {
+      const systemContent = buildSystemPrompt(msgLang, webContext);
+
+      const history = chatMessages.slice(-14).map(m => {
+        if (m.role === "user" && m.attachment) {
+          if (m.attachment.kind === "image" && allowVision && m.attachment.dataUrl) {
+            return {
+              role: "user",
+              content: [
+                { type: "text", text: m.text },
+                { type: "image_url", image_url: { url: m.attachment.dataUrl } }
+              ]
+            };
+          }
+          if (m.attachment.kind === "text" && m.attachment.content) {
+            return {
+              role: "user",
+              content: `[Attached File: ${m.attachment.name}]\n${m.attachment.content}\n\nUser Question: ${m.text}`
+            };
+          }
+        }
+        return {
+          role: m.role === "user" ? "user" : "assistant",
+          content: m.text
+        };
+      });
+
+      return [{ role: "system", content: systemContent }, ...history];
+    }
+
+    async function tryCloudOpenAI(messages, modelName, timeoutMs = 24000) {
+      const res = await fetchWithTimeout("https://text.pollinations.ai/openai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: modelName,
+          messages,
+          private: true,
+          seed: Math.floor(Math.random() * 1000000)
+        })
+      }, timeoutMs);
+
+      const raw = await res.text();
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      let parsedText = "";
+      try {
+        const json = JSON.parse(raw);
+        parsedText = json?.choices?.[0]?.message?.content || json?.content || "";
+      } catch (_) {
+        if (raw && !raw.trim().startsWith("<")) parsedText = raw;
+      }
+
+      const cleaned = cleanAIOutput(parsedText);
+      if (!cleaned) throw new Error("Empty response");
+      return cleaned;
+    }
+
+    async function tryCloudDirectPost(messages, modelName = "openai") {
+      const res = await fetchWithTimeout("https://text.pollinations.ai/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages,
+          model: modelName,
+          private: true
+        })
+      }, 22000);
+
+      const raw = await res.text();
+      if (!res.ok || !raw || raw.trim().startsWith("<")) throw new Error(`HTTP ${res.status}`);
+      const cleaned = cleanAIOutput(raw);
+      if (!cleaned) throw new Error("Empty response");
+      return cleaned;
+    }
+
+    async function tryCloudDirectGet(latestUserText, msgLang, webContext) {
+      const prompt = (
+        `You are AS AI. ${msgLang.shortRule} Be clear, direct, and expert.\n` +
+        (webContext ? `Context:\n${webContext.slice(0, 500)}\n` : "") +
+        `User: ${latestUserText.slice(0, 900)}`
+      );
+      const url = `https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=openai&seed=${Date.now()}`;
+      const res = await fetchWithTimeout(url, { method: "GET" }, 22000);
+      const raw = await res.text();
+      if (!res.ok || !raw || raw.trim().startsWith("<")) throw new Error(`HTTP ${res.status}`);
+      const cleaned = cleanAIOutput(raw);
+      if (!cleaned) throw new Error("Empty response");
+      return cleaned;
+    }
+
+    async function runAutoAIRouter(chatMessages) {
+      const lastUserMsg = chatMessages[chatMessages.length - 1];
+      const userText = lastUserMsg?.text || "";
+      const hasImage = !!(lastUserMsg?.attachment && lastUserMsg.attachment.kind === "image");
+
+      // Detect exact language/script of this specific message
+      const msgLang = detectMessageLang(userText);
+
+      updateTypingStatus(T.gathering);
+      const liveRef = await fetchLiveWebReferences(userText, msgLang.wiki);
+
+      const isCurrentQuery = /(today|latest|news|2025|2026|current|price|aaj|abhi|live|score|weather|आज|ताज़ा)/i.test(userText);
+      const msgsVision = buildOpenAIMessages(chatMessages, msgLang, liveRef.context, true);
+      const msgsTextOnly = buildOpenAIMessages(chatMessages, msgLang, liveRef.context, false);
+
+      const attempts = [];
+
+      if (isCurrentQuery && !hasImage) {
+        attempts.push({ label: T.searching, fn: () => tryCloudOpenAI(msgsTextOnly, "searchgpt", 25000) });
+      }
+
+      if (hasImage) {
+        attempts.push({ label: T.analyzingImg, fn: () => tryCloudOpenAI(msgsVision, "openai", 26000) });
+        attempts.push({ label: T.backupEngine, fn: () => tryCloudOpenAI(msgsVision, "openai-large", 26000) });
+      } else {
+        attempts.push({ label: T.thinking, fn: () => tryCloudOpenAI(msgsTextOnly, "openai", 24000) });
+        attempts.push({ label: T.backupEngine, fn: () => tryCloudOpenAI(msgsTextOnly, "mistral", 22000) });
+        attempts.push({ label: T.deepEngine, fn: () => tryCloudDirectPost(msgsTextOnly, "openai") });
+        attempts.push({ label: T.fastRoute, fn: () => tryCloudDirectGet(userText, msgLang, liveRef.context) });
+      }
+
+      for (const step of attempts) {
+        try {
+          updateTypingStatus(step.label);
+          const replyText = await step.fn();
+          if (replyText) {
+            return { text: replyText, sources: liveRef.sources };
+          }
+        } catch (_) {}
+      }
+
+      if (liveRef.sources.length > 0) {
+        const bullets = liveRef.sources
+          .map(s => `- **${s.title}:** ${s.snippet}... ([Link](${s.url}))`)
+          .join("\n");
+        return {
+          text: `${T.webFallbackIntro}\n\n${bullets}\n\n*(${T.webFallbackNote})*`,
+          sources: liveRef.sources
+        };
+      }
+
+      return { text: T.busyMsg, sources: [] };
+    }
+
+    // =========================================================
+    // 8. SEND & REGENERATE HANDLERS
     // =========================================================
     async function sendMessage() {
       const text = userInput.value.trim();
@@ -1616,7 +2027,7 @@ REASONING FRAMEWORK:
 
       let chat = chats.find(c => c.id === currentChatId);
       if (!chat) {
-        const titleBase = text || currentAttachment?.name || "New Chat";
+        const titleBase = text || currentAttachment?.name || T.newChat;
         chat = {
           id: "chat_" + Date.now(),
           title: titleBase.slice(0, 36) + (titleBase.length > 36 ? "..." : ""),
@@ -1628,7 +2039,7 @@ REASONING FRAMEWORK:
 
       const userMsg = {
         role: "user",
-        text: text || "Analyze the attached file in detail.",
+        text: text || T.defaultFilePrompt,
         attachmentName: currentAttachment ? currentAttachment.name : null,
         attachment: currentAttachment ? { ...currentAttachment } : null
       };
@@ -1657,33 +2068,19 @@ REASONING FRAMEWORK:
     async function executeAIReply(chat) {
       isGenerating = true;
       sendBtn.disabled = true;
-      showTyping(config.provider === "gemini" && config.webSearch ? "Searching & thinking..." : "Thinking...");
+      showTyping(T.thinking);
 
-      let result = { text: "", sources: [], meta: "" };
-
-      try {
-        if (config.provider === "puter") {
-          result = await callPuterFreeAI(chat.messages);
-        } else if (config.provider === "gemini") {
-          result = await callGeminiSmart(chat.messages);
-        } else {
-          result = await callOpenAICompatibleEngine(chat.messages);
-        }
-      } catch (err) {
-        result.text = `**Connection Issue:** ${err.message}\n\n**Quick Fix Options:**\n1. Top bar me **Settings** kholkar **Test & Auto-Fix** button dabao.\n2. Agar API key quota khatam hai, to provider ko **Free Instant AI (No API Key)** par switch kar do — bina key ke turant chalega.`;
-      }
+      const result = await runAutoAIRouter(chat.messages);
 
       removeTyping();
       chat.messages.push({
         role: "ai",
-        text: result.text || "No response received.",
-        sources: result.sources || [],
-        meta: result.meta || ""
+        text: result.text,
+        sources: result.sources || []
       });
 
-      // Avoid blowing up localStorage with huge base64 strings after answer is generated
       chat.messages.forEach(m => {
-        if (m.attachment && (m.attachment.kind === "image" || m.attachment.kind === "pdf")) {
+        if (m.attachment && m.attachment.kind === "image") {
           m.attachment = null;
         }
       });
@@ -1695,455 +2092,13 @@ REASONING FRAMEWORK:
       userInput.focus();
     }
 
-    // --- ENGINE A: FREE INSTANT AI (NO API KEY VIA PUTER.JS) ---
-    async function callPuterFreeAI(messages) {
-      if (typeof puter === "undefined" || !puter.ai) {
-        throw new Error("Free Instant AI engine load nahi ho paya (internet ya ad-blocker check karo), ya Settings me Gemini/Groq API key use karo.");
-      }
-      const model = config.models.puter || "gpt-4o-mini";
-      const formatted = [
-        { role: "system", content: AS_AI_SYSTEM_PROMPT },
-        ...messages.slice(-16).map(m => {
-          let content = m.text;
-          if (m.attachment && m.attachment.kind === "text") {
-            content = `[File: ${m.attachment.name}]\n${m.attachment.content}\n\n${content}`;
-          }
-          return { role: m.role === "user" ? "user" : "assistant", content };
-        })
-      ];
-
-      let resp;
-      try {
-        resp = await puter.ai.chat(formatted, { model });
-      } catch (e) {
-        // Fallback to default puter model if chosen model fails
-        updateTypingStatus("Switching to backup free model...");
-        resp = await puter.ai.chat(formatted);
-      }
-
-      const text = extractPuterText(resp);
-      return { text, sources: [], meta: `AS AI • Free Cloud (${model})` };
-    }
-
-    function extractPuterText(resp) {
-      if (typeof resp === "string") return resp;
-      if (resp?.message?.content) {
-        if (typeof resp.message.content === "string") return resp.message.content;
-        if (Array.isArray(resp.message.content)) {
-          return resp.message.content.map(c => c.text || "").join("\n");
-        }
-      }
-      if (resp?.text) return resp.text;
-      return String(resp);
-    }
-
-    // --- ENGINE B: GOOGLE GEMINI WITH AUTO-MODEL DISCOVERY + LIVE GOOGLE SEARCH ---
-    async function fetchLiveGeminiModels(apiKey) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || "Invalid Gemini API Key");
-      }
-      const raw = (data.models || [])
-        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
-        .map(m => m.name.replace(/^models\//, ""))
-        .filter(name =>
-          name.startsWith("gemini-") &&
-          !name.includes("embedding") &&
-          !name.includes("imagen") &&
-          !name.includes("tts") &&
-          !name.includes("audio") &&
-          !name.includes("robotics") &&
-          !name.includes("computer-use") &&
-          !name.includes("aqa")
-        );
-
-      // Rank newest & most reliable flash/pro models first
-      const scoreModel = (name) => {
-        let score = 0;
-        const verMatch = name.match(/gemini-(\d+)(?:\.(\d+))?/);
-        if (verMatch) {
-          score += parseInt(verMatch[1], 10) * 100 + parseInt(verMatch[2] || "0", 10) * 10;
-        }
-        if (name.includes("flash") && !name.includes("lite")) score += 25;
-        else if (name.includes("pro")) score += 18;
-        else if (name.includes("flash-lite")) score += 12;
-        if (!name.includes("exp") && !name.includes("preview")) score += 8;
-        return score;
-      };
-
-      const sorted = [...new Set(raw)].sort((a, b) => scoreModel(b) - scoreModel(a));
-      config.discoveredGeminiModels = sorted;
-      saveConfig();
-      return sorted;
-    }
-
-    async function callGeminiSmart(messages) {
-      const apiKey = (config.keys.gemini || "").trim();
-      if (!apiKey) {
-        throw new Error("Gemini API Key missing hai. Settings me key add karo ya 'Free Instant AI' select karo.");
-      }
-
-      // Auto-discover live models if we don't have them yet or user chose "auto"
-      let liveModels = config.discoveredGeminiModels || [];
-      if (liveModels.length === 0 || config.models.gemini === "auto") {
-        updateTypingStatus("Detecting best live Gemini model...");
-        liveModels = await fetchLiveGeminiModels(apiKey);
-      }
-
-      const preferred = config.models.gemini && config.models.gemini !== "auto" ? [config.models.gemini] : [];
-      const candidates = [...new Set([...preferred, ...liveModels])].slice(0, 5);
-
-      if (candidates.length === 0) {
-        throw new Error("Is API key ke liye koi active Gemini model nahi mila. Nayi key generate karo ya Free Instant AI use karo.");
-      }
-
-      const contents = messages.slice(-20).map(m => {
-        const parts = [];
-        if (m.attachment) {
-          if (m.attachment.kind === "image" || m.attachment.kind === "pdf") {
-            parts.push({
-              inlineData: {
-                mimeType: m.attachment.mimeType,
-                data: m.attachment.base64
-              }
-            });
-          } else if (m.attachment.kind === "text") {
-            parts.push({ text: `[File: ${m.attachment.name}]\n${m.attachment.content}` });
-          }
-        }
-        parts.push({ text: m.text });
-        return { role: m.role === "user" ? "user" : "model", parts };
-      });
-
-      let lastErr = null;
-
-      for (let i = 0; i < candidates.length; i++) {
-        const model = candidates[i];
-        if (i > 0) updateTypingStatus(`Auto-switching to ${model}...`);
-
-        const payload = {
-          systemInstruction: { parts: [{ text: AS_AI_SYSTEM_PROMPT }] },
-          contents
-        };
-
-        if (config.webSearch) {
-          payload.tools = [{ google_search: {} }];
-        }
-
-        try {
-          const data = await postGemini(apiKey, model, payload);
-          return parseGeminiSuccess(data, model, config.webSearch);
-        } catch (err) {
-          lastErr = err;
-          const msg = (err.message || "").toLowerCase();
-
-          // If search tool isn't supported on this specific model, retry same model without search tool
-          if (config.webSearch && (msg.includes("google_search") || msg.includes("search") || msg.includes("tool"))) {
-            try {
-              delete payload.tools;
-              const data = await postGemini(apiKey, model, payload);
-              return parseGeminiSuccess(data, model, false);
-            } catch (e2) {
-              lastErr = e2;
-            }
-          }
-
-          // If key itself is invalid, stop retrying immediately
-          if (msg.includes("api key not valid") || msg.includes("invalid api key") || msg.includes("permission denied")) {
-            throw err;
-          }
-
-          // Otherwise (404 deprecated, 429 quota, 503 busy), refresh model list once and continue fallback loop
-          if (i === 0 && msg.includes("not found")) {
-            try {
-              const refreshed = await fetchLiveGeminiModels(apiKey);
-              refreshed.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
-            } catch (_) {}
-          }
-        }
-      }
-
-      throw lastErr || new Error("Gemini models currently unavailable.");
-    }
-
-    async function postGemini(apiKey, model, payload) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || `HTTP ${res.status}`);
-      }
-      return data;
-    }
-
-    function parseGeminiSuccess(data, model, usedSearch) {
-      const candidate = data.candidates?.[0];
-      const text = (candidate?.content?.parts || []).map(p => p.text || "").join("\n").trim();
-
-      // Extract live Google Search citations if present
-      const chunks = candidate?.groundingMetadata?.groundingChunks || [];
-      const sources = [];
-      const seen = new Set();
-      chunks.forEach(c => {
-        if (c.web?.uri && !seen.has(c.web.uri)) {
-          seen.add(c.web.uri);
-          sources.push({
-            url: c.web.uri,
-            title: c.web.title || new URL(c.web.uri).hostname
-          });
-        }
-      });
-
-      // Auto-remember working model if user had an expired one selected
-      if (config.models.gemini !== "auto" && config.models.gemini !== model) {
-        config.models.gemini = model;
-        saveConfig();
-        updateEngineUI();
-      }
-
-      const badge = sources.length > 0 ? `AS AI • Live Web (${model})` : `AS AI • ${model}`;
-      return { text: text || "No response received.", sources, meta: badge };
-    }
-
-    // --- ENGINE C: OPENAI / GROQ / OPENROUTER / CUSTOM ---
-    async function callOpenAICompatibleEngine(messages) {
-      const p = PROVIDERS[config.provider];
-      const apiKey = (config.keys[config.provider] || "").trim();
-      const endpoint = config.provider === "custom" ? (config.customUrl || "").trim() : p.endpoint;
-      const model = (config.models[config.provider] || "").trim();
-
-      if (!apiKey) throw new Error(`${p.name} API key missing hai. Settings me add karo.`);
-      if (!endpoint) throw new Error("Custom Endpoint URL missing hai.");
-      if (!model) throw new Error("Model name missing hai.");
-
-      const formatted = [
-        { role: "system", content: AS_AI_SYSTEM_PROMPT },
-        ...messages.slice(-18).map(m => {
-          if (m.attachment && m.attachment.kind === "image" && (config.provider === "openai" || config.provider === "openrouter")) {
-            return {
-              role: m.role === "user" ? "user" : "assistant",
-              content: [
-                { type: "text", text: m.text },
-                { type: "image_url", image_url: { url: m.attachment.dataUrl } }
-              ]
-            };
-          }
-          let content = m.text;
-          if (m.attachment && m.attachment.kind === "text") {
-            content = `[File: ${m.attachment.name}]\n${m.attachment.content}\n\n${content}`;
-          }
-          return { role: m.role === "user" ? "user" : "assistant", content };
-        })
-      ];
-
-      const headers = {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      };
-
-      if (config.provider === "openrouter") {
-        headers["HTTP-Referer"] = location.href;
-        headers["X-Title"] = "AS AI";
-      }
-
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ model, messages: formatted })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || `HTTP ${res.status} error`);
-      }
-
-      const text = data.choices?.[0]?.message?.content || "No response received.";
-      return { text, sources: [], meta: `AS AI • ${p.name} (${model})` };
-    }
-
     // =========================================================
-    // 9. SETTINGS MODAL & TEST/AUTO-FIX ENGINE
-    // =========================================================
-    function openSettings() {
-      document.getElementById("providerSelect").value = config.provider;
-      document.getElementById("customUrlInput").value = config.customUrl || "";
-      document.getElementById("testBox").className = "test-box";
-      document.getElementById("testBox").innerText = "";
-      onProviderChange();
-      document.getElementById("settingsModal").classList.add("open");
-    }
-
-    function closeSettings() {
-      document.getElementById("settingsModal").classList.remove("open");
-    }
-
-    function onProviderChange() {
-      const prov = document.getElementById("providerSelect").value;
-      const p = PROVIDERS[prov];
-
-      document.getElementById("apiKeyGroup").style.display = p.needsKey ? "block" : "none";
-      document.getElementById("customUrlGroup").style.display = prov === "custom" ? "block" : "none";
-      document.getElementById("fetchModelsBtn").style.display = prov === "gemini" ? "inline-block" : "none";
-
-      if (p.needsKey) {
-        document.getElementById("apiKeyLabel").innerText = `${p.name} API Key`;
-        document.getElementById("apiKeyInput").placeholder = p.keyPlaceholder || "Paste API key...";
-        document.getElementById("apiKeyInput").value = config.keys[prov] || "";
-        document.getElementById("apiKeyHint").innerText = p.hint;
-      }
-
-      populateModelDropdown(prov);
-    }
-
-    function populateModelDropdown(prov) {
-      const sel = document.getElementById("modelSelect");
-      const customInp = document.getElementById("customModelInput");
-      sel.innerHTML = "";
-      customInp.value = "";
-
-      let list = [...PROVIDERS[prov].models];
-      if (prov === "gemini" && config.discoveredGeminiModels.length > 0) {
-        config.discoveredGeminiModels.forEach(m => {
-          list.push({ id: m, label: `${m} (Live)` });
-        });
-      }
-
-      list.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.innerText = item.label;
-        sel.appendChild(opt);
-      });
-
-      const saved = config.models[prov] || list[0]?.id || "";
-      if (list.some(item => item.id === saved)) {
-        sel.value = saved;
-      } else if (saved) {
-        customInp.value = saved;
-      }
-    }
-
-    function toggleKeyVisibility() {
-      const inp = document.getElementById("apiKeyInput");
-      inp.type = inp.type === "password" ? "text" : "password";
-    }
-
-    async function discoverLiveModels() {
-      const key = document.getElementById("apiKeyInput").value.trim();
-      const box = document.getElementById("testBox");
-      if (!key) {
-        box.className = "test-box err";
-        box.innerText = "Pehle apni Gemini API key paste karo, phir Auto-Fetch click karo.";
-        return;
-      }
-      box.className = "test-box ok";
-      box.innerText = "Google server se latest working models fetch ho rahe hain...";
-      try {
-        const models = await fetchLiveGeminiModels(key);
-        config.keys.gemini = key;
-        populateModelDropdown("gemini");
-        box.className = "test-box ok";
-        box.innerText = `Success! ${models.length} live working models mile. Top model: ${models[0]}`;
-      } catch (err) {
-        box.className = "test-box err";
-        box.innerText = `Fetch failed: ${err.message}`;
-      }
-    }
-
-    async function testAndAutoFix() {
-      const prov = document.getElementById("providerSelect").value;
-      const key = document.getElementById("apiKeyInput").value.trim();
-      const box = document.getElementById("testBox");
-
-      box.className = "test-box ok";
-      box.innerText = "Connection test aur auto-fix chal raha hai...";
-
-      try {
-        if (prov === "puter") {
-          if (typeof puter === "undefined" || !puter.ai) {
-            throw new Error("Puter script blocked ya internet offline hai.");
-          }
-          box.className = "test-box ok";
-          box.innerText = "Free Instant AI (No API Key) ready hai! Save karo aur direct chat start karo.";
-          return;
-        }
-
-        if (!key) throw new Error("API Key empty hai. Key paste karo ya Free Instant AI choose karo.");
-
-        if (prov === "gemini") {
-          const models = await fetchLiveGeminiModels(key);
-          if (models.length === 0) throw new Error("Koi generateContent model active nahi mila.");
-
-          // Test top model with a tiny ping
-          let workingModel = null;
-          for (const m of models.slice(0, 3)) {
-            try {
-              await postGemini(key, m, { contents: [{ role: "user", parts: [{ text: "Hi" }] }] });
-              workingModel = m;
-              break;
-            } catch (_) {}
-          }
-
-          if (!workingModel) throw new Error("Models mile par quota ya key limit hit ho rahi hai.");
-
-          config.keys.gemini = key;
-          config.models.gemini = workingModel;
-          populateModelDropdown("gemini");
-          document.getElementById("modelSelect").value = workingModel;
-          box.className = "test-box ok";
-          box.innerText = `Verified & Auto-Fixed! Working Model locked: ${workingModel} (Live Google Search supported).`;
-        } else {
-          // Save temporarily and run quick ping for OpenAI-compatible providers
-          const oldCfg = JSON.parse(JSON.stringify(config));
-          config.provider = prov;
-          config.keys[prov] = key;
-          config.customUrl = document.getElementById("customUrlInput").value.trim();
-          config.models[prov] = document.getElementById("customModelInput").value.trim() || document.getElementById("modelSelect").value;
-          try {
-            await callOpenAICompatibleEngine([{ role: "user", text: "Reply with OK" }]);
-            box.className = "test-box ok";
-            box.innerText = `Connected! ${PROVIDERS[prov].name} (${config.models[prov]}) bilkul sahi kaam kar raha hai.`;
-          } catch (e) {
-            config = oldCfg;
-            throw e;
-          }
-        }
-      } catch (err) {
-        box.className = "test-box err";
-        box.innerText = `Error: ${err.message}`;
-      }
-    }
-
-    function saveSettings() {
-      const prov = document.getElementById("providerSelect").value;
-      config.provider = prov;
-      if (PROVIDERS[prov].needsKey) {
-        config.keys[prov] = document.getElementById("apiKeyInput").value.trim();
-      }
-      if (prov === "custom") {
-        config.customUrl = document.getElementById("customUrlInput").value.trim();
-      }
-      const customMod = document.getElementById("customModelInput").value.trim();
-      config.models[prov] = customMod || document.getElementById("modelSelect").value;
-
-      saveConfig();
-      updateEngineUI();
-      closeSettings();
-    }
-
-    // =========================================================
-    // 10. EXPORT, COPY & MARKDOWN RENDERER
+    // 9. EXPORT, COPY & MARKDOWN RENDERER
     // =========================================================
     function exportCurrentChat() {
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat || chat.messages.length === 0) {
-        alert("Export karne ke liye koi active chat nahi hai.");
+        alert(T.noExportChat);
         return;
       }
       let md = `# ${chat.title}\n\n`;
@@ -2161,16 +2116,16 @@ REASONING FRAMEWORK:
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat || !chat.messages[index]) return;
       navigator.clipboard.writeText(chat.messages[index].text).then(() => {
-        btn.innerText = "Copied";
-        setTimeout(() => (btn.innerText = "Copy"), 1500);
+        btn.innerText = T.copied;
+        setTimeout(() => (btn.innerText = T.copy), 1500);
       });
     }
 
     function copyCodeBlock(btn) {
       const code = btn.closest(".code-block").querySelector("code").innerText;
       navigator.clipboard.writeText(code).then(() => {
-        btn.innerText = "Copied";
-        setTimeout(() => (btn.innerText = "Copy"), 1500);
+        btn.innerText = T.copied;
+        setTimeout(() => (btn.innerText = T.copy), 1500);
       });
     }
 
@@ -2190,7 +2145,7 @@ REASONING FRAMEWORK:
         const index = codeBlocks.length;
         const langLabel = lang || "code";
         codeBlocks.push(
-          `<div class="code-block"><div class="code-header"><span>${langLabel}</span><button class="copy-code-btn" onclick="copyCodeBlock(this)">Copy</button></div><pre><code>${code.trim()}</code></pre></div>`
+          `<div class="code-block"><div class="code-header"><span>${langLabel}</span><button class="copy-code-btn" onclick="copyCodeBlock(this)">${escapeHtml(T.copy)}</button></div><pre><code>${code.trim()}</code></pre></div>`
         );
         return `@@CODEBLOCK_${index}@@`;
       });
@@ -2220,9 +2175,17 @@ REASONING FRAMEWORK:
       safe = safe.replace(/^&gt;\s?(.*)$/gm, "<blockquote>$1</blockquote>");
       safe = safe.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
       safe = safe.replace(/\*([^\*\n]+)\*/g, "<em>$1</em>");
-      safe = safe.replace(/^\s*[-*]\s+(.*)$/gm, "<li>$1</li>");
-      safe = safe.replace(/(<li>.*<\/li>(\n|$))+/g, match => `<ul>${match.replace(/\n/g, "")}</ul>`);
-      safe = safe.replace(/^\s*\d+\.\s+(.*)$/gm, "<li>$1</li>");
+
+      safe = safe.replace(/(?:^\s*[-*•]\s+.*(?:\n|$))+/gm, (block) => {
+        const items = block.trim().split("\n").map(l => `<li>${l.replace(/^\s*[-*•]\s+/, "")}</li>`).join("");
+        return `<ul>${items}</ul>`;
+      });
+
+      safe = safe.replace(/(?:^\s*\d+\.\s+.*(?:\n|$))+/gm, (block) => {
+        const items = block.trim().split("\n").map(l => `<li>${l.replace(/^\s*\d+\.\s+/, "")}</li>`).join("");
+        return `<ol>${items}</ol>`;
+      });
+
       safe = safe.replace(/\n/g, "<br>");
       safe = safe.replace(/(<\/(?:ul|ol|h1|h2|h3|div|blockquote)>)<br>/g, "$1");
 
