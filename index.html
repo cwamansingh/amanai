@@ -927,13 +927,13 @@
 
   <script>
     // =========================================================
-    // 0. SMART CUSTOM LOGO LOADER (AUTO-TRIES .jpg / .jpeg / FALLBACK)
+    // 0. SMART CUSTOM LOGO LOADER (.jpeg PRIMARY + FALLBACKS)
     // =========================================================
     const LOGO_CANDIDATES = [
-      "aman ai gpt.jpg",
       "aman ai gpt.jpeg",
-      "aman ai gpt.JPG",
+      "aman ai gpt.jpg",
       "aman ai gpt.JPEG",
+      "aman ai gpt.JPG",
       "aman ai gpt.png"
     ];
 
@@ -1587,7 +1587,6 @@ REASONING STYLE:
     }
 
     function setupDragAndPasteUpload() {
-      // Drag & Drop file anywhere on window
       let dragDepth = 0;
       window.addEventListener("dragenter", (e) => {
         e.preventDefault();
@@ -1609,7 +1608,6 @@ REASONING STYLE:
         if (droppedFile) processUploadedFile(droppedFile);
       });
 
-      // Paste screenshot/image directly with Ctrl+V
       userInput.addEventListener("paste", (e) => {
         const items = e.clipboardData?.items || [];
         for (const item of items) {
@@ -1888,7 +1886,6 @@ REASONING STYLE:
 
       fileProcessingPromise = (async () => {
         try {
-          // 1. IMAGE (Compress for Vision + In-Browser OCR for Text/Bills/Notes/Screenshots)
           if (file.type.startsWith("image/")) {
             const compressed = await compressImageFile(file, 800, 0.8);
             showAttachmentBadge(`${file.name} — ${T.scanningImg(0)}`, compressed.dataUrl);
@@ -1913,7 +1910,6 @@ REASONING STYLE:
             return;
           }
 
-          // 2. PDF (Digital Text + Automatic OCR Fallback for Scanned PDFs)
           if (file.type === "application/pdf" || lowerName.endsWith(".pdf")) {
             showAttachmentBadge(`${file.name} (${T.pdfReading})`, null);
             await loadScriptOnce("pdfjs", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
@@ -1932,7 +1928,6 @@ REASONING STYLE:
 
             let finalText = fullText.trim();
 
-            // Scanned PDF auto-OCR fallback (up to 3 pages)
             if (finalText.replace(/---\s*Page\s*\d+\s*---/g, "").trim().length < 30) {
               let ocrPagesText = "";
               const ocrLimit = Math.min(pdf.numPages, 3);
@@ -1960,7 +1955,6 @@ REASONING STYLE:
             return;
           }
 
-          // 3. WORD DOCUMENT (.docx)
           if (lowerName.endsWith(".docx")) {
             await loadScriptOnce("mammoth", "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
             const buf = await file.arrayBuffer();
@@ -1974,7 +1968,6 @@ REASONING STYLE:
             return;
           }
 
-          // 4. EXCEL SPREADSHEET (.xlsx / .xls)
           if (lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls")) {
             await loadScriptOnce("xlsx", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
             const buf = await file.arrayBuffer();
@@ -1995,7 +1988,6 @@ REASONING STYLE:
             return;
           }
 
-          // 5. PLAIN TEXT / CSV / CODE / JSON / HTML / XML
           const textContent = await file.text();
           currentAttachment = {
             name: file.name,
@@ -2094,9 +2086,11 @@ REASONING STYLE:
     }
 
     // =========================================================
-    // 7. AUTOMATIC MULTI-ENGINE AI + LIVE KNOWLEDGE PIPELINE
+    // 7. DEDICATED CLOUDFLARE + LIVE GOOGLE SEARCH AI PIPELINE
     // =========================================================
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 24000) {
+    const WORKER_API_URL = "https://as-ai-api-key.amansingh70231.workers.dev";
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 45000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -2106,7 +2100,7 @@ REASONING STYLE:
       }
     }
 
-    function needsLiveKnowledge(text, hasAttachment) {
+    function needsLiveSearch(text, hasAttachment) {
       if (hasAttachment) return false;
       if (!text || text.trim().length < 4) return false;
       const lower = text.toLowerCase().trim();
@@ -2116,50 +2110,14 @@ REASONING STYLE:
       return true;
     }
 
-    async function fetchLiveWebReferences(query, wikiLang = "en", hasAttachment = false) {
-      if (!needsLiveKnowledge(query, hasAttachment)) return { context: "", sources: [] };
-      const cleanQ = query.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().slice(0, 120);
-      if (!cleanQ) return { context: "", sources: [] };
-
-      const tryWiki = async (langCode) => {
-        const searchUrl = `https://${langCode}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=3&utf8=1&format=json&origin=*`;
-        const res = await fetchWithTimeout(searchUrl, {}, 3500);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.query?.search || []).map(h => ({
-          title: h.title,
-          url: `https://${langCode}.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g, "_"))}`,
-          snippet: h.snippet.replace(/<[^>]+>/g, "")
-        }));
-      };
-
-      try {
-        let sources = await tryWiki(wikiLang);
-        if (sources.length === 0 && wikiLang !== "en") sources = await tryWiki("en");
-        if (sources.length === 0) return { context: "", sources: [] };
-        const context = sources.map((s, i) => `[Ref ${i + 1}] ${s.title}: ${s.snippet}`).join("\n");
-        return { context, sources };
-      } catch (_) {
-        return { context: "", sources: [] };
+    function buildWorkerMessages(chatMessages, allowVision = true) {
+      let recent = chatMessages.slice(-16);
+      // Ensure history always begins with a user turn for Gemini API compatibility
+      while (recent.length > 1 && recent[0].role !== "user") {
+        recent = recent.slice(1);
       }
-    }
 
-    function cleanAIOutput(raw) {
-      if (!raw) return "";
-      let text = String(raw).trim();
-      text = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-      text = text.replace(/\n*---+\s*\n*\*\*Support Pollinations[\s\S]*$/i, "").trim();
-      return text;
-    }
-
-    function isVisionBlindReply(text) {
-      return /(cannot see|can't see|unable to view|no image|not see any image|didn't receive.*image|image dikh nahi|photo dikh nahi|tasveer nahi|koi image nahi)/i.test(text || "");
-    }
-
-    function buildOpenAIMessages(chatMessages, msgLang, webContext, allowVision = true) {
-      const systemContent = buildSystemPrompt(msgLang, webContext);
-
-      const history = chatMessages.slice(-14).map(m => {
+      return recent.map(m => {
         if (m.role === "user" && m.attachment) {
           if (m.attachment.kind === "image") {
             const ocrBlock = m.attachment.ocrText && m.attachment.ocrText.length > 5
@@ -2195,76 +2153,33 @@ REASONING STYLE:
           content: m.text
         };
       });
-
-      return [{ role: "system", content: systemContent }, ...history];
     }
 
-    async function tryCloudOpenAI(messages, modelName, timeoutMs = 26000) {
-      const res = await fetchWithTimeout("https://text.pollinations.ai/openai", {
+    async function callWorkerEndpoint(messages, systemPrompt, webSearch) {
+      const res = await fetchWithTimeout(WORKER_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: modelName,
           messages,
-          private: true,
-          seed: Math.floor(Math.random() * 1000000)
+          systemPrompt,
+          webSearch
         })
-      }, timeoutMs);
+      }, 45000);
 
-      const raw = await res.text();
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      let parsedText = "";
+      let data = null;
       try {
-        const json = JSON.parse(raw);
-        parsedText = json?.choices?.[0]?.message?.content || json?.content || "";
+        data = await res.json();
       } catch (_) {
-        if (raw && !raw.trim().startsWith("<")) parsedText = raw;
+        throw new Error(`Server HTTP ${res.status}`);
       }
 
-      const cleaned = cleanAIOutput(parsedText);
-      if (!cleaned) throw new Error("Empty response");
-      return cleaned;
-    }
-
-    async function tryCloudDirectPost(messages, modelName = "openai") {
-      const res = await fetchWithTimeout("https://text.pollinations.ai/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages,
-          model: modelName,
-          private: true
-        })
-      }, 24000);
-
-      const raw = await res.text();
-      if (!res.ok || !raw || raw.trim().startsWith("<")) throw new Error(`HTTP ${res.status}`);
-      const cleaned = cleanAIOutput(raw);
-      if (!cleaned) throw new Error("Empty response");
-      return cleaned;
-    }
-
-    async function tryCloudDirectGet(latestUserText, msgLang, webContext, attachment) {
-      let extra = "";
-      if (attachment?.kind === "text" && attachment.content) {
-        extra = `\nDocument:\n${attachment.content.slice(0, 700)}\n`;
-      } else if (attachment?.kind === "image" && attachment.ocrText) {
-        extra = `\nImage Text:\n${attachment.ocrText.slice(0, 700)}\n`;
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `HTTP ${res.status}`);
       }
-      const prompt = (
-        `You are AS AI. ${msgLang.shortRule} Be clear, direct, and expert.\n` +
-        (webContext ? `Context:\n${webContext.slice(0, 400)}\n` : "") +
-        extra +
-        `User: ${latestUserText.slice(0, 700)}`
-      );
-      const url = `https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=openai&seed=${Date.now()}`;
-      const res = await fetchWithTimeout(url, { method: "GET" }, 22000);
-      const raw = await res.text();
-      if (!res.ok || !raw || raw.trim().startsWith("<")) throw new Error(`HTTP ${res.status}`);
-      const cleaned = cleanAIOutput(raw);
-      if (!cleaned) throw new Error("Empty response");
-      return cleaned;
+      return {
+        text: (data.text || "").trim(),
+        sources: Array.isArray(data.sources) ? data.sources : []
+      };
     }
 
     async function runAutoAIRouter(chatMessages) {
@@ -2272,70 +2187,37 @@ REASONING STYLE:
       const userText = lastUserMsg?.text || "";
       const att = lastUserMsg?.attachment || null;
       const hasImage = !!(att && att.kind === "image");
-      const hasOcrText = !!(hasImage && att.ocrText && att.ocrText.length > 5);
 
       const msgLang = detectMessageLang(userText);
+      const systemPrompt = buildSystemPrompt(msgLang, "");
+      const useWebSearch = needsLiveSearch(userText, !!att);
 
-      updateTypingStatus(T.gathering);
-      const liveRef = await fetchLiveWebReferences(userText, msgLang.wiki, !!att);
+      updateTypingStatus(
+        hasImage ? T.analyzingImg : (useWebSearch ? T.searching : T.thinking)
+      );
 
-      const isCurrentQuery = !att && /(today|latest|news|2025|2026|current|price|aaj|abhi|live|score|weather|आज|ताज़ा)/i.test(userText);
-      const msgsVision = buildOpenAIMessages(chatMessages, msgLang, liveRef.context, true);
-      const msgsTextOnly = buildOpenAIMessages(chatMessages, msgLang, liveRef.context, false);
-
-      if (hasImage) {
-        const visionModels = ["openai", "openai-large", "gemini"];
-        let fallbackReply = "";
-
-        for (let i = 0; i < visionModels.length; i++) {
-          try {
-            updateTypingStatus(i === 0 ? T.analyzingImg : T.backupEngine);
-            const reply = await tryCloudOpenAI(msgsVision, visionModels[i], 28000);
-            if (reply && !isVisionBlindReply(reply)) {
-              return { text: reply, sources: [] };
-            }
-            if (reply && !fallbackReply) fallbackReply = reply;
-          } catch (_) {}
+      try {
+        const msgs = buildWorkerMessages(chatMessages, true);
+        const result = await callWorkerEndpoint(msgs, systemPrompt, useWebSearch);
+        if (result.text) {
+          return { text: result.text, sources: result.sources };
         }
-
-        if (hasOcrText) {
-          try {
-            updateTypingStatus(T.deepEngine);
-            const ocrReply = await tryCloudOpenAI(msgsTextOnly, "openai", 24000);
-            if (ocrReply) return { text: ocrReply, sources: [] };
-          } catch (_) {}
-        }
-
-        if (fallbackReply) return { text: fallbackReply, sources: [] };
-      }
-
-      const attempts = [];
-      if (isCurrentQuery) {
-        attempts.push({ label: T.searching, fn: () => tryCloudOpenAI(msgsTextOnly, "searchgpt", 25000) });
-      }
-      attempts.push({ label: T.thinking, fn: () => tryCloudOpenAI(msgsTextOnly, "openai", 25000) });
-      attempts.push({ label: T.backupEngine, fn: () => tryCloudOpenAI(msgsTextOnly, "mistral", 22000) });
-      attempts.push({ label: T.deepEngine, fn: () => tryCloudDirectPost(msgsTextOnly, "openai") });
-      attempts.push({ label: T.fastRoute, fn: () => tryCloudDirectGet(userText, msgLang, liveRef.context, att) });
-
-      for (const step of attempts) {
+      } catch (err) {
+        // Automatic retry without search tool (or using OCR text if image payload failed)
         try {
-          updateTypingStatus(step.label);
-          const replyText = await step.fn();
-          if (replyText) {
-            return { text: replyText, sources: liveRef.sources };
+          updateTypingStatus(T.backupEngine);
+          const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage);
+          const retryResult = await callWorkerEndpoint(fallbackMsgs, systemPrompt, false);
+          if (retryResult.text) {
+            return { text: retryResult.text, sources: retryResult.sources };
           }
-        } catch (_) {}
-      }
-
-      if (liveRef.sources.length > 0) {
-        const bullets = liveRef.sources
-          .map(s => `- **${s.title}:** ${s.snippet}... ([Link](${s.url}))`)
-          .join("\n");
-        return {
-          text: `${T.webFallbackIntro}\n\n${bullets}\n\n*(${T.webFallbackNote})*`,
-          sources: liveRef.sources
-        };
+        } catch (err2) {
+          const reason = err2?.message || err?.message || "Connection error";
+          return {
+            text: `${T.busyMsg}\n\n*(Details: ${reason})*`,
+            sources: []
+          };
+        }
       }
 
       return { text: T.busyMsg, sources: [] };
