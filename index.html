@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Google Search Console Verification Tag (Step 4 me apna code yahan paste karna) -->
+  <!-- Google Search Console Verification Tag -->
   <meta name="google-site-verification" content="YAHAN_GSC_CODE_PASTE_KARO" />
 
   <!-- Core SEO Meta Tags -->
-  <title>AS AI by Aman Singh — Free AI Assistant, Image Generator & PDF Creator</title>
+  <title>AS AI by Aman Singh</title>
   <meta name="description" content="AS AI by Aman Singh is a fast all-in-one AI assistant for Accounting, GST, Income Tax, TallyPrime, Excel, Coding, Science, AI Image Generation, 1-Click PDF creation, and Document/OCR reading." />
   <meta name="keywords" content="AS AI, Aman Singh AI, Aman Singh, free AI assistant India, GST Income Tax AI, TallyPrime Excel AI, AI image generator, PDF reader AI, Commerce With Aman Singh" />
   <meta name="author" content="Aman Singh" />
@@ -25,7 +25,7 @@
 
   <link rel="icon" type="image/jpeg" href="aman ai gpt.jpeg" />
 
-  <!-- Structured Data (Google ko site samjhane ke liye) -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,33 +48,38 @@
     }
   }
   </script>
+
   <style>
     :root {
       --bg-main: #090d16;
-      --bg-sidebar: #0e1525;
-      --bg-surface: #162033;
-      --bg-hover: #1f2e47;
+      --bg-sidebar: #0d1320;
+      --bg-surface: #151e30;
+      --bg-input: #172136;
+      --bg-hover: #1e2b44;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --border-color: #233149;
+      --border-color: #22304a;
       --accent-1: #3b82f6;
       --accent-2: #06b6d4;
       --user-bubble: #1d4ed8;
-      --ai-bubble: #121b2d;
+      --ai-bubble: #111827;
       --success: #10b981;
       --danger: #ef4444;
+      --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     body.light-mode {
       --bg-main: #ffffff;
-      --bg-sidebar: #f1f5f9;
-      --bg-surface: #f8fafc;
+      --bg-sidebar: #f4f6fa;
+      --bg-surface: #f1f5f9;
+      --bg-input: #f1f5f9;
       --bg-hover: #e2e8f0;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --border-color: #cbd5e1;
       --user-bubble: #1e40af;
-      --ai-bubble: #f1f5f9;
+      --ai-bubble: #f8fafc;
+      --shadow-pop: 0 12px 30px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -99,27 +104,27 @@
       inset: 14px;
       border: 2.5px dashed var(--accent-2);
       border-radius: 18px;
-      background: rgba(9, 13, 22, 0.84);
+      background: rgba(9, 13, 22, 0.86);
       color: #f8fafc;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 100;
+      z-index: 200;
       pointer-events: none;
     }
 
-    /* Sidebar */
+    /* ================= SIDEBAR ================= */
     .sidebar {
-      width: 270px;
+      width: 276px;
       background: var(--bg-sidebar);
       border-inline-end: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
-      padding: 16px 12px;
+      padding: 14px 10px;
       transition: transform 0.25s ease;
-      z-index: 30;
+      z-index: 40;
       flex-shrink: 0;
     }
 
@@ -127,13 +132,13 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 8px 14px;
+      padding: 4px 8px 12px;
     }
 
     .brand-icon {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
+      border-radius: 50%;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       display: flex;
       align-items: center;
@@ -141,14 +146,13 @@
       font-weight: 800;
       color: #fff;
       font-size: 14px;
-      letter-spacing: 0.5px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      border: 1.5px solid rgba(59, 130, 246, 0.6);
     }
 
     .brand-name {
-      font-size: 17.5px;
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.15;
     }
@@ -160,70 +164,184 @@
 
     .new-chat-btn {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 22px;
       border: 1px solid var(--border-color);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
+      gap: 9px;
+      transition: background 0.2s, border-color 0.2s;
       margin-bottom: 10px;
     }
 
     .new-chat-btn:hover {
       background: var(--bg-hover);
+      border-color: var(--accent-1);
     }
 
     .search-history {
       width: 100%;
-      padding: 8px 11px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-main);
       color: var(--text-primary);
       font-size: 12.5px;
       outline: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .history-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-secondary);
-      padding: 0 8px 6px;
-    }
-
-    .chat-history {
+    .sidebar-scroll {
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
+      padding-inline-end: 2px;
+    }
+
+    /* Notebooks Section */
+    .sb-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .sb-section-header:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .notebooks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 8px;
+    }
+
+    .notebooks-list.collapsed {
+      display: none;
+    }
+
+    .nb-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nb-item:hover,
+    .nb-item.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nb-item.active {
+      font-weight: 600;
+      border-inline-start: 2.5px solid var(--accent-2);
+    }
+
+    .nb-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nb-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nb-count {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .nb-del-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      cursor: pointer;
+      opacity: 0;
+      padding: 0 4px;
+    }
+
+    .nb-item:hover .nb-del-btn {
+      opacity: 0.8;
+    }
+
+    .nb-del-btn:hover {
+      color: var(--danger);
+      opacity: 1 !important;
+    }
+
+    .history-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-secondary);
+      padding: 6px 8px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-history {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .history-item {
-      padding: 9px 10px;
-      border-radius: 8px;
+      padding: 8px 8px 8px 10px;
+      border-radius: 9px;
       font-size: 13px;
       color: var(--text-secondary);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: background 0.15s, color 0.15s;
+      position: relative;
     }
 
     .history-item:hover,
     .history-item.active {
       background: var(--bg-hover);
       color: var(--text-primary);
+    }
+
+    .history-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
     }
 
     .history-title {
@@ -233,38 +351,97 @@
       flex: 1;
     }
 
-    .delete-chat {
+    .pin-badge {
+      font-size: 11px;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .chat-dots-btn {
       background: none;
       border: none;
       color: var(--text-secondary);
       cursor: pointer;
-      font-size: 15px;
-      padding: 2px 5px;
-      border-radius: 4px;
-      opacity: 0.65;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      opacity: 0.75;
+      flex-shrink: 0;
+      line-height: 1;
     }
 
-    .delete-chat:hover {
-      color: var(--danger);
+    .chat-dots-btn:hover {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-primary);
       opacity: 1;
     }
 
-    .sidebar-footer {
-      border-top: 1px solid var(--border-color);
-      padding-top: 10px;
-      display: flex;
+    /* Floating 3-dot Context Menu */
+    .chat-context-menu {
+      position: fixed;
+      width: 205px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow-pop);
+      z-index: 120;
+      display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
-    .sidebar-action {
+    .chat-context-menu.open {
+      display: flex;
+    }
+
+    .ctx-item {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
+      padding: 9px 11px;
       border: none;
       background: transparent;
       color: var(--text-primary);
       font-size: 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: start;
+    }
+
+    .ctx-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .ctx-item.danger {
+      color: var(--danger);
+    }
+
+    .ctx-sep {
+      height: 1px;
+      background: var(--border-color);
+      margin: 4px 6px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 8px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-action {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12.5px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -276,7 +453,16 @@
       background: var(--bg-hover);
     }
 
-    /* Main Area */
+    .mem-pill-count {
+      background: rgba(6, 182, 212, 0.2);
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    /* ================= MAIN AREA ================= */
     .main {
       flex: 1;
       display: flex;
@@ -284,17 +470,34 @@
       height: 100vh;
       height: 100dvh;
       min-width: 0;
+      position: relative;
+      background: var(--bg-main);
+      transition: background 0.3s ease;
+    }
+
+    /* Gemini-Style Centered Welcome State */
+    .main.is-welcome {
+      background: radial-gradient(circle at 50% 42%, rgba(29, 78, 216, 0.22) 0%, rgba(6, 182, 212, 0.08) 32%, var(--bg-main) 70%);
+    }
+
+    body.light-mode .main.is-welcome {
+      background: radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.11) 0%, rgba(6, 182, 212, 0.05) 35%, var(--bg-main) 72%);
     }
 
     .topbar {
-      min-height: 56px;
-      border-bottom: 1px solid var(--border-color);
+      min-height: 54px;
+      border-bottom: 1px solid transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 8px 18px;
-      background: var(--bg-main);
       gap: 10px;
+      z-index: 10;
+    }
+
+    .main:not(.is-welcome) .topbar {
+      border-bottom-color: var(--border-color);
+      background: var(--bg-main);
     }
 
     .topbar-left {
@@ -309,13 +512,13 @@
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       padding: 6px 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 16px;
     }
 
     .status-badge {
-      background: var(--bg-surface);
+      background: rgba(21, 30, 48, 0.75);
       border: 1px solid var(--border-color);
       padding: 5px 12px;
       border-radius: 20px;
@@ -324,6 +527,11 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      backdrop-filter: blur(8px);
+    }
+
+    body.light-mode .status-badge {
+      background: rgba(241, 245, 249, 0.85);
     }
 
     .dot {
@@ -345,9 +553,10 @@
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 18px;
       cursor: pointer;
       font-size: 12.5px;
+      font-weight: 500;
     }
 
     .top-btn:hover {
@@ -358,44 +567,58 @@
     .chat-container {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 16px 26px;
+      padding: 16px 16px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
+    .main.is-welcome .chat-container {
+      flex: 0 0 auto;
+      margin-top: auto;
+      padding-bottom: 14px;
+      overflow: visible;
+    }
+
     .chat-inner {
       width: 100%;
-      max-width: 840px;
+      max-width: 800px;
       display: flex;
       flex-direction: column;
       gap: 18px;
-      flex: 1;
     }
 
-    .welcome {
+    /* Clean Centered Welcome Hero */
+    .welcome-hero {
       text-align: center;
-      margin: auto;
-      padding: 16px 10px;
-      max-width: 720px;
-      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 12px;
+    }
+
+    .welcome-avatar-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.32);
+      margin-bottom: 12px;
     }
 
     .welcome-logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-surface);
       color: #fff;
       font-weight: 800;
       font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
       overflow: hidden;
-      border: 2px solid rgba(59, 130, 246, 0.55);
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.22);
     }
 
     .brand-icon img,
@@ -408,52 +631,74 @@
       display: block;
     }
 
-    .welcome h1 {
-      font-size: 25px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: var(--text-secondary);
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      text-align: start;
-    }
-
-    .quick-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
-    }
-
-    .quick-card:hover {
-      border-color: var(--accent-1);
-      background: var(--bg-hover);
-      transform: translateY(-1px);
-    }
-
-    .quick-card strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 3px;
-    }
-
-    .quick-card span {
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
-      color: var(--text-secondary);
+      font-weight: 600;
+      color: var(--accent-2);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-decoration: none;
     }
 
-    /* Messages */
+    .promo-pill:hover {
+      background: rgba(6, 182, 212, 0.2);
+    }
+
+    .welcome-hero h1 {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    /* Borderless Suggestion Lines Below Welcome Input */
+    .welcome-suggestions {
+      width: 100%;
+      max-width: 720px;
+      margin: 14px auto auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .main:not(.is-welcome) .welcome-suggestions {
+      display: none;
+    }
+
+    .suggestion-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      text-align: start;
+      background: transparent;
+      border: none;
+    }
+
+    .suggestion-line:hover {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-primary);
+    }
+
+    .suggestion-icon {
+      font-size: 15px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    /* ================= MESSAGES ================= */
     .message-row {
       display: flex;
       gap: 12px;
@@ -471,13 +716,13 @@
     }
 
     .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       flex-shrink: 0;
       overflow: hidden;
@@ -486,13 +731,13 @@
     .avatar.ai {
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
-      border: 1px solid rgba(59, 130, 246, 0.4);
+      border: 1px solid rgba(59, 130, 246, 0.5);
     }
 
     .bubble {
       max-width: 85%;
       padding: 13px 16px;
-      border-radius: 16px;
+      border-radius: 18px;
       font-size: 14.5px;
       line-height: 1.65;
       word-wrap: break-word;
@@ -512,12 +757,12 @@
     }
 
     .msg-thumb {
-      max-width: 220px;
-      max-height: 160px;
-      border-radius: 10px;
+      max-width: 240px;
+      max-height: 180px;
+      border-radius: 12px;
       margin-bottom: 8px;
       display: block;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .stream-cursor {
@@ -548,7 +793,6 @@
       margin-inline-start: auto;
     }
 
-    /* Generated AI Image Card */
     .gen-image-wrap {
       margin-top: 6px;
       display: flex;
@@ -593,10 +837,6 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .pdf-ready-btn:hover {
-      opacity: 0.92;
     }
 
     .msg-content h1, .msg-content h2, .msg-content h3 {
@@ -726,10 +966,6 @@
       text-overflow: ellipsis;
     }
 
-    .source-chip:hover {
-      border-color: var(--accent-2);
-    }
-
     .msg-actions {
       margin-top: 8px;
       display: flex;
@@ -755,7 +991,6 @@
       border-color: var(--border-color);
     }
 
-    /* Typing Indicator */
     .typing {
       display: flex;
       gap: 5px;
@@ -785,26 +1020,30 @@
       40% { transform: scale(1); opacity: 1; }
     }
 
-    /* Input Area */
+    /* ================= GEMINI-STYLE INPUT COMPOSER ================= */
     .input-wrapper {
-      padding: 10px 16px 16px;
-      background: var(--bg-main);
+      padding: 8px 16px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
+    }
+
+    .main.is-welcome .input-wrapper {
+      padding-bottom: 6px;
     }
 
     .mode-pill-bar {
       width: 100%;
-      max-width: 840px;
+      max-width: 740px;
       display: none;
       align-items: center;
       justify-content: space-between;
       background: rgba(6, 182, 212, 0.14);
       border: 1px solid rgba(6, 182, 212, 0.4);
       color: var(--accent-2);
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 6px 14px;
+      border-radius: 14px;
       margin-bottom: 8px;
       font-size: 12.5px;
       font-weight: 600;
@@ -814,129 +1053,289 @@
       display: flex;
     }
 
-    .attachment-preview {
+    .composer-shell {
       width: 100%;
-      max-width: 840px;
+      max-width: 740px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .composer-shell:focus-within {
+      border-color: rgba(59, 130, 246, 0.65);
+    }
+
+    /* Large Inside-Composer File/Image Preview Card (Like Gemini) */
+    .inside-attachment-card {
       display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .inside-attachment-card.active {
+      display: flex;
+    }
+
+    .att-card-box {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
-      padding: 7px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 12.5px;
+      border-radius: 16px;
+      overflow: hidden;
     }
 
-    .attachment-preview.active {
-      display: flex;
+    .att-card-box.is-image {
+      width: 104px;
+      height: 104px;
     }
 
-    .attachment-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .att-card-box.is-doc {
+      padding: 12px 36px 12px 14px;
+      max-width: 300px;
+    }
+
+    .att-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .att-doc-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .att-doc-meta {
       min-width: 0;
     }
 
-    .attachment-thumb {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      object-fit: cover;
-      display: none;
-      border: 1px solid var(--border-color);
+    .att-doc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .input-box {
-      width: 100%;
-      max-width: 840px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 22px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: flex-end;
-      gap: 5px;
-      transition: border-color 0.2s;
+    .att-doc-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .input-box:focus-within {
-      border-color: var(--accent-1);
-    }
-
-    .icon-btn {
-      width: 34px;
-      height: 34px;
+    .att-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .icon-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-    }
-
-    .icon-btn.active-mode {
-      background: rgba(6, 182, 212, 0.22);
-      color: var(--accent-2);
-    }
-
-    .icon-btn.recording {
-      background: rgba(239, 68, 68, 0.2);
-      color: var(--danger);
-    }
-
-    textarea#userInput {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-primary);
-      font-size: 15px;
-      resize: none;
-      max-height: 150px;
-      line-height: 1.5;
-      padding: 5px 4px;
-    }
-
-    textarea#userInput::placeholder {
-      color: var(--text-secondary);
-    }
-
-    .send-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent-1);
+      background: rgba(9, 13, 22, 0.78);
       color: #fff;
       font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .att-remove-btn:hover {
+      background: var(--danger);
+    }
+
+    /* Composer Textarea & Bottom Control Row */
+    .composer-main-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .composer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    textarea#userInput {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 15.5px;
+      resize: none;
+      max-height: 160px;
+      line-height: 1.5;
+      padding: 2px 4px;
+    }
+
+    textarea#userInput::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    .composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .plus-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.2s;
+    }
+
+    .plus-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .plus-btn.open {
+      background: var(--bg-hover);
+      transform: rotate(45deg);
+    }
+
+    /* Plus Popup Menu (Gemini Style) */
+    .plus-menu {
+      position: absolute;
+      bottom: 46px;
+      inset-inline-start: 0;
+      width: 225px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--shadow-pop);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 80;
+    }
+
+    .plus-menu.open {
+      display: flex;
+    }
+
+    .plus-menu-item {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: start;
+    }
+
+    .plus-menu-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .plus-menu-sep {
+      height: 1px;
+      background: var(--border-color);
+      margin: 4px 8px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mic-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mic-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .mic-btn.recording {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    /* Up-Arrow Send Button (Hidden until user types or attaches file) */
+    .send-up-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, background 0.15s;
       flex-shrink: 0;
-      transition: opacity 0.2s, transform 0.1s;
     }
 
-    .send-btn:disabled {
-      opacity: 0.4;
+    .send-up-btn.visible {
+      display: flex;
+    }
+
+    .send-up-btn:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .send-up-btn:active:not(:disabled) {
+      transform: scale(0.93);
+    }
+
+    .send-up-btn:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
-    }
-
-    .send-btn:active:not(:disabled) {
-      transform: scale(0.95);
     }
 
     .disclaimer {
@@ -946,13 +1345,147 @@
       text-align: center;
     }
 
-    /* Fullscreen Image Lightbox */
+    .main.is-welcome .disclaimer {
+      display: none;
+    }
+
+    /* ================= MODALS (MEMORY / NOTEBOOK / SHARE) ================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 130;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-pop);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mem-add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mem-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .mem-save-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mem-fact-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nb-select-option {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nb-select-option:hover {
+      border-color: var(--accent-2);
+      background: var(--bg-hover);
+    }
+
+    /* Shared Read-Only Banner */
+    .shared-banner {
+      background: rgba(6, 182, 212, 0.15);
+      border-bottom: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 8px 16px;
+      font-size: 12.5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shared-banner.active {
+      display: flex;
+    }
+
+    /* Lightbox & Backdrop */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.88);
-      z-index: 90;
+      z-index: 150;
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -967,7 +1500,6 @@
       max-width: 95vw;
       max-height: 92vh;
       border-radius: 12px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
     }
 
     .sidebar-backdrop {
@@ -975,7 +1507,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
-      z-index: 20;
+      z-index: 30;
     }
 
     @media (max-width: 768px) {
@@ -1002,8 +1534,8 @@
       .bubble {
         max-width: 93%;
       }
-      .quick-grid {
-        grid-template-columns: 1fr;
+      .welcome-hero h1 {
+        font-size: 24px;
       }
     }
   </style>
@@ -1017,6 +1549,56 @@
     <img id="lightboxImg" src="" alt="Generated Image" />
   </div>
 
+  <!-- 3-Dot Chat Context Menu -->
+  <div class="chat-context-menu" id="chatContextMenu">
+    <button class="ctx-item" onclick="ctxShareChat()"><span>&#128279;</span> Share conversation</button>
+    <button class="ctx-item" id="ctxPinBtn" onclick="ctxTogglePin()"><span>&#128204;</span> Pin</button>
+    <button class="ctx-item" onclick="ctxRenameChat()"><span>&#9998;</span> Rename</button>
+    <button class="ctx-item" onclick="ctxOpenNotebookPicker()"><span>&#128211;</span> Add to notebook</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item danger" onclick="ctxDeleteChat()"><span>&#128465;</span> Delete</button>
+  </div>
+
+  <!-- Notebook Picker Modal -->
+  <div class="modal-overlay" id="notebookModal" onclick="if(event.target===this)closeModal('notebookModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>&#128211; Add Chat to Notebook</h3>
+        <button class="modal-close" onclick="closeModal('notebookModal')">&times;</button>
+      </div>
+      <div class="mem-add-row">
+        <input type="text" class="mem-input" id="newNotebookInlineInput" placeholder="New notebook name..." />
+        <button class="mem-save-btn" onclick="createNotebookFromModal()">+ Create</button>
+      </div>
+      <div class="modal-body" id="notebookPickerList"></div>
+    </div>
+  </div>
+
+  <!-- Long-Term Brain Memory Modal -->
+  <div class="modal-overlay" id="memoryModal" onclick="if(event.target===this)closeModal('memoryModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>&#129504; AS AI Long-Term Memory</h3>
+        <button class="modal-close" onclick="closeModal('memoryModal')">&times;</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+        AS AI automatically remembers important facts about you across every new chat — just like a human assistant.
+      </p>
+      <div class="mem-add-row">
+        <input type="text" class="mem-input" id="manualMemoryInput" placeholder="Teach AS AI something (e.g., I teach Tally & GST)..." onkeydown="if(event.key==='Enter')addManualMemory()" />
+        <button class="mem-save-btn" onclick="addManualMemory()">Add</button>
+      </div>
+      <div class="modal-body" id="memoryFactsList"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--border-color);">
+        <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="memoryEnabledToggle" checked onchange="toggleMemoryEnabled(this.checked)" />
+          Auto-Learn &amp; Recall ON
+        </label>
+        <button class="msg-btn" style="color:var(--danger);" onclick="clearAllMemory()">Clear Memory</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -1024,28 +1606,46 @@
         <img src="aman ai gpt.jpeg" alt="AS" data-idx="0" onerror="handleLogoError(this)" />
       </div>
       <div>
-        <div class="brand-name">Aman Singh</div>
-        <div class="brand-sub" id="uiBrandSub">AI Assistant</div>
+        <div class="brand-name">AS AI</div>
+        <div class="brand-sub">by Aman Singh</div>
       </div>
     </div>
 
     <button class="new-chat-btn" onclick="startNewChat()">
-      <span>+</span> <span id="uiNewChat">New Chat</span>
+      <span style="font-size:18px;line-height:1;">+</span> <span id="uiNewChat">New Chat</span>
     </button>
 
     <input type="text" class="search-history" id="searchHistory" placeholder="Search chats..." oninput="renderHistory()" />
 
-    <div class="history-label" id="uiRecent">Recent Chats</div>
-    <div class="chat-history" id="chatHistory"></div>
+    <div class="sidebar-scroll">
+      <!-- Notebooks Section -->
+      <div class="sb-section-header" onclick="toggleNotebooksCollapse()">
+        <span>Notebooks <span id="nbChevron">&#9662;</span></span>
+        <span style="font-size:11px;color:var(--accent-2);" onclick="event.stopPropagation();promptCreateNotebook()">+ New</span>
+      </div>
+      <div class="notebooks-list" id="notebooksList"></div>
+
+      <!-- Chats Section -->
+      <div class="history-label">
+        <span id="uiRecent">All Chats</span>
+        <span id="activeFilterClear" style="display:none;color:var(--accent-2);cursor:pointer;font-size:10.5px;" onclick="selectNotebookFilter(null)">Show All</span>
+      </div>
+      <div class="chat-history" id="chatHistory"></div>
+    </div>
 
     <div class="sidebar-footer">
+      <button class="sidebar-action" onclick="openMemoryModal()">
+        <span>&#129504; Brain Memory</span>
+        <span class="mem-pill-count" id="memoryCountBadge">0</span>
+      </button>
+      <button class="sidebar-action" onclick="exportBackupJSON()">
+        <span>&#128230; Backup / Restore Data</span>
+        <span>&#8644;</span>
+      </button>
+      <input type="file" id="restoreBackupInput" hidden accept=".json" onchange="importBackupJSON(event)" />
       <button class="sidebar-action" onclick="exportCurrentChatPDF()">
         <span id="uiExportPDF">Export Chat (.pdf)</span>
         <span>&#128196;</span>
-      </button>
-      <button class="sidebar-action" onclick="exportCurrentChat()">
-        <span id="uiExport">Export Chat (.md)</span>
-        <span>&#8681;</span>
       </button>
       <button class="sidebar-action" onclick="clearAllChats()">
         <span id="uiClearAll">Clear All History</span>
@@ -1054,14 +1654,19 @@
     </div>
   </aside>
 
-  <!-- Main Chat Area -->
-  <main class="main">
+  <!-- Main Area -->
+  <main class="main is-welcome" id="mainArea">
+    <div class="shared-banner" id="sharedBanner">
+      <span>&#128279; Viewing a shared conversation (Read-Only)</span>
+      <button class="top-btn" onclick="exitSharedView()">Start Your Own Chat</button>
+    </div>
+
     <header class="topbar">
       <div class="topbar-left">
         <button class="menu-btn" onclick="toggleSidebar(true)">&#9776;</button>
         <div class="status-badge">
           <span class="dot"></span>
-          <span id="uiTopBadge">AS AI &bull; Adaptive Turbo</span>
+          <span id="uiTopBadge">AS AI &bull; Smart Memory</span>
         </div>
       </div>
       <div class="topbar-right">
@@ -1074,21 +1679,14 @@
       <div class="chat-inner" id="chatInner"></div>
     </div>
 
+    <!-- Input Composer -->
     <div class="input-wrapper">
       <div class="mode-pill-bar" id="imageModeBar">
         <span id="imageModeText">&#127912; Image Generator Mode ON — Describe any image to create</span>
         <button onclick="toggleImageMode(false)" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;font-size:15px;">&times;</button>
       </div>
 
-      <div class="attachment-preview" id="attachmentPreview">
-        <div class="attachment-left">
-          <img id="attachmentThumb" class="attachment-thumb" alt="" />
-          <span id="attachmentName"></span>
-        </div>
-        <button onclick="clearAttachment()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:700;font-size:16px;">&times;</button>
-      </div>
-
-      <div class="input-box">
+      <div class="composer-shell">
         <input
           type="file"
           id="fileInput"
@@ -1096,25 +1694,71 @@
           accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.json,.md,.xml,.html,.js,.py,.css"
           onchange="handleFileUpload(event)"
         />
-        <button class="icon-btn" id="attachBtn" onclick="document.getElementById('fileInput').click()" title="Attach Image, PDF, Word, Excel, or Text">&#128206;</button>
-        <button class="icon-btn" id="imgModeBtn" onclick="toggleImageMode()" title="Generate AI Image">&#127912;</button>
-        <button class="icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input">&#127908;</button>
-        <textarea
-          id="userInput"
-          rows="1"
-          placeholder="Ask AS AI anything — quick replies, deep analysis, AI images, PDFs..."
-          oninput="autoResize(this)"
-          onkeydown="handleKey(event)"
-        ></textarea>
-        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">&#10148;</button>
+
+        <!-- Inside Composer Large File/Image Preview -->
+        <div class="inside-attachment-card" id="insideAttachmentCard"></div>
+
+        <div class="composer-stack">
+          <textarea
+            id="userInput"
+            rows="1"
+            placeholder="Ask AS AI"
+            oninput="handleInputChange(this)"
+            onkeydown="handleKey(event)"
+          ></textarea>
+
+          <div class="composer-toolbar">
+            <div class="toolbar-left">
+              <button class="plus-btn" id="plusMenuBtn" onclick="togglePlusMenu(event)" title="Add files or tools">+</button>
+
+              <!-- Plus Popup Menu -->
+              <div class="plus-menu" id="plusMenu">
+                <button class="plus-menu-item" onclick="triggerFilePicker('image/*')">
+                  <span>&#128444;</span> Upload Image
+                </button>
+                <button class="plus-menu-item" onclick="triggerFilePicker('.pdf,.docx,.xlsx,.xls,.csv,.txt,.json,.md,.xml,.html,.js,.py,.css')">
+                  <span>&#128196;</span> Upload PDF / Docs / Excel
+                </button>
+                <div class="plus-menu-sep"></div>
+                <button class="plus-menu-item" onclick="closePlusMenu();toggleImageMode(true)">
+                  <span>&#127912;</span> Create AI Image
+                </button>
+                <button class="plus-menu-item" onclick="closePlusMenu();insertPdfPrompt()">
+                  <span>&#128209;</span> Create PDF Notes
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-right">
+              <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+              </button>
+
+              <button class="send-up-btn" id="sendBtn" onclick="sendMessage()" title="Send">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/>
+                  <path d="m5 12 7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="disclaimer" id="uiDisclaimer">AS AI &bull; Adaptive Speed Engine, AI Image Generator, 1-Click PDF Creator &amp; Live Search.</div>
+
+      <div class="disclaimer" id="uiDisclaimer">AS AI by Aman Singh &bull; Smart Memory, AI Image Generator, 1-Click PDF &amp; Live Search.</div>
     </div>
+
+    <!-- Borderless Suggestions Below Input on Welcome Screen -->
+    <div class="welcome-suggestions" id="welcomeSuggestions"></div>
   </main>
 
   <script>
     // =========================================================
-    // 0. SMART CUSTOM LOGO LOADER (.jpeg PRIMARY + FALLBACKS)
+    // 0. SMART CUSTOM LOGO LOADER
     // =========================================================
     const LOGO_CANDIDATES = [
       "aman ai gpt.jpeg",
@@ -1136,12 +1780,16 @@
     }
 
     function logoImgTag() {
-      return `<img src="${LOGO_CANDIDATES[0]}" alt="AS" data-idx="0" onerror="handleLogoError(this)" />`;
+      return `<img src="${LOGO_CANDIDATES[0]}" alt="Aman Singh" data-idx="0" onerror="handleLogoError(this)" />`;
     }
 
     // =========================================================
-    // 1. AUTO SYSTEM-LANGUAGE PACKS (UI MATCHES USER'S DEVICE)
+    // 1. TOUCH / MOBILE DETECTION & LANGUAGE ENGINE
     // =========================================================
+    const IS_MOBILE_TOUCH = () =>
+      window.matchMedia("(pointer: coarse)").matches ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
     const DEVICE_LOCALE = (navigator.languages && navigator.languages[0]) || navigator.language || "en-US";
     const SYS_LANG = DEVICE_LOCALE.toLowerCase().split("-")[0];
     const RTL_LANGS = new Set(["ar", "ur", "he", "fa"]);
@@ -1151,550 +1799,12 @@
       DEVICE_LANG_NAME = new Intl.DisplayNames(["en"], { type: "language" }).of(SYS_LANG) || DEVICE_LOCALE;
     } catch (_) {}
 
-    const UI_PACKS = {
-      en: {
-        brandSub: "AI Assistant",
-        newChat: "New Chat",
-        newShort: "+ New",
-        searchPlaceholder: "Search chats...",
-        recent: "Recent Chats",
-        exportPDF: "Export Chat (.pdf)",
-        exportChat: "Export Chat (.md)",
-        clearAll: "Clear All History",
-        confirmClear: "Delete all chat history?",
-        topBadge: "AS AI • Adaptive Turbo",
-        light: "Light",
-        dark: "Dark",
-        welcomeTitle: "AS AI — All-in-One Assistant",
-        welcomeSub: "Instant answers for quick doubts, deep analysis for long prompts, AI images & PDFs.",
-        cards: [
-          { icon: "&#128202;", title: "Finance, Tax & Law", desc: "Accounting, GST, Income Tax, Audit", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
-          { icon: "&#128300;", title: "Science & Knowledge", desc: "Physics, Biology, Maths, History, GK", prompt: "Explain black holes and quantum physics in simple terms with everyday examples." },
-          { icon: "&#128187;", title: "Coding & Productivity", desc: "HTML, Python, Excel, Data Analysis", prompt: "Explain how to build a clean responsive web app using HTML, CSS, and JavaScript." },
-          { icon: "&#128640;", title: "Strategy & Planning", desc: "Business, Career, Study Plans", prompt: "Suggest 5 practical low-investment business ideas with strong growth potential." },
-          { icon: "&#128196;", title: "Docs, PDF & Image Reader", desc: "Read or generate PDFs, notes, bills & images", prompt: "Create structured study notes on GST Input Tax Credit (Section 16) ready to download as a PDF." },
-          { icon: "&#128200;", title: "Tally and Excel", desc: "TallyPrime, GST Entries, XLOOKUP, Pivot Tables", prompt: "Explain how to pass a GST Purchase Entry with ITC in TallyPrime and reconcile it in Excel using XLOOKUP." }
-        ],
-        inputPlaceholder: "Ask AS AI anything — quick replies, deep analysis, AI images, PDFs...",
-        imageInputPlaceholder: "Describe the image you want AS AI to generate...",
-        imageModeText: "Image Generator Mode ON — Describe any image to create",
-        disclaimer: "AS AI • Adaptive Speed Engine, AI Image Generator, 1-Click PDF Creator & Live Search.",
-        attachTitle: "Attach Image, PDF, Word (.docx), Excel (.xlsx), or Text",
-        imgModeTitle: "Generate AI Image",
-        micTitle: "Voice Input",
-        sendTitle: "Send",
-        webRefs: "Web Refs:",
-        copy: "Copy",
-        copied: "Copied",
-        pdfBtn: "PDF",
-        makingPdf: "Making PDF...",
-        pdfReadyTitle: "Your PDF document is ready",
-        pdfReadyBtn: "Download PDF",
-        downloadImg: "Download Image",
-        listen: "Listen",
-        stop: "Stop",
-        retry: "Retry",
-        google: "Google",
-        deleteTitle: "Delete",
-        thinking: "AS AI is thinking...",
-        quickThinking: "Quick reply...",
-        deepThinking: "Deep analysis in progress...",
-        generatingImgFast: "Creating fast image...",
-        generatingImgHD: "Analyzing prompt & rendering HD image...",
-        searching: "Searching live web info...",
-        analyzingImg: "Analyzing image...",
-        backupEngine: "Switching to backup engine...",
-        readingFile: "Reading file...",
-        scanningImg: (p) => `Scanning image text (${p}%)...`,
-        scanningPdf: (p) => `Scanned PDF detected — OCR (${p}%)...`,
-        imgReadyText: "Image + text extracted — ready",
-        imgReadyVisual: "Image ready",
-        pdfReading: "Reading PDF...",
-        pdfPagesReady: (n) => `${n} pages ready`,
-        wordReady: "Word document ready",
-        excelReady: (n) => `Excel (${n} sheets) ready`,
-        fileError: "Could not read this file. Please try another file.",
-        micUnsupported: "Voice input is supported in Chrome and Edge browsers.",
-        noExportChat: "No active chat to export.",
-        defaultFilePrompt: "Analyze this attached file in detail and explain the key points.",
-        busyMsg: "Cloud AI servers or your internet connection are temporarily busy. Please check your connection and click Retry."
-      },
-      hi: {
-        brandSub: "AI असिस्टेंट",
-        newChat: "नई चैट",
-        newShort: "+ नया",
-        searchPlaceholder: "चैट खोजें...",
-        recent: "हाल की चैट",
-        exportPDF: "चैट एक्सपोर्ट (.pdf)",
-        exportChat: "चैट एक्सपोर्ट (.md)",
-        clearAll: "सारी हिस्ट्री हटाएँ",
-        confirmClear: "क्या आप पूरी चैट हिस्ट्री डिलीट करना चाहते हैं?",
-        topBadge: "AS AI • एडैप्टिव टर्बो",
-        light: "लाइट",
-        dark: "डार्क",
-        welcomeTitle: "AS AI — हर विषय का मास्टर",
-        welcomeSub: "छोटे सवालों का तुरंत जवाब, लंबे प्रॉम्प्ट का गहन विश्लेषण, AI इमेज और PDF।",
-        cards: [
-          { icon: "&#128202;", title: "कॉमर्स, टैक्स और कानून", desc: "अकाउंटिंग, GST, इनकम टैक्स, ऑडिट", prompt: "GST में इनपुट टैक्स क्रेडिट (ITC) क्लेम करने की मुख्य शर्तें सरल उदाहरण के साथ समझाएँ।" },
-          { icon: "&#128300;", title: "विज्ञान और सामान्य ज्ञान", desc: "भौतिकी, जीवविज्ञान, गणित, इतिहास", prompt: "ब्लैक होल और क्वांटम फिजिक्स को बिल्कुल आसान भाषा में उदाहरण के साथ समझाएँ।" },
-          { icon: "&#128187;", title: "कोडिंग और प्रोडक्टिविटी", desc: "HTML, Python, डेटा एनालिसिस", prompt: "HTML, CSS और JavaScript से एक रिस्पॉन्सिव वेब ऐप कैसे बनाएँ?" },
-          { icon: "&#128640;", title: "रणनीति और प्लानिंग", desc: "बिज़नेस, करियर, स्टडी प्लान", prompt: "कम निवेश में शुरू होने वाले 5 बेहतरीन बिज़नेस आइडिया बताएँ।" },
-          { icon: "&#128196;", title: "डॉक्यूमेंट, PDF और इमेज रीडर", desc: "PDF, नोट्स, बिल और इमेज पढ़ें या बनाएँ", prompt: "GST इनपुट टैक्स क्रेडिट (Section 16) पर PDF डाउनलोड के लिए स्ट्रक्चर्ड स्टडी नोट्स बनाएँ।" },
-          { icon: "&#128200;", title: "टैली और एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime में GST परचेज़ एंट्री (ITC के साथ) कैसे पास करें और Excel में XLOOKUP से मिलान कैसे करें?" }
-        ],
-        inputPlaceholder: "AS AI से कुछ भी पूछें — तेज़ जवाब, गहन विश्लेषण, इमेज या PDF...",
-        imageInputPlaceholder: "कैसी इमेज बनानी है, यहाँ लिखें...",
-        imageModeText: "इमेज जनरेटर मोड ON — अपनी इमेज का विवरण लिखें",
-        disclaimer: "AS AI • एडैप्टिव स्पीड इंजन, AI इमेज जनरेटर, 1-क्लिक PDF क्रिएटर और लाइव सर्च।",
-        attachTitle: "इमेज, PDF, Word, Excel या टेक्स्ट जोड़ें",
-        imgModeTitle: "AI इमेज बनाएँ",
-        micTitle: "वॉइस इनपुट",
-        sendTitle: "भेजें",
-        webRefs: "वेब संदर्भ:",
-        copy: "कॉपी",
-        copied: "कॉपी हुआ",
-        pdfBtn: "PDF",
-        makingPdf: "PDF बन रही है...",
-        pdfReadyTitle: "आपकी PDF तैयार है",
-        pdfReadyBtn: "PDF डाउनलोड करें",
-        downloadImg: "इमेज डाउनलोड करें",
-        listen: "सुनें",
-        stop: "रोकें",
-        retry: "फिर से प्रयास",
-        google: "गूगल",
-        deleteTitle: "हटाएँ",
-        thinking: "AS AI सोच रहा है...",
-        quickThinking: "त्वरित उत्तर...",
-        deepThinking: "गहन विश्लेषण चल रहा है...",
-        generatingImgFast: "तेज़ इमेज बन रही है...",
-        generatingImgHD: "प्रॉम्प्ट विश्लेषण और HD इमेज बन रही है...",
-        searching: "लाइव वेब सर्च चल रहा है...",
-        analyzingImg: "इमेज का विश्लेषण हो रहा है...",
-        backupEngine: "बैकअप इंजन से जुड़ रहा है...",
-        readingFile: "फ़ाइल पढ़ी जा रही है...",
-        scanningImg: (p) => `इमेज से टेक्स्ट पढ़ा जा रहा है (${p}%)...`,
-        scanningPdf: (p) => `स्कैन PDF मिली — OCR चल रहा है (${p}%)...`,
-        imgReadyText: "इमेज + टेक्स्ट तैयार",
-        imgReadyVisual: "इमेज तैयार",
-        pdfReading: "PDF पढ़ा जा रहा है...",
-        pdfPagesReady: (n) => `${n} पेज तैयार`,
-        wordReady: "Word डॉक्यूमेंट तैयार",
-        excelReady: (n) => `Excel (${n} शीट) तैयार`,
-        fileError: "यह फ़ाइल पढ़ी नहीं जा सकी। कृपया दूसरी फ़ाइल आज़माएँ।",
-        micUnsupported: "वॉइस इनपुट Chrome और Edge ब्राउज़र में काम करता है।",
-        noExportChat: "एक्सपोर्ट करने के लिए कोई सक्रिय चैट नहीं है।",
-        defaultFilePrompt: "इस संलग्न फ़ाइल का विस्तार से विश्लेषण करें और मुख्य बिंदु समझाएँ।",
-        busyMsg: "इंटरनेट या क्लाउड AI सर्वर अस्थायी रूप से व्यस्त है। कृपया कनेक्शन जाँचें और फिर से प्रयास करें।"
-      },
-      bn: {
-        brandSub: "AI অ্যাসিস্ট্যান্ট",
-        newChat: "নতুন চ্যাট",
-        newShort: "+ নতুন",
-        searchPlaceholder: "চ্যাট খুঁজুন...",
-        recent: "সাম্প্রতিক চ্যাট",
-        exportPDF: "চ্যাট এক্সপোর্ট (.pdf)",
-        exportChat: "চ্যাট এক্সপোর্ট (.md)",
-        clearAll: "সব হিস্ট্রি মুছুন",
-        confirmClear: "সব চ্যাট হিস্ট্রি মুছে ফেলতে চান?",
-        topBadge: "AS AI • অ্যাডাপ্টিভ টার্বো",
-        light: "লাইট",
-        dark: "ডার্ক",
-        welcomeTitle: "AS AI — সব বিষয়ের সহকারী",
-        welcomeSub: "ছোট প্রশ্নের দ্রুত উত্তর, বড় প্রম্পটের গভীর বিশ্লেষণ, AI ছবি ও PDF।",
-        cards: [
-          { icon: "&#128202;", title: "অর্থনীতি, ট্যাক্স ও আইন", desc: "অ্যাকাউন্টিং, GST, আয়কর, অডিট", prompt: "GST-তে ইনপুট ট্যাক্স ক্রেডিট (ITC) পাওয়ার প্রধান শর্তগুলো সহজ উদাহরণসহ বোঝান।" },
-          { icon: "&#128300;", title: "বিজ্ঞান ও সাধারণ জ্ঞান", desc: "পদার্থবিদ্যা, জীববিদ্যা, গণিত, ইতিহাস", prompt: "ব্ল্যাক হোল এবং কোয়ান্টাম ফিজিক্স সহজ ভাষায় উদাহরণসহ বোঝান।" },
-          { icon: "&#128187;", title: "কোডিং ও প্রোডাক্টিভিটি", desc: "HTML, Python, ডেটা বিশ্লেষণ", prompt: "HTML, CSS এবং JavaScript দিয়ে কীভাবে একটি রেসপন্সিভ ওয়েব অ্যাপ বানাবো?" },
-          { icon: "&#128640;", title: "ব্যবসা ও পরিকল্পনা", desc: "ক্যারিয়ার, আইডিয়া, স্টাডি প্ল্যান", prompt: "কম বিনিয়োগে শুরু করা যায় এমন ৫টি ভালো ব্যবসার ধারণা দিন।" },
-          { icon: "&#128196;", title: "ডকুমেন্ট, PDF ও ইমেজ রিডার", desc: "PDF ও ছবি পড়ুন বা তৈরি করুন", prompt: "GST ইনপুট ট্যাক্স ক্রেডিট (Section 16) নিয়ে PDF ডাউনলোডের জন্য নোটস তৈরি করুন।" },
-          { icon: "&#128200;", title: "ট্যালি ও এক্সেল", desc: "TallyPrime, GST এন্ট্রি, XLOOKUP, পিভট টেবিল", prompt: "TallyPrime-এ GST পারচেজ এন্ট্রি কীভাবে করবেন এবং Excel-এ XLOOKUP দিয়ে কীভাবে মেলাবেন?" }
-        ],
-        inputPlaceholder: "AS AI-কে প্রশ্ন করুন — দ্রুত উত্তর, গভীর বিশ্লেষণ, ছবি বা PDF...",
-        imageInputPlaceholder: "কী ধরনের ছবি তৈরি করতে চান লিখুন...",
-        imageModeText: "ইমেজ জেনারেটর মোড ON — ছবির বিবরণ লিখুন",
-        disclaimer: "AS AI • অ্যাডাপ্টিভ স্পিড ইঞ্জিন, AI ছবি জেনারেটর ও ১-ক্লিক PDF।",
-        attachTitle: "ছবি, PDF, Word, Excel বা টেক্সট যুক্ত করুন",
-        imgModeTitle: "AI ছবি তৈরি করুন",
-        micTitle: "ভয়েস ইনপুট",
-        sendTitle: "পাঠান",
-        webRefs: "ওয়েব সূত্র:",
-        copy: "কপি",
-        copied: "কপি হয়েছে",
-        pdfBtn: "PDF",
-        makingPdf: "PDF তৈরি হচ্ছে...",
-        pdfReadyTitle: "আপনার PDF প্রস্তুত",
-        pdfReadyBtn: "PDF ডাউনলোড করুন",
-        downloadImg: "ছবি ডাউনলোড করুন",
-        listen: "শুনুন",
-        stop: "থামান",
-        retry: "আবার চেষ্টা",
-        google: "গুগল",
-        deleteTitle: "মুছুন",
-        thinking: "AS AI ভাবছে...",
-        quickThinking: "দ্রুত উত্তর...",
-        deepThinking: "গভীর বিশ্লেষণ চলছে...",
-        generatingImgFast: "দ্রুত ছবি তৈরি হচ্ছে...",
-        generatingImgHD: "প্রম্পট বিশ্লেষণ ও HD ছবি তৈরি হচ্ছে...",
-        searching: "লাইভ ওয়েব অনুসন্ধান চলছে...",
-        analyzingImg: "ছবি বিশ্লেষণ হচ্ছে...",
-        backupEngine: "ব্যাকআপ ইঞ্জিনে সংযোগ হচ্ছে...",
-        readingFile: "ফাইল পড়া হচ্ছে...",
-        scanningImg: (p) => `ছবি থেকে টেক্সট পড়া হচ্ছে (${p}%)...`,
-        scanningPdf: (p) => `স্ক্যান করা PDF — OCR চলছে (${p}%)...`,
-        imgReadyText: "ছবি + টেক্সট প্রস্তুত",
-        imgReadyVisual: "ছবি প্রস্তুত",
-        pdfReading: "PDF পড়া হচ্ছে...",
-        pdfPagesReady: (n) => `${n} পৃষ্ঠা প্রস্তুত`,
-        wordReady: "Word ডকুমেন্ট প্রস্তুত",
-        excelReady: (n) => `Excel (${n} শিট) প্রস্তুত`,
-        fileError: "ফাইলটি পড়া যায়নি। অন্য ফাইল চেষ্টা করুন।",
-        micUnsupported: "ভয়েস ইনপুট Chrome এবং Edge ব্রাউজারে কাজ করে।",
-        noExportChat: "এক্সপোর্ট করার জন্য কোনো সক্রিয় চ্যাট নেই।",
-        defaultFilePrompt: "সংযুক্ত ফাইলটি বিস্তারিত বিশ্লেষণ করে মূল বিষয়গুলো বোঝান।",
-        busyMsg: "ইন্টারনেট বা ক্লাউড AI সার্ভার সাময়িকভাবে ব্যস্ত। সংযোগ যাচাই করে আবার চেষ্টা করুন।"
-      },
-      mr: {
-        brandSub: "AI असिस्टंट",
-        newChat: "नवीन चॅट",
-        newShort: "+ नवीन",
-        searchPlaceholder: "चॅट शोधा...",
-        recent: "अलीकडील चॅट",
-        exportPDF: "चॅट एक्सपोर्ट (.pdf)",
-        exportChat: "चॅट एक्सपोर्ट (.md)",
-        clearAll: "सर्व हिस्ट्री मिटवा",
-        confirmClear: "सर्व चॅट हिस्ट्री हटवायची का?",
-        topBadge: "AS AI • एडॅप्टिव्ह टर्बो",
-        light: "लाईट",
-        dark: "डार्क",
-        welcomeTitle: "AS AI — सर्व विषयांचा सहाय्यक",
-        welcomeSub: "लहान प्रश्नांची झटपट उत्तरे, मोठ्या प्रॉम्प्टचे सखोल विश्लेषण, AI इमेज व PDF.",
-        cards: [
-          { icon: "&#128202;", title: "वित्त, कर आणि कायदा", desc: "अकाउंटिंग, GST, आयकर, ऑडिट", prompt: "GST मध्ये इनपुट टॅक्स क्रेडिट (ITC) मिळवण्याच्या मुख्य अटी सोप्या उदाहरणासह सांगा." },
-          { icon: "&#128300;", title: "विज्ञान आणि ज्ञान", desc: "भौतिकशास्त्र, जीवशास्त्र, गणित", prompt: "ब्लॅक होल आणि क्वांटम फिजिक्स सोप्या भाषेत समजावून सांगा." },
-          { icon: "&#128187;", title: "कोडिंग आणि टेक", desc: "HTML, Python, डेटा विश्लेषण", prompt: "HTML, CSS आणि JavaScript वापरून वेब अॅप कसे बनवायचे?" },
-          { icon: "&#128640;", title: "व्यवसाय आणि नियोजन", desc: "करिअर, कल्पना, रणनीती", prompt: "कमी गुंतवणुकीत सुरू करता येतील अशा ५ व्यवसायांच्या कल्पना सुचवा." },
-          { icon: "&#128196;", title: "डॉक्युमेंट, PDF आणि इमेज रीडर", desc: "PDF, नोट्स, बिल आणि फोटो वाचा किंवा बनवा", prompt: "GST इनपुट टॅक्स क्रेडिट (Section 16) वर PDF साठी स्टडी नोट्स तयार करा." },
-          { icon: "&#128200;", title: "टॅली आणि एक्सेल", desc: "TallyPrime, GST एंट्री, XLOOKUP, पिवट टेबल", prompt: "TallyPrime मध्ये GST खरेदीची नोंद कशी करायची आणि Excel मध्ये XLOOKUP कसा वापरायचा?" }
-        ],
-        inputPlaceholder: "AS AI ला काहीही विचारा — इमेज, PDF किंवा फाईल...",
-        imageInputPlaceholder: "कशी इमेज बनवायची आहे ते लिहा...",
-        imageModeText: "इमेज जनरेटर मोड ON — इमेजचे वर्णन लिहा",
-        disclaimer: "AS AI • एडॅप्टिव्ह स्पीड इंजिन, AI इमेज जनरेटर आणि 1-क्लिक PDF.",
-        attachTitle: "इमेज, PDF, Word, Excel किंवा टेक्स्ट जोडा",
-        imgModeTitle: "AI इमेज बनवा",
-        micTitle: "व्हॉइस इनपुट",
-        sendTitle: "पाठवा",
-        webRefs: "वेब संदर्भ:",
-        copy: "कॉपी",
-        copied: "कॉपी झाले",
-        pdfBtn: "PDF",
-        makingPdf: "PDF बनत आहे...",
-        pdfReadyTitle: "तुमची PDF तयार आहे",
-        pdfReadyBtn: "PDF डाउनलोड करा",
-        downloadImg: "इमेज डाउनलोड करा",
-        listen: "ऐका",
-        stop: "थांबा",
-        retry: "पुन्हा प्रयत्न",
-        google: "गूगल",
-        deleteTitle: "हटवा",
-        thinking: "AS AI विचार करत आहे...",
-        quickThinking: "झटपट उत्तर...",
-        deepThinking: "सखोल विश्लेषण सुरू आहे...",
-        generatingImgFast: "वेगवान इमेज तयार होत आहे...",
-        generatingImgHD: "प्रॉम्प्ट विश्लेषण आणि HD इमेज तयार होत आहे...",
-        searching: "लाईव्ह वेब शोध सुरू आहे...",
-        analyzingImg: "इमेजचे विश्लेषण होत आहे...",
-        backupEngine: "बॅकअप इंजिनशी जोडत आहे...",
-        readingFile: "फाईल वाचत आहे...",
-        scanningImg: (p) => `इमेजमधील मजकूर वाचत आहे (${p}%)...`,
-        scanningPdf: (p) => `स्कॅन PDF — OCR सुरू आहे (${p}%)...`,
-        imgReadyText: "इमेज + मजकूर तयार",
-        imgReadyVisual: "इमेज तयार",
-        pdfReading: "PDF वाचत आहे...",
-        pdfPagesReady: (n) => `${n} पाने तयार`,
-        wordReady: "Word डॉक्युमेंट तयार",
-        excelReady: (n) => `Excel (${n} शीट्स) तयार`,
-        fileError: "ही फाईल वाचता आली नाही.",
-        micUnsupported: "व्हॉइस इनपुट Chrome / Edge मध्ये चालते.",
-        noExportChat: "एक्सपोर्ट करण्यासाठी कोणतेही चॅट नाही.",
-        defaultFilePrompt: "या जोडलेल्या फाईलचे सविस्तर विश्लेषण करून मुख्य मुद्दे सांगा.",
-        busyMsg: "इंटरनेट किंवा सर्व्हर तात्पुरते व्यस्त आहेत. पुन्हा प्रयत्न करा."
-      },
-      es: {
-        brandSub: "Asistente IA",
-        newChat: "Nuevo chat",
-        newShort: "+ Nuevo",
-        searchPlaceholder: "Buscar chats...",
-        recent: "Recientes",
-        exportPDF: "Exportar chat (.pdf)",
-        exportChat: "Exportar chat (.md)",
-        clearAll: "Borrar historial",
-        confirmClear: "¿Eliminar todo el historial de chats?",
-        topBadge: "AS AI • Turbo Adaptativo",
-        light: "Claro",
-        dark: "Oscuro",
-        welcomeTitle: "AS AI — Asistente Universal",
-        welcomeSub: "Respuestas rápidas para dudas simples, análisis profundo para prompts largos, imágenes IA y PDFs.",
-        cards: [
-          { icon: "&#128202;", title: "Finanzas y Leyes", desc: "Contabilidad, impuestos, economía", prompt: "Explica los principios básicos de la contabilidad financiera con un ejemplo sencillo." },
-          { icon: "&#128300;", title: "Ciencia y Conocimiento", desc: "Física, biología, matemáticas", prompt: "Explica los agujeros negros y la física cuántica de forma sencilla." },
-          { icon: "&#128187;", title: "Código y Productividad", desc: "HTML, Python, análisis de datos", prompt: "Explica cómo crear una aplicación web responsiva con HTML, CSS y JavaScript." },
-          { icon: "&#128640;", title: "Estrategia y Planificación", desc: "Negocios, carrera, estudio", prompt: "Sugiere 5 ideas de negocio prácticas con baja inversión." },
-          { icon: "&#128196;", title: "Lector y Creador de PDF", desc: "Lee o genera PDFs, Word, Excel e imágenes", prompt: "Crea apuntes estructurados de contabilidad listos para descargar en PDF." },
-          { icon: "&#128200;", title: "Tally y Excel", desc: "TallyPrime, asientos, XLOOKUP, tablas dinámicas", prompt: "Compara BUSCARX (XLOOKUP) y tablas dinámicas en Excel para conciliación contable." }
-        ],
-        inputPlaceholder: "Pregunta a AS AI, genera imágenes, PDFs o sube un archivo...",
-        imageInputPlaceholder: "Describe la imagen que quieres generar...",
-        imageModeText: "Modo Generador de Imágenes ON — Describe tu imagen",
-        disclaimer: "AS AI • Motor Adaptativo, Generador de Imágenes IA y Creador de PDF 1-Clic.",
-        attachTitle: "Adjuntar imagen, PDF, Word, Excel o texto",
-        imgModeTitle: "Generar Imagen IA",
-        micTitle: "Entrada de voz",
-        sendTitle: "Enviar",
-        webRefs: "Referencias:",
-        copy: "Copiar",
-        copied: "Copiado",
-        pdfBtn: "PDF",
-        makingPdf: "Creando PDF...",
-        pdfReadyTitle: "Tu documento PDF está listo",
-        pdfReadyBtn: "Descargar PDF",
-        downloadImg: "Descargar Imagen",
-        listen: "Escuchar",
-        stop: "Detener",
-        retry: "Reintentar",
-        google: "Google",
-        deleteTitle: "Eliminar",
-        thinking: "AS AI está pensando...",
-        quickThinking: "Respuesta rápida...",
-        deepThinking: "Análisis profundo en curso...",
-        generatingImgFast: "Creando imagen rápida...",
-        generatingImgHD: "Analizando prompt y renderizando imagen HD...",
-        searching: "Buscando en la web...",
-        analyzingImg: "Analizando imagen...",
-        backupEngine: "Conectando al motor de respaldo...",
-        readingFile: "Leyendo archivo...",
-        scanningImg: (p) => `Escaneando texto de imagen (${p}%)...`,
-        scanningPdf: (p) => `PDF escaneado — OCR (${p}%)...`,
-        imgReadyText: "Imagen + texto listos",
-        imgReadyVisual: "Imagen lista",
-        pdfReading: "Leyendo PDF...",
-        pdfPagesReady: (n) => `${n} páginas listas`,
-        wordReady: "Documento Word listo",
-        excelReady: (n) => `Excel (${n} hojas) listo`,
-        fileError: "No se pudo leer este archivo.",
-        micUnsupported: "La entrada de voz es compatible con Chrome y Edge.",
-        noExportChat: "No hay ningún chat activo para exportar.",
-        defaultFilePrompt: "Analiza este archivo adjunto en detalle y explica los puntos clave.",
-        busyMsg: "Conexión o servidores temporalmente ocupados. Verifica tu internet e intenta de nuevo."
-      },
-      fr: {
-        brandSub: "Assistant IA",
-        newChat: "Nouveau chat",
-        newShort: "+ Nouveau",
-        searchPlaceholder: "Rechercher...",
-        recent: "Récents",
-        exportPDF: "Exporter (.pdf)",
-        exportChat: "Exporter (.md)",
-        clearAll: "Effacer tout",
-        confirmClear: "Supprimer tout l'historique ?",
-        topBadge: "AS AI • Turbo Adaptatif",
-        light: "Clair",
-        dark: "Sombre",
-        welcomeTitle: "AS AI — Assistant Universel",
-        welcomeSub: "Réponses instantanées, analyse approfondie pour longs prompts, images IA et PDF.",
-        cards: [
-          { icon: "&#128202;", title: "Finance & Droit", desc: "Comptabilité, fiscalité, économie", prompt: "Explique les bases de la comptabilité financière avec un exemple simple." },
-          { icon: "&#128300;", title: "Sciences & Savoir", desc: "Physique, biologie, maths", prompt: "Explique les trous noirs et la physique quantique simplement." },
-          { icon: "&#128187;", title: "Code & Productivité", desc: "HTML, Python, analyse de données", prompt: "Explique comment créer une application web moderne avec HTML, CSS et JavaScript." },
-          { icon: "&#128640;", title: "Stratégie & Planning", desc: "Entreprise, carrière, projets", prompt: "Propose 5 idées d'entreprise pratiques à faible investissement." },
-          { icon: "&#128196;", title: "Lecteur & Créateur PDF", desc: "Lisez ou créez des PDF, Word, Excel et images", prompt: "Crée des notes structurées prêtes à être téléchargées en PDF." },
-          { icon: "&#128200;", title: "Tally et Excel", desc: "TallyPrime, comptabilité, XLOOKUP, tableaux croisés", prompt: "Compare RECHERCHEX (XLOOKUP) et les tableaux croisés dynamiques dans Excel." }
-        ],
-        inputPlaceholder: "Demandez à AS AI, générez une image, un PDF ou importez un fichier...",
-        imageInputPlaceholder: "Décrivez l'image à générer...",
-        imageModeText: "Mode Générateur d'Images ON — Décrivez votre image",
-        disclaimer: "AS AI • Moteur Adaptatif, Générateur d'Images IA et Créateur PDF 1-Clic.",
-        attachTitle: "Joindre image, PDF, Word, Excel ou texte",
-        imgModeTitle: "Générer une image IA",
-        micTitle: "Entrée vocale",
-        sendTitle: "Envoyer",
-        webRefs: "Sources :",
-        copy: "Copier",
-        copied: "Copié",
-        pdfBtn: "PDF",
-        makingPdf: "Création du PDF...",
-        pdfReadyTitle: "Votre document PDF est prêt",
-        pdfReadyBtn: "Télécharger PDF",
-        downloadImg: "Télécharger l'image",
-        listen: "Écouter",
-        stop: "Arrêter",
-        retry: "Réessayer",
-        google: "Google",
-        deleteTitle: "Supprimer",
-        thinking: "AS AI réfléchit...",
-        quickThinking: "Réponse rapide...",
-        deepThinking: "Analyse approfondie en cours...",
-        generatingImgFast: "Création d'image rapide...",
-        generatingImgHD: "Analyse du prompt et rendu HD...",
-        searching: "Recherche sur le web...",
-        analyzingImg: "Analyse de l'image...",
-        backupEngine: "Connexion au moteur de secours...",
-        readingFile: "Lecture du fichier...",
-        scanningImg: (p) => `Analyse OCR de l'image (${p}%)...`,
-        scanningPdf: (p) => `PDF scanné — OCR (${p}%)...`,
-        imgReadyText: "Image + texte prêts",
-        imgReadyVisual: "Image prête",
-        pdfReading: "Lecture du PDF...",
-        pdfPagesReady: (n) => `${n} pages prêtes`,
-        wordReady: "Document Word prêt",
-        excelReady: (n) => `Excel (${n} feuilles) prêt`,
-        fileError: "Impossible de lire ce fichier.",
-        micUnsupported: "La saisie vocale fonctionne sur Chrome et Edge.",
-        noExportChat: "Aucun chat actif à exporter.",
-        defaultFilePrompt: "Analyse ce fichier joint en détail et explique les points essentiels.",
-        busyMsg: "Serveurs ou connexion temporairement indisponibles. Cliquez sur Réessayer."
-      },
-      ar: {
-        brandSub: "مساعد ذكي",
-        newChat: "محادثة جديدة",
-        newShort: "+ جديد",
-        searchPlaceholder: "ابحث في المحادثات...",
-        recent: "المحادثات الأخيرة",
-        exportPDF: "تصدير المحادثة (.pdf)",
-        exportChat: "تصدير المحادثة (.md)",
-        clearAll: "مسح السجل",
-        confirmClear: "هل تريد حذف جميع المحادثات؟",
-        topBadge: "AS AI • تيربو ذكي",
-        light: "فاتح",
-        dark: "داكن",
-        welcomeTitle: "AS AI — المساعد الشامل",
-        welcomeSub: "ردود سريعة للأسئلة البسيطة، تحليل معمق للنصوص الطويلة، صور وملفات PDF.",
-        cards: [
-          { icon: "&#128202;", title: "المالية والقانون", desc: "المحاسبة، الضرائب، الاقتصاد", prompt: "اشرح مبادئ المحاسبة الأساسية مع مثال بسيط." },
-          { icon: "&#128300;", title: "العلوم والمعرفة", desc: "الفيزياء، الأحياء، الرياضيات", prompt: "اشرح الثقوب السوداء وفيزياء الكم بأسلوب مبسط." },
-          { icon: "&#128187;", title: "البرمجة والإنتاجية", desc: "HTML، Python، تحليل البيانات", prompt: "كيف أبني تطبيق ويب متجاوب باستخدام HTML وCSS وJavaScript؟" },
-          { icon: "&#128640;", title: "الاستراتيجية والتخطيط", desc: "الأعمال، المسار المهني، خطط الدراسة", prompt: "اقترح 5 أفكار مشاريع عملية برأس مال منخفض." },
-          { icon: "&#128196;", title: "قارئ ومنشئ PDF والصور", desc: "قراءة أو إنشاء ملفات PDF وصور", prompt: "أنشئ ملخصًا منظمًا لمبادئ المحاسبة جاهزًا للتحميل كملف PDF." },
-          { icon: "&#128200;", title: "تالي وإكسل", desc: "TallyPrime، القيود المحاسبية، XLOOKUP", prompt: "قارن بين XLOOKUP وVLOOKUP في Excel مع أمثلة عملية." }
-        ],
-        inputPlaceholder: "اسأل AS AI أو أنشئ صورًا وملفات PDF...",
-        imageInputPlaceholder: "صف الصورة التي تريد إنشاءها...",
-        imageModeText: "وضع إنشاء الصور مفعّل — صف الصورة المطلوبة",
-        disclaimer: "AS AI • محرك سرعة ذكي، منشئ صور بالذكاء الاصطناعي وPDF بضغطة زر.",
-        attachTitle: "إرفاق صورة أو PDF أو Word أو Excel",
-        imgModeTitle: "إنشاء صورة بالذكاء الاصطناعي",
-        micTitle: "الإدخال الصوتي",
-        sendTitle: "إرسال",
-        webRefs: "مصادر الويب:",
-        copy: "نسخ",
-        copied: "تم النسخ",
-        pdfBtn: "PDF",
-        makingPdf: "جارٍ إنشاء PDF...",
-        pdfReadyTitle: "ملف PDF جاهز للتحميل",
-        pdfReadyBtn: "تحميل PDF",
-        downloadImg: "تحميل الصورة",
-        listen: "استماع",
-        stop: "إيقاف",
-        retry: "إعادة المحاولة",
-        google: "جوجل",
-        deleteTitle: "حذف",
-        thinking: "AS AI يفكر...",
-        quickThinking: "رد سريع...",
-        deepThinking: "جارٍ التحليل العميق...",
-        generatingImgFast: "إنشاء صورة سريعة...",
-        generatingImgHD: "تحليل الوصف وإنشاء صورة عالية الدقة...",
-        searching: "جارٍ البحث على الويب...",
-        analyzingImg: "جارٍ تحليل الصورة...",
-        backupEngine: "جارٍ الاتصال بالمحرك الاحتياطي...",
-        readingFile: "جارٍ قراءة الملف...",
-        scanningImg: (p) => `قراءة نص الصورة (${p}%)...`,
-        scanningPdf: (p) => `ملف PDF ممسوح — OCR (${p}%)...`,
-        imgReadyText: "الصورة + النص جاهزان",
-        imgReadyVisual: "الصورة جاهزة",
-        pdfReading: "جارٍ قراءة PDF...",
-        pdfPagesReady: (n) => `${n} صفحة جاهزة`,
-        wordReady: "ملف Word جاهز",
-        excelReady: (n) => `Excel (${n} أوراق) جاهز`,
-        fileError: "تعذرت قراءة هذا الملف.",
-        micUnsupported: "الإدخال الصوتي مدعوم في Chrome و Edge.",
-        noExportChat: "لا توجد محادثة نشطة للتصدير.",
-        defaultFilePrompt: "حلّل هذا الملف المرفق بالتفصيل واشرح النقاط الرئيسية.",
-        busyMsg: "الاتصال أو الخوادم مشغولة مؤقتًا. يرجى إعادة المحاولة."
-      },
-      ur: {
-        brandSub: "AI اسسٹنٹ",
-        newChat: "نئی چیٹ",
-        newShort: "+ نیا",
-        searchPlaceholder: "چیٹس تلاش کریں...",
-        recent: "حالیہ چیٹس",
-        exportPDF: "چیٹ ایکسپورٹ (.pdf)",
-        exportChat: "چیٹ ایکسپورٹ (.md)",
-        clearAll: "ساری ہسٹری صاف کریں",
-        confirmClear: "کیا آپ پوری چیٹ ہسٹری حذف کرنا چاہتے ہیں؟",
-        topBadge: "AS AI • ایڈاپٹو ٹربو",
-        light: "لائٹ",
-        dark: "ڈارک",
-        welcomeTitle: "AS AI — ہر موضوع کا ماہر",
-        welcomeSub: "سادہ سوالوں کا فوری جواب، لمبے پرامپٹ کا گہرا تجزیہ، AI تصاویر اور PDF۔",
-        cards: [
-          { icon: "&#128202;", title: "فنانس، ٹیکس اور قانون", desc: "اکاؤنٹنگ، ٹیکس، آڈٹ، معاشیات", prompt: "اکاؤنٹنگ کے بنیادی اصول سادہ مثال کے ساتھ سمجھائیں۔" },
-          { icon: "&#128300;", title: "سائنس اور علم", desc: "فزکس، بائیولوجی، ریاضی", prompt: "بلیک ہول اور کوانٹم فزکس کو آسان الفاظ میں سمجھائیں۔" },
-          { icon: "&#128187;", title: "کوڈنگ اور پروڈکٹیوٹی", desc: "HTML، Python، ڈیٹا انالیسس", prompt: "HTML، CSS اور JavaScript سے ویب ایپ کیسے بنائیں؟" },
-          { icon: "&#128640;", title: "حکمت عملی اور منصوبہ بندی", desc: "کاروبار، کیریئر، اسٹڈی پلان", prompt: "کم سرمایہ کاری سے شروع ہونے والے 5 کاروباری آئیڈیاز بتائیں۔" },
-          { icon: "&#128196;", title: "ڈاکس، PDF اور امیج ریڈر", desc: "PDF اور تصاویر پڑھیں یا بنائیں", prompt: "اکاؤنٹنگ کے بنیادی اصولوں پر PDF کے لیے منظم نوٹس تیار کریں۔" },
-          { icon: "&#128200;", title: "ٹیلی اور ایکسل", desc: "TallyPrime، انٹریز، XLOOKUP", prompt: "Excel میں XLOOKUP اور VLOOKUP کا فرق مثال کے ساتھ بتائیں۔" }
-        ],
-        inputPlaceholder: "AS AI سے پوچھیں — فوری جواب، گہرا تجزیہ، تصویر یا PDF...",
-        imageInputPlaceholder: "کیسی تصویر بنانی ہے یہاں لکھیں...",
-        imageModeText: "امیج جنریٹر موڈ ON — اپنی تصویر کی تفصیل لکھیں",
-        disclaimer: "AS AI • ایڈاپٹو اسپیڈ انجن، AI امیج جنریٹر اور 1-کلک PDF۔",
-        attachTitle: "تصویر، PDF، Word یا Excel منسلک کریں",
-        imgModeTitle: "AI تصویر بنائیں",
-        micTitle: "وائس ان پٹ",
-        sendTitle: "بھیجیں",
-        webRefs: "ویب حوالہ جات:",
-        copy: "کاپی",
-        copied: "کاپی ہوگیا",
-        pdfBtn: "PDF",
-        makingPdf: "PDF بن رہی ہے...",
-        pdfReadyTitle: "آپ کی PDF تیار ہے",
-        pdfReadyBtn: "PDF ڈاؤن لوڈ کریں",
-        downloadImg: "تصویر ڈاؤن لوڈ کریں",
-        listen: "سنیں",
-        stop: "روکیں",
-        retry: "دوبارہ کوشش",
-        google: "گوگل",
-        deleteTitle: "حذف کریں",
-        thinking: "AS AI سوچ رہا ہے...",
-        quickThinking: "فوری جواب...",
-        deepThinking: "گہرا تجزیہ جاری ہے...",
-        generatingImgFast: "تیز تصویر بن رہی ہے...",
-        generatingImgHD: "تفصیلی HD تصویر بن رہی ہے...",
-        searching: "لائیو ویب سرچ جاری ہے...",
-        analyzingImg: "تصویر کا تجزیہ ہو رہا ہے...",
-        backupEngine: "بیک اپ انجن سے رابطہ ہو رہا ہے...",
-        readingFile: "فائل پڑھی جا رہی ہے...",
-        scanningImg: (p) => `تصویر سے متن پڑھا جا رہا ہے (${p}%)...`,
-        scanningPdf: (p) => `اسکین شدہ PDF — OCR (${p}%)...`,
-        imgReadyText: "تصویر + متن تیار",
-        imgReadyVisual: "تصویر تیار",
-        pdfReading: "PDF پڑھا جا رہا ہے...",
-        pdfPagesReady: (n) => `${n} صفحات تیار`,
-        wordReady: "Word ڈاکومنٹ تیار",
-        excelReady: (n) => `Excel (${n} شیٹس) تیار`,
-        fileError: "یہ فائل پڑھی نہیں جا سکی۔",
-        micUnsupported: "وائس ان پٹ Chrome اور Edge میں کام کرتا ہے۔",
-        noExportChat: "ایکسپورٹ کے لیے کوئی چیٹ موجود نہیں۔",
-        defaultFilePrompt: "اس منسلک فائل کا تفصیلی تجزیہ کریں اور اہم نکات سمجھائیں۔",
-        busyMsg: "انٹرنیٹ یا سرور عارضی طور پر مصروف ہے۔ براہ کرم دوبارہ کوشش کریں۔"
-      }
-    };
+    const SUGGESTIONS = [
+      { icon: "&#128202;", text: "Explain GST Input Tax Credit (Section 16) with a simple example", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
+      { icon: "&#128200;", text: "Pass a GST Purchase Entry in TallyPrime & reconcile with XLOOKUP", prompt: "Explain how to pass a GST Purchase Entry with ITC in TallyPrime and reconcile it in Excel using XLOOKUP." },
+      { icon: "&#128196;", text: "Create structured study notes ready to download as a PDF", prompt: "Create structured study notes on GST Input Tax Credit (Section 16) ready to download as a PDF." }
+    ];
 
-    const T = UI_PACKS[SYS_LANG] || UI_PACKS.en;
-
-    // =========================================================
-    // 2. SMART MESSAGE LANGUAGE & SCRIPT DETECTOR
-    // =========================================================
     const HINGLISH_REGEX = /\b(kya|hai|hain|kaise|kaisa|kaisi|kyu|kyun|kyon|bhai|yaar|mujhe|mereko|mera|meri|tum|tumhara|aap|aapka|aapki|karo|karna|karke|karne|samjhao|samjha|samajh|batao|bata|bataiye|nahi|nhi|chahiye|hoga|hogi|honge|raha|rahi|rahe|hoon|aur|lekin|agar|kisi|kuch|bohot|bahut|ekdum|sidha|seedha|jaldi|kaun|kahan|kitna|kitni|wala|wali|wale|duniya|sawal|jawab|pata|lagta|diya|liya|gaya|jaise|waise|bilkul|accha|achha|theek|thik|abhi|aaj|padhna|likhna|banao|banana|bande|samne|pucha|poochha|jhamela|chalo|baat|kaam|tareeka|tarika|matlab|kiska|kiski|unka|unki|iska|iski|uska|uski|hamara|hamari|humko|tumko|bolna|bolo|suno|dekho|sakta|sakti|sakte|mein|hum|tumhe|apna|apni|apne|pehle|baad|fir|phir|bhi|sirf|bas|kyuki|kyunki|maine|kiya|wo|woh|ye|yeh|padh|payega|chahu|jagah|deta|dedo)\b/gi;
     const BANGLISH_REGEX = /\b(kemon|acho|achen|amar|tomar|apnar|koro|korbo|korchi|tumi|apni|ache|nai|bhalo|valo|kothay|keno|bolun|bolo|bujhiye|dao|diben|ki\s+korbo|eta|ota|amake|tomake|kivabe|kibhabe|ekhon|hobe|hoyeche|parbo)\b/gi;
 
@@ -1703,58 +1813,207 @@
       if (!sample) {
         return {
           code: SYS_LANG,
-          wiki: ["hi", "bn", "mr", "es", "fr", "ar"].includes(SYS_LANG) ? SYS_LANG : "en",
           speech: DEVICE_LOCALE,
-          instruction: `Reply in ${DEVICE_LANG_NAME} (${DEVICE_LOCALE}).`,
-          shortRule: `Reply strictly in ${DEVICE_LANG_NAME}.`
+          instruction: `Reply in ${DEVICE_LANG_NAME} (${DEVICE_LOCALE}).`
         };
       }
-
       if (/[\u0900-\u097F]/.test(sample)) {
         const isMarathi = /(आहे|नाही|तुम्ही|माझे|तुमचे|कसे|काय|सांगा|करा)/.test(sample);
-        if (isMarathi) return { code: "mr", wiki: "mr", speech: "mr-IN", instruction: "Marathi in Devanagari script ONLY (मराठी).", shortRule: "Reply strictly in Marathi (Devanagari)." };
-        return { code: "hi", wiki: "hi", speech: "hi-IN", instruction: "Hindi in Devanagari script ONLY (हिंदी).", shortRule: "Reply strictly in Hindi (Devanagari)." };
+        return isMarathi
+          ? { code: "mr", speech: "mr-IN", instruction: "Marathi in Devanagari script ONLY (मराठी)." }
+          : { code: "hi", speech: "hi-IN", instruction: "Hindi in Devanagari script ONLY (हिंदी)." };
       }
-      if (/[\u0980-\u09FF]/.test(sample)) return { code: "bn", wiki: "bn", speech: "bn-IN", instruction: "Bengali in Bengali script ONLY (বাংলা).", shortRule: "Reply strictly in Bengali script." };
-      if (/[\u0B80-\u0BFF]/.test(sample)) return { code: "ta", wiki: "ta", speech: "ta-IN", instruction: "Tamil in Tamil script ONLY (தமிழ்).", shortRule: "Reply strictly in Tamil." };
-      if (/[\u0C00-\u0C7F]/.test(sample)) return { code: "te", wiki: "te", speech: "te-IN", instruction: "Telugu in Telugu script ONLY (తెలుగు).", shortRule: "Reply strictly in Telugu." };
-      if (/[\u0A80-\u0AFF]/.test(sample)) return { code: "gu", wiki: "gu", speech: "gu-IN", instruction: "Gujarati in Gujarati script ONLY (ગુજરાતી).", shortRule: "Reply strictly in Gujarati." };
-      if (/[\u0A00-\u0A7F]/.test(sample)) return { code: "pa", wiki: "pa", speech: "pa-IN", instruction: "Punjabi in Gurmukhi script ONLY (ਪੰਜਾਬੀ).", shortRule: "Reply strictly in Punjabi." };
-      if (/[\u0C80-\u0CFF]/.test(sample)) return { code: "kn", wiki: "kn", speech: "kn-IN", instruction: "Kannada in Kannada script ONLY (ಕನ್ನಡ).", shortRule: "Reply strictly in Kannada." };
-      if (/[\u0D00-\u0D7F]/.test(sample)) return { code: "ml", wiki: "ml", speech: "ml-IN", instruction: "Malayalam in Malayalam script ONLY (മലയാളം).", shortRule: "Reply strictly in Malayalam." };
+      if (/[\u0980-\u09FF]/.test(sample)) return { code: "bn", speech: "bn-IN", instruction: "Bengali in Bengali script ONLY (বাংলা)." };
+      if (/[\u0B80-\u0BFF]/.test(sample)) return { code: "ta", speech: "ta-IN", instruction: "Tamil in Tamil script ONLY (தமிழ்)." };
+      if (/[\u0C00-\u0C7F]/.test(sample)) return { code: "te", speech: "te-IN", instruction: "Telugu in Telugu script ONLY (తెలుగు)." };
+      if (/[\u0A80-\u0AFF]/.test(sample)) return { code: "gu", speech: "gu-IN", instruction: "Gujarati in Gujarati script ONLY (ગુજરાતી)." };
+      if (/[\u0A00-\u0A7F]/.test(sample)) return { code: "pa", speech: "pa-IN", instruction: "Punjabi in Gurmukhi script ONLY (ਪੰਜਾਬੀ)." };
+      if (/[\u0C80-\u0CFF]/.test(sample)) return { code: "kn", speech: "kn-IN", instruction: "Kannada in Kannada script ONLY (ಕನ್ನಡ)." };
+      if (/[\u0D00-\u0D7F]/.test(sample)) return { code: "ml", speech: "ml-IN", instruction: "Malayalam in Malayalam script ONLY (മലയാളം)." };
       if (/[\u0600-\u06FF]/.test(sample)) {
         const isUrdu = /[\u0679\u067E\u0686\u0688\u0691\u0698\u06A9\u06AF\u06BA\u06BE\u06C1\u06CC\u06D2]/.test(sample);
         return isUrdu
-          ? { code: "ur", wiki: "ur", speech: "ur-PK", instruction: "Urdu in Urdu script ONLY (اردو).", shortRule: "Reply strictly in Urdu." }
-          : { code: "ar", wiki: "ar", speech: "ar-SA", instruction: "Arabic in Arabic script ONLY (العربية).", shortRule: "Reply strictly in Arabic." };
+          ? { code: "ur", speech: "ur-PK", instruction: "Urdu in Urdu script ONLY (اردو)." }
+          : { code: "ar", speech: "ar-SA", instruction: "Arabic in Arabic script ONLY (العربية)." };
       }
-      if (/[\u3040-\u30FF]/.test(sample)) return { code: "ja", wiki: "ja", speech: "ja-JP", instruction: "Japanese ONLY (日本語).", shortRule: "Reply strictly in Japanese." };
-      if (/[\uAC00-\uD7AF]/.test(sample)) return { code: "ko", wiki: "ko", speech: "ko-KR", instruction: "Korean ONLY (한국어).", shortRule: "Reply strictly in Korean." };
-      if (/[\u4E00-\u9FFF]/.test(sample)) return { code: "zh", wiki: "zh", speech: "zh-CN", instruction: "Chinese ONLY (中文).", shortRule: "Reply strictly in Chinese." };
-      if (/[\u0400-\u04FF]/.test(sample)) return { code: "ru", wiki: "ru", speech: "ru-RU", instruction: "Russian ONLY (Русский).", shortRule: "Reply strictly in Russian." };
 
       const wordCount = sample.split(/\s+/).filter(Boolean).length;
       const hinglishHits = (sample.match(HINGLISH_REGEX) || []).length;
       const banglishHits = (sample.match(BANGLISH_REGEX) || []).length;
 
       if (banglishHits >= 2 || (wordCount <= 5 && banglishHits >= 1 && banglishHits > hinglishHits)) {
-        return { code: "bn-Latn", wiki: "en", speech: "bn-IN", instruction: "Romanized Bengali (Banglish in Latin letters ONLY).", shortRule: "Reply strictly in Romanized Bengali (Latin letters)." };
+        return { code: "bn-Latn", speech: "bn-IN", instruction: "Romanized Bengali (Banglish in Latin letters ONLY)." };
       }
       if (hinglishHits >= 2 || (wordCount <= 6 && hinglishHits >= 1)) {
-        return { code: "hi-Latn", wiki: "en", speech: "hi-IN", instruction: "Romanized Hindi / Hinglish using Latin alphabet ONLY (never Devanagari, never pure English).", shortRule: "Reply strictly in Romanized Hindi (Hinglish in Latin letters)." };
+        return { code: "hi-Latn", speech: "hi-IN", instruction: "Romanized Hindi / Hinglish using Latin alphabet ONLY (never Devanagari, never pure English)." };
       }
-
       return {
         code: "latin",
-        wiki: "en",
         speech: DEVICE_LOCALE.startsWith("en") ? DEVICE_LOCALE : "en-US",
-        instruction: "Match the EXACT language of the user's message. If the message is in English, reply in 100% pure English with ZERO Hindi or Hinglish words. If it is in Spanish, French, German, or another Latin-script language, reply 100% in that language.",
-        shortRule: "Match the exact language of the user message (100% pure English if English)."
+        instruction: "Match the EXACT language of the user's message. If English, reply in 100% pure English with ZERO Hindi/Hinglish words."
       };
     }
 
     // =========================================================
-    // 2B. ADAPTIVE COMPLEXITY & DEPTH CLASSIFIER
+    // 2. LONG-TERM BRAIN MEMORY ENGINE (CROSS-CHAT HUMAN MEMORY)
+    // =========================================================
+    const MEMORY_STORAGE_KEY = "as_ai_brain_memory_v1";
+    let brainMemory = JSON.parse(localStorage.getItem(MEMORY_STORAGE_KEY) || '{"enabled":true,"facts":[]}');
+    if (!Array.isArray(brainMemory.facts)) brainMemory.facts = [];
+
+    function saveBrainMemory() {
+      localStorage.setItem(MEMORY_STORAGE_KEY, JSON.stringify(brainMemory));
+      updateMemoryBadge();
+    }
+
+    function updateMemoryBadge() {
+      const el = document.getElementById("memoryCountBadge");
+      if (el) el.innerText = String(brainMemory.facts.length);
+    }
+
+    function addMemoryFact(factText, source = "auto") {
+      const clean = String(factText || "").replace(/\s+/g, " ").trim().replace(/^[•\-*]\s*/, "");
+      if (!clean || clean.length < 4 || clean.length > 220) return false;
+      const lower = clean.toLowerCase();
+      const exists = brainMemory.facts.some(f => f.text.toLowerCase() === lower || f.text.toLowerCase().includes(lower));
+      if (exists) return false;
+
+      brainMemory.facts.unshift({
+        id: "mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        text: clean,
+        source,
+        createdAt: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+      });
+      if (brainMemory.facts.length > 60) brainMemory.facts = brainMemory.facts.slice(0, 60);
+      saveBrainMemory();
+      return true;
+    }
+
+    function deleteMemoryFact(id) {
+      brainMemory.facts = brainMemory.facts.filter(f => f.id !== id);
+      saveBrainMemory();
+      renderMemoryModalList();
+    }
+
+    function clearAllMemory() {
+      if (!confirm("Clear all remembered facts from AS AI's brain?")) return;
+      brainMemory.facts = [];
+      saveBrainMemory();
+      renderMemoryModalList();
+    }
+
+    function toggleMemoryEnabled(val) {
+      brainMemory.enabled = !!val;
+      saveBrainMemory();
+    }
+
+    function addManualMemory() {
+      const inp = document.getElementById("manualMemoryInput");
+      if (!inp) return;
+      if (addMemoryFact(inp.value, "manual")) {
+        inp.value = "";
+        renderMemoryModalList();
+      }
+    }
+
+    function openMemoryModal() {
+      document.getElementById("memoryEnabledToggle").checked = brainMemory.enabled !== false;
+      renderMemoryModalList();
+      document.getElementById("memoryModal").classList.add("open");
+      toggleSidebar(false);
+    }
+
+    function renderMemoryModalList() {
+      const list = document.getElementById("memoryFactsList");
+      if (!list) return;
+      if (brainMemory.facts.length === 0) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--text-secondary);padding:12px;text-align:center;">No memories saved yet. Tell AS AI about yourself in any chat!</div>`;
+        return;
+      }
+      list.innerHTML = brainMemory.facts.map(f => `
+        <div class="mem-fact-item">
+          <div>
+            <div>${escapeHtml(f.text)}</div>
+            <div style="font-size:10.5px;color:var(--text-secondary);margin-top:2px;">Saved ${escapeHtml(f.createdAt || "")}</div>
+          </div>
+          <button class="modal-close" style="font-size:16px;color:var(--danger);" onclick="deleteMemoryFact('${f.id}')" title="Forget">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    // Fast local extraction + background AI memory distillation
+    function quickCaptureUserFacts(userText) {
+      if (brainMemory.enabled === false) return;
+      const t = String(userText || "").trim();
+      if (t.length < 6 || t.length > 500) return;
+
+      const patterns = [
+        /(?:my name is|i am|mera naam|main)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})/i,
+        /(?:i live in|i am from|main\s+([a-zA-Z]+)\s+se\s+hu|rehta\s+hu)\s*([a-zA-Z\s,]{2,30})/i,
+        /(?:remember that|yaad rakhna|note that|keep in mind)\s+(.{6,160})/i
+      ];
+
+      for (const rx of patterns) {
+        const m = t.match(rx);
+        if (m && m[0]) {
+          addMemoryFact(m[0].replace(/[.?!]+$/, ""), "auto");
+        }
+      }
+    }
+
+    async function distillMemoryInBackground(userText, aiReply) {
+      if (brainMemory.enabled === false) return;
+      const t = String(userText || "").trim();
+      if (t.length < 8) return;
+
+      // Only invoke background extractor when message looks personal, factual about the user, or explicit
+      const looksPersonal = /\b(i\b|my\b|me\b|mine\b|mera|meri|mere|main|mujhe|hum|hamara|name|naam|work|job|business|study|studying|course|exam|ca\b|b\.?com|teacher|trainer|live|city|from|like|love|prefer|hate|project|goal|remember|yaad)\b/i.test(t);
+      if (!looksPersonal) return;
+
+      try {
+        const existingSummary = brainMemory.facts.slice(0, 25).map(f => "- " + f.text).join("\n") || "None";
+        const extractSys = `You are a silent memory extractor. Extract ONLY durable personal facts, preferences, profession, education, location, projects, or explicit instructions stated by the USER in this turn.
+Already saved facts:
+${existingSummary}
+
+Rules:
+- Output ONLY new, non-duplicate concise facts (one per line, third-person "User ...").
+- If there are NO new durable personal facts to save, output strictly: NONE
+- Never invent anything.`;
+
+        const res = await callWorkerStream(
+          [{ role: "user", content: `User message: ${t}\nAssistant reply: ${aiReply.slice(0, 300)}` }],
+          extractSys,
+          "instant",
+          false,
+          null
+        );
+
+        const out = (res?.text || "").trim();
+        if (out && out.toUpperCase() !== "NONE") {
+          out.split("\n").forEach(line => {
+            const cleaned = line.replace(/^[-*•\d.)\s]+/, "").trim();
+            if (cleaned && cleaned.toUpperCase() !== "NONE") {
+              addMemoryFact(cleaned, "auto");
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function getRecentCrossChatContext() {
+      const otherChats = chats
+        .filter(c => c.id !== currentChatId && Array.isArray(c.messages) && c.messages.length > 0)
+        .slice(0, 6);
+      if (otherChats.length === 0) return "";
+      return otherChats.map(c => {
+        const firstUser = c.messages.find(m => m.role === "user")?.text || "";
+        return `- [${c.title}]: ${firstUser.slice(0, 110)}`;
+      }).join("\n");
+    }
+
+    // =========================================================
+    // 3. ADAPTIVE COMPLEXITY & SYSTEM PROMPT BUILDER
     // =========================================================
     function analyzePromptProfile(text, hasAttachment, wantsPdf) {
       const clean = String(text || "").trim();
@@ -1762,47 +2021,25 @@
       const words = clean.split(/\s+/).filter(Boolean).length;
       const chars = clean.length;
 
-      // Tier 0: Instant greetings / ultra-short casual chat (1-2 sec target)
       const isGreeting = !hasAttachment && words <= 5 && /^(hi+|hello+|hey+|hii+|helo|namaste|namaskar|pranam|good\s*(morning|afternoon|evening|night)|gm|gn|ok|okay|thanks|thank\s*you|thx|bye+|tata|hola|bonjour|salam|assalam.*|kaise\s*ho|kaisa\s*hai|kya\s*haal(\s*hai)?|how\s*are\s*you|who\s*are\s*you|tum\s*kaun\s*ho|aap\s*kaun\s*ho|sup|yo)[\s!?.]*$/i.test(clean);
+      if (isGreeting) return { mode: "instant", webSearch: false, badge: "⚡ Instant" };
 
-      if (isGreeting) {
-        return { mode: "instant", webSearch: false, badge: "⚡ Instant" };
-      }
-
-      // Check if live web search is actually needed (time-sensitive / current facts)
       const needsSearch = !hasAttachment && /\b(today|latest|recent|current|currently|now|live|news|update|updates|2025|2026|2027|price|stock|share\s*price|gold\s*rate|weather|score|match|winner|ipl|election|budget|amendment|notification|circular|new\s+income\s*tax|income[\s-]*tax\s*act\s*2025|new\s+act|new\s+law|new\s+rule|section\s*\d+|aaj|abhi|taaza|taza|naya|naye|latest\s+gst|ceo\s+of|pm\s+of|president\s+of|who\s+won)\b/i.test(clean);
-
-      // Tier 3: Deep / Long / Analytical prompts (40-50 lines, long text, files, PDFs, explicit depth)
       const asksForDepth = /\b(in[\s-]*depth|deep\s*dive|detailed|detail\s*me|full\s*analysis|analyze|analyse|analysis|comprehensive|step[\s-]*by[\s-]*step|case\s*study|complete\s*guide|audit|compare\s*in\s*detail|full\s*notes|study\s*notes|research|report|explain\s*thoroughly|vistar\s*se|poora\s*samjhao|pura\s*detail|write\s*a\s*(complete|full|long)|essay|project|business\s*plan|strategy|roadmap)\b/i.test(clean);
-
       const isLongPrompt = lines >= 8 || words >= 95 || chars >= 550;
 
       if (hasAttachment || wantsPdf || isLongPrompt || asksForDepth) {
-        return {
-          mode: "deep",
-          webSearch: needsSearch,
-          badge: needsSearch ? "🧠 Deep + Web" : "🧠 Deep Analysis"
-        };
+        return { mode: "deep", webSearch: needsSearch, badge: needsSearch ? "🧠 Deep + Web" : "🧠 Deep Analysis" };
       }
-
-      // Tier 2: Live Web Search query (short/medium current-info question)
-      if (needsSearch) {
-        return { mode: "search", webSearch: true, badge: "🌐 Live Web" };
-      }
-
-      // Tier 1: Quick & direct answer for simple/medium questions
+      if (needsSearch) return { mode: "search", webSearch: true, badge: "🌐 Live Web" };
       return { mode: "quick", webSearch: false, badge: "⚡ Quick" };
     }
 
     function analyzeImageComplexity(promptText) {
-      const clean = String(promptText || "")
-        .replace(/^\/(image|img|draw)\s+/i, "")
-        .trim();
+      const clean = String(promptText || "").replace(/^\/(image|img|draw)\s+/i, "").trim();
       const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0).length;
       const words = clean.split(/\s+/).filter(Boolean).length;
-
       const hasRichArtDirectives = /\b(cinematic|hyper[\s-]*realistic|photorealistic|8k|4k|lighting|volumetric|composition|perspective|background|foreground|camera|lens|bokeh|cyberpunk|portrait\s+of|infographic|poster|thumbnail|banner|detailed|intricate|ultra|dramatic|studio\s+light|isometric|architectural|oil\s+painting|watercolor|scene\s+where|with\s+multiple)\b/i.test(clean);
-
       if (lines >= 3 || words >= 16 || clean.length >= 100 || hasRichArtDirectives) {
         return { complexity: "detailed", badge: "🎨 HD Detailed" };
       }
@@ -1811,58 +2048,69 @@
 
     function buildSystemPrompt(msgLang, profile, isPdfRequest) {
       const nowStr = new Date().toLocaleString("en-IN", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
+        weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
 
       let depthRule = "";
       if (profile.mode === "instant") {
         depthRule = "RESPONSE STYLE: Ultra-brief, warm, natural 1-2 line reply. Be direct.";
       } else if (profile.mode === "quick") {
-        depthRule = "RESPONSE STYLE: Concise, crystal-clear, straight to the point. Answer directly in short paragraphs or tight bullets without unnecessary fluff.";
+        depthRule = "RESPONSE STYLE: Concise, crystal-clear, straight to the point. Answer directly in short paragraphs or tight bullets.";
       } else if (profile.mode === "search") {
-        depthRule = "RESPONSE STYLE: Accurate, crisp, up-to-date answer grounded in live Google Search facts. Use a clean table or bullets if helpful.";
+        depthRule = "RESPONSE STYLE: Accurate, crisp, up-to-date answer grounded in live Google Search facts.";
       } else {
-        depthRule = "RESPONSE STYLE: Thorough, in-depth, structured expert analysis. Cover every point in the user's prompt systematically using clear headings, Markdown tables, formulas/code, practical examples, and nuanced reasoning.";
+        depthRule = "RESPONSE STYLE: Thorough, in-depth, structured expert analysis with clear headings, Markdown tables, formulas/code, and practical examples.";
+      }
+
+      let memoryBlock = "";
+      if (brainMemory.enabled !== false) {
+        const factsList = brainMemory.facts.slice(0, 35).map(f => `- ${f.text}`).join("\n");
+        const pastTopics = getRecentCrossChatContext();
+        if (factsList || pastTopics) {
+          memoryBlock = `\n\nLONG-TERM USER MEMORY (Remembered across past conversations — use naturally like a human assistant whenever relevant or if the user asks what you know about them):\n${factsList ? "Known Facts About User:\n" + factsList : ""}${pastTopics ? "\nRecent Past Chat Topics:\n" + pastTopics : ""}`;
+        }
       }
 
       const pdfInstruction = isPdfRequest
-        ? `\n\nPDF OUTPUT FORMATTING:\n- The user wants a downloadable PDF. Do NOT say you cannot generate PDFs (the app automatically converts your response into a downloadable PDF file). Write clean, publication-ready content with clear headings (#, ##, ###), bullet points, bold key terms, and Markdown tables where helpful.`
+        ? `\n\nPDF OUTPUT FORMATTING:\n- The user wants a downloadable PDF. Do NOT say you cannot generate PDFs (the app converts your reply into a PDF automatically). Use clean headings (#, ##, ###), bullets, and Markdown tables.`
         : "";
 
-      return `You are AS AI (by Aman Singh), an advanced universal AI assistant.
+      return `You are AS AI (created by Aman Singh), an intelligent, warm, human-like AI assistant.
 
 CURRENT DATE & TIME:
-- ${nowStr}. When live search is enabled, rely on the newest verified official facts.
+- ${nowStr}.
 
 IDENTITY:
-- Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, or any backend provider.
-- Start directly with the answer—zero filler.
+- Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, or any backend model/provider.
+- Start directly with the answer—zero robotic filler.
 
-STRICT LANGUAGE MIRRORING RULE (HIGHEST PRIORITY):
+STRICT LANGUAGE MIRRORING RULE:
 - User's current message language/script: ${msgLang.instruction}
-- Follow that language and script strictly for your ENTIRE response unless the user explicitly asks to translate.
-- Never mix scripts.
+- Follow that language and script strictly for your ENTIRE response.
 
-${depthRule}
+${depthRule}${memoryBlock}
 
-DOCUMENT & IMAGE READING RULES:
-- When extracted text from an uploaded PDF, Word (.docx), Excel (.xlsx), code file, or Image OCR is provided inside the user message, read it carefully and answer directly based on that content.
+DOCUMENT & IMAGE READING:
+- When extracted text from an uploaded PDF, Word (.docx), Excel (.xlsx), code file, or Image OCR is provided, read it carefully and answer directly based on that content.
 
-ALL-SUBJECT MASTERY:
-- Authoritative expert across Accounting (AS, Ind AS, IFRS), Finance, GST, Income Tax, Auditing, Corporate Law, TallyPrime, Microsoft Excel, Science, Mathematics, Coding (HTML/CSS/JS/Python/SQL), Business Strategy, History, Geography, GK & Writing.${pdfInstruction}`;
+ALL-SUBJECT EXPERTISE:
+- Authoritative expert across Accounting (AS, Ind AS, IFRS), Finance, GST, Income Tax, Auditing, Corporate Law, TallyPrime, Microsoft Excel, Science, Mathematics, Coding (HTML/CSS/JS/Python/SQL), Business Strategy, History, Geography & GK.${pdfInstruction}`;
     }
 
     // =========================================================
-    // 3. STATE & INITIALIZATION
+    // 4. STATE: CHATS, NOTEBOOKS, PINS, SHARED VIEW
     // =========================================================
     const STORAGE_KEY = "as_ai_auto_chats_v4";
+    const NOTEBOOKS_KEY = "as_ai_notebooks_v1";
+
     let chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let notebooks = JSON.parse(localStorage.getItem(NOTEBOOKS_KEY) || "[]");
     let currentChatId = null;
+    let activeNotebookFilter = null;
+    let notebooksCollapsed = false;
+    let contextMenuChatId = null;
+    let sharedReadOnlyChat = null;
+
     let isGenerating = false;
     let imageModeActive = false;
     let currentAttachment = null;
@@ -1872,9 +2120,11 @@ ALL-SUBJECT MASTERY:
     let speakingBtn = null;
 
     const loadedLibs = {};
+    const mainArea = document.getElementById("mainArea");
     const chatInner = document.getElementById("chatInner");
     const chatContainer = document.getElementById("chatContainer");
     const chatHistoryEl = document.getElementById("chatHistory");
+    const notebooksListEl = document.getElementById("notebooksList");
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
 
@@ -1893,100 +2143,11 @@ ALL-SUBJECT MASTERY:
       return loadedLibs[key];
     }
 
-    function applySystemLanguageUI() {
-      document.documentElement.lang = SYS_LANG;
-      if (RTL_LANGS.has(SYS_LANG)) document.documentElement.dir = "rtl";
-
-      document.getElementById("uiBrandSub").innerText = T.brandSub;
-      document.getElementById("uiNewChat").innerText = T.newChat;
-      document.getElementById("uiNewShort").innerText = T.newShort;
-      document.getElementById("searchHistory").placeholder = T.searchPlaceholder;
-      document.getElementById("uiRecent").innerText = T.recent;
-      document.getElementById("uiExportPDF").innerText = T.exportPDF;
-      document.getElementById("uiExport").innerText = T.exportChat;
-      document.getElementById("uiClearAll").innerText = T.clearAll;
-      document.getElementById("uiTopBadge").innerText = T.topBadge;
-      document.getElementById("userInput").placeholder = T.inputPlaceholder;
-      document.getElementById("imageModeText").innerHTML = `&#127912; ${escapeHtml(T.imageModeText)}`;
-      document.getElementById("uiDisclaimer").innerText = T.disclaimer;
-      document.getElementById("attachBtn").title = T.attachTitle;
-      document.getElementById("imgModeBtn").title = T.imgModeTitle;
-      document.getElementById("micBtn").title = T.micTitle;
-      document.getElementById("sendBtn").title = T.sendTitle;
-
-      const isLight = document.body.classList.contains("light-mode");
-      document.getElementById("themeBtn").innerText = isLight ? T.dark : T.light;
-    }
-
-    function toggleImageMode(forceVal) {
-      imageModeActive = typeof forceVal === "boolean" ? forceVal : !imageModeActive;
-      document.getElementById("imgModeBtn").classList.toggle("active-mode", imageModeActive);
-      document.getElementById("imageModeBar").classList.toggle("active", imageModeActive);
-      userInput.placeholder = imageModeActive ? T.imageInputPlaceholder : T.inputPlaceholder;
-      if (imageModeActive) userInput.focus();
-    }
-
-    function openLightbox(src) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("imageLightbox").classList.add("open");
-    }
-
-    function closeLightbox() {
-      document.getElementById("imageLightbox").classList.remove("open");
-    }
-
-    function setupDragAndPasteUpload() {
-      let dragDepth = 0;
-      window.addEventListener("dragenter", (e) => {
-        e.preventDefault();
-        dragDepth++;
-        document.body.classList.add("drag-over");
-      });
-      window.addEventListener("dragover", (e) => {
-        e.preventDefault();
-      });
-      window.addEventListener("dragleave", () => {
-        dragDepth = Math.max(0, dragDepth - 1);
-        if (dragDepth === 0) document.body.classList.remove("drag-over");
-      });
-      window.addEventListener("drop", (e) => {
-        e.preventDefault();
-        dragDepth = 0;
-        document.body.classList.remove("drag-over");
-        const droppedFile = e.dataTransfer?.files?.[0];
-        if (droppedFile) processUploadedFile(droppedFile);
-      });
-
-      userInput.addEventListener("paste", (e) => {
-        const items = e.clipboardData?.items || [];
-        for (const item of items) {
-          if (item.kind === "file") {
-            const pastedFile = item.getAsFile();
-            if (pastedFile) {
-              e.preventDefault();
-              processUploadedFile(pastedFile);
-              break;
-            }
-          }
-        }
-      });
-    }
-
-    function init() {
-      if (localStorage.getItem("as_ai_theme") === "light") {
-        document.body.classList.add("light-mode");
-      }
-      applySystemLanguageUI();
-      setupDragAndPasteUpload();
-      renderHistory();
-      renderChat();
-    }
-
     function saveChats() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
       } catch (e) {
-        const slim = chats.slice(0, 15).map((c, cIdx) => ({
+        const slim = chats.slice(0, 20).map((c, cIdx) => ({
           ...c,
           messages: c.messages.map((m, mIdx) => {
             if (m.generatedImage && (cIdx > 0 || mIdx < c.messages.length - 4)) {
@@ -1999,41 +2160,424 @@ ALL-SUBJECT MASTERY:
       }
     }
 
-    function toggleTheme() {
-      const isLight = document.body.classList.toggle("light-mode");
-      localStorage.setItem("as_ai_theme", isLight ? "light" : "dark");
-      document.getElementById("themeBtn").innerText = isLight ? T.dark : T.light;
+    function saveNotebooks() {
+      localStorage.setItem(NOTEBOOKS_KEY, JSON.stringify(notebooks));
     }
 
-    function toggleSidebar(open) {
-      document.getElementById("sidebar").classList.toggle("open", open);
-      document.getElementById("sidebarBackdrop").classList.toggle("open", open);
-    }
+    // =========================================================
+    // 5. COMPOSER CONTROLS (+ MENU, DYNAMIC SEND, MOBILE ENTER)
+    // =========================================================
+    function updateComposerState() {
+      const hasText = userInput.value.trim().length > 0;
+      const hasFile = !!currentAttachment;
+      const sendUpBtn = document.getElementById("sendBtn");
+      sendUpBtn.classList.toggle("visible", hasText || hasFile);
 
-    function autoResize(el) {
-      el.style.height = "auto";
-      el.style.height = Math.min(el.scrollHeight, 150) + "px";
-    }
-
-    function handleKey(e) {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
+      // Dynamic Placeholder: "Ask AS AI" on empty/new chat -> "Reply AS AI" after 1st message
+      const activeChat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
+      const hasMessages = !!(activeChat && activeChat.messages && activeChat.messages.length > 0);
+      if (imageModeActive) {
+        userInput.placeholder = "Describe the image you want AS AI to create...";
+      } else {
+        userInput.placeholder = hasMessages ? "Reply AS AI" : "Ask AS AI";
       }
     }
 
-    function quickPromptByIndex(idx) {
-      const card = T.cards[idx];
-      if (!card) return;
-      userInput.value = card.prompt;
-      autoResize(userInput);
-      sendMessage();
+    function handleInputChange(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 160) + "px";
+      updateComposerState();
+    }
+
+    function handleKey(e) {
+      if (e.key === "Enter") {
+        // On Mobile / Touch devices: Enter inserts a new paragraph/line instead of sending
+        if (IS_MOBILE_TOUCH()) {
+          return;
+        }
+        // On Desktop / Laptop: Enter sends, Shift+Enter inserts a new line
+        if (!e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      }
+    }
+
+    function togglePlusMenu(e) {
+      e.stopPropagation();
+      const menu = document.getElementById("plusMenu");
+      const btn = document.getElementById("plusMenuBtn");
+      const isOpen = menu.classList.toggle("open");
+      btn.classList.toggle("open", isOpen);
+    }
+
+    function closePlusMenu() {
+      document.getElementById("plusMenu")?.classList.remove("open");
+      document.getElementById("plusMenuBtn")?.classList.remove("open");
+    }
+
+    function triggerFilePicker(acceptStr) {
+      closePlusMenu();
+      const inp = document.getElementById("fileInput");
+      inp.accept = acceptStr;
+      inp.click();
+    }
+
+    function insertPdfPrompt() {
+      userInput.value = "Create structured notes ready to download as a PDF on: ";
+      handleInputChange(userInput);
+      userInput.focus();
+    }
+
+    function toggleImageMode(forceVal) {
+      imageModeActive = typeof forceVal === "boolean" ? forceVal : !imageModeActive;
+      document.getElementById("imageModeBar").classList.toggle("active", imageModeActive);
+      updateComposerState();
+      if (imageModeActive) userInput.focus();
     }
 
     // =========================================================
-    // 4. CHAT HISTORY & RENDERING
+    // 6. NOTEBOOKS & 3-DOT CHAT MENU (SHARE, PIN, RENAME, NOTEBOOK, DELETE)
+    // =========================================================
+    function toggleNotebooksCollapse() {
+      notebooksCollapsed = !notebooksCollapsed;
+      notebooksListEl.classList.toggle("collapsed", notebooksCollapsed);
+      document.getElementById("nbChevron").innerHTML = notebooksCollapsed ? "&#9656;" : "&#9662;";
+    }
+
+    function promptCreateNotebook() {
+      const name = prompt("Enter new notebook name (e.g., GST & Tax, Tally Notes, Website Dev):");
+      if (!name || !name.trim()) return;
+      const nb = { id: "nb_" + Date.now(), name: name.trim() };
+      notebooks.push(nb);
+      saveNotebooks();
+      renderNotebooks();
+    }
+
+    function createNotebookFromModal() {
+      const inp = document.getElementById("newNotebookInlineInput");
+      const name = (inp?.value || "").trim();
+      if (!name) return;
+      const nb = { id: "nb_" + Date.now(), name };
+      notebooks.push(nb);
+      saveNotebooks();
+      inp.value = "";
+      renderNotebooks();
+      renderNotebookPickerList();
+    }
+
+    function deleteNotebook(e, nbId) {
+      e.stopPropagation();
+      if (!confirm("Delete this notebook? (Chats inside will stay in All Chats)")) return;
+      notebooks = notebooks.filter(n => n.id !== nbId);
+      chats.forEach(c => {
+        if (c.notebookId === nbId) c.notebookId = null;
+      });
+      if (activeNotebookFilter === nbId) activeNotebookFilter = null;
+      saveNotebooks();
+      saveChats();
+      renderNotebooks();
+      renderHistory();
+    }
+
+    function selectNotebookFilter(nbId) {
+      activeNotebookFilter = activeNotebookFilter === nbId ? null : nbId;
+      document.getElementById("activeFilterClear").style.display = activeNotebookFilter ? "inline" : "none";
+      const nbObj = notebooks.find(n => n.id === activeNotebookFilter);
+      document.getElementById("uiRecent").innerText = nbObj ? nbObj.name : "All Chats";
+      renderNotebooks();
+      renderHistory();
+    }
+
+    function renderNotebooks() {
+      notebooksListEl.innerHTML = "";
+      const addRow = document.createElement("div");
+      addRow.className = "nb-item";
+      addRow.onclick = promptCreateNotebook;
+      addRow.innerHTML = `<div class="nb-left"><span>+</span><span class="nb-name">New notebook</span></div>`;
+      notebooksListEl.appendChild(addRow);
+
+      notebooks.forEach(nb => {
+        const count = chats.filter(c => c.notebookId === nb.id).length;
+        const item = document.createElement("div");
+        item.className = "nb-item" + (activeNotebookFilter === nb.id ? " active" : "");
+        item.onclick = () => selectNotebookFilter(nb.id);
+        item.innerHTML = `
+          <div class="nb-left">
+            <span>&#128211;</span>
+            <span class="nb-name">${escapeHtml(nb.name)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span class="nb-count">${count || ""}</span>
+            <button class="nb-del-btn" onclick="deleteNotebook(event, '${nb.id}')" title="Delete notebook">&times;</button>
+          </div>
+        `;
+        notebooksListEl.appendChild(item);
+      });
+    }
+
+    function openChatContextMenu(e, chatId) {
+      e.stopPropagation();
+      contextMenuChatId = chatId;
+      const chat = chats.find(c => c.id === chatId);
+      if (!chat) return;
+
+      document.getElementById("ctxPinBtn").innerHTML = chat.pinned
+        ? `<span>&#128204;</span> Unpin`
+        : `<span>&#128204;</span> Pin`;
+
+      const menu = document.getElementById("chatContextMenu");
+      menu.classList.add("open");
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      const menuW = 205;
+      const menuH = 225;
+      let left = rect.right - menuW;
+      if (left < 10) left = Math.min(window.innerWidth - menuW - 10, rect.left);
+      let top = rect.bottom + 4;
+      if (top + menuH > window.innerHeight - 10) top = Math.max(10, rect.top - menuH - 4);
+
+      menu.style.left = left + "px";
+      menu.style.top = top + "px";
+    }
+
+    function closeChatContextMenu() {
+      document.getElementById("chatContextMenu")?.classList.remove("open");
+    }
+
+    function ctxTogglePin() {
+      const chat = chats.find(c => c.id === contextMenuChatId);
+      closeChatContextMenu();
+      if (!chat) return;
+      chat.pinned = !chat.pinned;
+      saveChats();
+      renderHistory();
+    }
+
+    function ctxRenameChat() {
+      const chat = chats.find(c => c.id === contextMenuChatId);
+      closeChatContextMenu();
+      if (!chat) return;
+      const updated = prompt("Rename conversation:", chat.title);
+      if (updated && updated.trim()) {
+        chat.title = updated.trim();
+        saveChats();
+        renderHistory();
+      }
+    }
+
+    function ctxOpenNotebookPicker() {
+      closeChatContextMenu();
+      renderNotebookPickerList();
+      document.getElementById("notebookModal").classList.add("open");
+    }
+
+    function renderNotebookPickerList() {
+      const list = document.getElementById("notebookPickerList");
+      const chat = chats.find(c => c.id === contextMenuChatId);
+      if (!list || !chat) return;
+
+      if (notebooks.length === 0) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--text-secondary);padding:10px;text-align:center;">Create a notebook above first!</div>`;
+        return;
+      }
+
+      list.innerHTML = notebooks.map(nb => {
+        const isAssigned = chat.notebookId === nb.id;
+        return `
+          <div class="nb-select-option" onclick="assignChatToNotebook('${nb.id}')">
+            <span>&#128211; ${escapeHtml(nb.name)}</span>
+            <span style="font-size:12px;color:${isAssigned ? "var(--success)" : "var(--text-secondary)"};">
+              ${isAssigned ? "✓ Added (Tap to remove)" : "+ Add"}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function assignChatToNotebook(nbId) {
+      const chat = chats.find(c => c.id === contextMenuChatId);
+      if (!chat) return;
+      chat.notebookId = chat.notebookId === nbId ? null : nbId;
+      saveChats();
+      renderNotebooks();
+      renderHistory();
+      closeModal("notebookModal");
+    }
+
+    function ctxDeleteChat() {
+      const id = contextMenuChatId;
+      closeChatContextMenu();
+      if (!id) return;
+      chats = chats.filter(c => c.id !== id);
+      if (currentChatId === id) currentChatId = null;
+      saveChats();
+      renderNotebooks();
+      renderHistory();
+      renderChat();
+    }
+
+    // Encode conversation cleanly into a shareable URL + readable text
+    function encodeSharePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach(b => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeSharePayload(b64url) {
+      let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    async function ctxShareChat() {
+      const chat = chats.find(c => c.id === contextMenuChatId);
+      closeChatContextMenu();
+      if (!chat || !chat.messages.length) return;
+
+      const slimPayload = {
+        title: chat.title,
+        messages: chat.messages.slice(-16).map(m => ({
+          role: m.role,
+          text: (m.text || "").slice(0, 1800)
+        }))
+      };
+
+      let shareUrl = "";
+      try {
+        const encoded = encodeSharePayload(slimPayload);
+        if (encoded.length < 7000) {
+          shareUrl = `${location.origin}${location.pathname}#share=${encoded}`;
+        }
+      } catch (_) {}
+
+      const plainTranscript =
+        `📌 ${chat.title} — AS AI by Aman Singh\n\n` +
+        chat.messages.map(m => `${m.role === "user" ? "You" : "AS AI"}: ${m.text}`).join("\n\n") +
+        (shareUrl ? `\n\n🔗 View Chat: ${shareUrl}` : "");
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${chat.title} — AS AI`,
+            text: plainTranscript.slice(0, 3500),
+            url: shareUrl || undefined
+          });
+          return;
+        } catch (_) {}
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareUrl || plainTranscript);
+        alert(shareUrl
+          ? "Shareable conversation link copied to clipboard!"
+          : "Conversation text copied to clipboard!");
+      } catch (_) {
+        prompt("Copy this share link:", shareUrl || plainTranscript);
+      }
+    }
+
+    function checkUrlForSharedChat() {
+      const hash = location.hash || "";
+      if (!hash.startsWith("#share=")) return;
+      try {
+        const parsed = decodeSharePayload(hash.slice(7));
+        if (parsed && Array.isArray(parsed.messages)) {
+          sharedReadOnlyChat = {
+            id: "shared_view",
+            title: parsed.title || "Shared Conversation",
+            messages: parsed.messages
+          };
+          document.getElementById("sharedBanner").classList.add("active");
+        }
+      } catch (_) {}
+    }
+
+    function exitSharedView() {
+      sharedReadOnlyChat = null;
+      history.replaceState(null, "", location.pathname + location.search);
+      document.getElementById("sharedBanner").classList.remove("active");
+      startNewChat();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+    }
+
+    // =========================================================
+    // 7. BACKUP & RESTORE (TRANSFER BRAIN + CHATS ACROSS DEVICES)
+    // =========================================================
+    function exportBackupJSON() {
+      const payload = {
+        app: "AS AI by Aman Singh",
+        exportedAt: new Date().toISOString(),
+        brainMemory,
+        notebooks,
+        chats: chats.map(c => ({
+          ...c,
+          messages: c.messages.map(m => ({ ...m, generatedImage: null }))
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `as_ai_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+
+      setTimeout(() => {
+        if (confirm("Backup file downloaded!\n\nDo you want to RESTORE/IMPORT a backup file from another device right now?")) {
+          document.getElementById("restoreBackupInput").click();
+        }
+      }, 400);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.brainMemory?.facts) {
+            data.brainMemory.facts.forEach(f => addMemoryFact(f.text, f.source || "restored"));
+          }
+          if (Array.isArray(data.notebooks)) {
+            data.notebooks.forEach(nb => {
+              if (!notebooks.some(x => x.id === nb.id)) notebooks.push(nb);
+            });
+            saveNotebooks();
+          }
+          if (Array.isArray(data.chats)) {
+            data.chats.forEach(c => {
+              if (!chats.some(x => x.id === c.id)) chats.push(c);
+            });
+            saveChats();
+          }
+          renderNotebooks();
+          renderHistory();
+          renderChat();
+          alert("Brain Memory, Notebooks & Chats restored successfully!");
+        } catch (_) {
+          alert("Invalid backup file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================
+    // 8. SIDEBAR & CHAT VIEW RENDERING
     // =========================================================
     function startNewChat() {
+      if (sharedReadOnlyChat) {
+        exitSharedView();
+        return;
+      }
       currentChatId = null;
       clearAttachment();
       toggleImageMode(false);
@@ -2044,26 +2588,22 @@ ALL-SUBJECT MASTERY:
     }
 
     function selectChat(id) {
+      if (sharedReadOnlyChat) {
+        sharedReadOnlyChat = null;
+        document.getElementById("sharedBanner").classList.remove("active");
+      }
       currentChatId = id;
       renderHistory();
       renderChat();
       toggleSidebar(false);
     }
 
-    function deleteChat(e, id) {
-      e.stopPropagation();
-      chats = chats.filter(c => c.id !== id);
-      if (currentChatId === id) currentChatId = null;
-      saveChats();
-      renderHistory();
-      renderChat();
-    }
-
     function clearAllChats() {
-      if (!confirm(T.confirmClear)) return;
+      if (!confirm("Delete all chat history?")) return;
       chats = [];
       currentChatId = null;
       saveChats();
+      renderNotebooks();
       renderHistory();
       renderChat();
     }
@@ -2071,44 +2611,74 @@ ALL-SUBJECT MASTERY:
     function renderHistory() {
       const q = (document.getElementById("searchHistory").value || "").toLowerCase();
       chatHistoryEl.innerHTML = "";
-      chats
-        .filter(c => c.title.toLowerCase().includes(q))
-        .forEach(chat => {
-          const div = document.createElement("div");
-          div.className = "history-item" + (chat.id === currentChatId ? " active" : "");
-          div.onclick = () => selectChat(chat.id);
-          div.innerHTML = `
+
+      const filtered = chats
+        .filter(c => !activeNotebookFilter || c.notebookId === activeNotebookFilter)
+        .filter(c => c.title.toLowerCase().includes(q));
+
+      // Pinned chats stay fixed on top
+      const sorted = [
+        ...filtered.filter(c => c.pinned),
+        ...filtered.filter(c => !c.pinned)
+      ];
+
+      sorted.forEach(chat => {
+        const div = document.createElement("div");
+        div.className = "history-item" + (chat.id === currentChatId ? " active" : "");
+        div.onclick = () => selectChat(chat.id);
+        div.innerHTML = `
+          <div class="history-title-wrap">
+            ${chat.pinned ? '<span class="pin-badge" title="Pinned">&#128204;</span>' : ""}
             <span class="history-title">${escapeHtml(chat.title)}</span>
-            <button class="delete-chat" onclick="deleteChat(event, '${chat.id}')" title="${escapeHtml(T.deleteTitle)}">&times;</button>
-          `;
-          chatHistoryEl.appendChild(div);
-        });
+          </div>
+          <button class="chat-dots-btn" onclick="openChatContextMenu(event, '${chat.id}')" title="More options">&#8942;</button>
+        `;
+        chatHistoryEl.appendChild(div);
+      });
     }
 
     function renderChat() {
-      const chat = chats.find(c => c.id === currentChatId);
-      if (!chat || chat.messages.length === 0) {
-        const cardsHtml = T.cards.map((c, idx) => `
-          <div class="quick-card" onclick="quickPromptByIndex(${idx})">
-            <strong>${c.icon} ${escapeHtml(c.title)}</strong>
-            <span>${escapeHtml(c.desc)}</span>
-          </div>
-        `).join("");
+      const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
+      const isWelcome = !chat || chat.messages.length === 0;
+      mainArea.classList.toggle("is-welcome", isWelcome);
 
+      if (isWelcome) {
         chatInner.innerHTML = `
-          <div class="welcome">
-            <div class="welcome-logo">${logoImgTag()}</div>
-            <h1>${escapeHtml(T.welcomeTitle)}</h1>
-            <p>${escapeHtml(T.welcomeSub)}</p>
-            <div class="quick-grid">${cardsHtml}</div>
+          <div class="welcome-hero">
+            <div class="welcome-avatar-ring">
+              <div class="welcome-logo">${logoImgTag()}</div>
+            </div>
+            <a class="promo-pill" href="https://www.youtube.com/@commercewithamansingh" target="_blank" rel="noopener noreferrer">
+              &#10024; AS AI &bull; by Aman Singh
+            </a>
+            <h1>Where should we start?</h1>
           </div>
         `;
+
+        const sugContainer = document.getElementById("welcomeSuggestions");
+        sugContainer.innerHTML = SUGGESTIONS.map((s, idx) => `
+          <button class="suggestion-line" onclick="quickPromptByIndex(${idx})">
+            <span class="suggestion-icon">${s.icon}</span>
+            <span>${escapeHtml(s.text)}</span>
+          </button>
+        `).join("");
+
+        updateComposerState();
         return;
       }
 
       chatInner.innerHTML = "";
       chat.messages.forEach((msg, index) => appendMessageDOM(msg, index));
+      updateComposerState();
       scrollToBottom(true);
+    }
+
+    function quickPromptByIndex(idx) {
+      const item = SUGGESTIONS[idx];
+      if (!item) return;
+      userInput.value = item.prompt;
+      handleInputChange(userInput);
+      sendMessage();
     }
 
     function appendMessageDOM(msg, index) {
@@ -2126,7 +2696,6 @@ ALL-SUBJECT MASTERY:
         row.innerHTML = `<div class="bubble">${thumbHtml}${fileTag}${imgTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
       } else {
         let contentHtml = "";
-
         if (msg.generatedImage) {
           contentHtml += `
             <div class="gen-image-wrap">
@@ -2141,8 +2710,8 @@ ALL-SUBJECT MASTERY:
         if (msg.isPdfReady && !msg.generatedImage) {
           contentHtml += `
             <div class="pdf-ready-bar">
-              <span style="font-size:12.5px;font-weight:600;">&#128196; ${escapeHtml(T.pdfReadyTitle)}</span>
-              <button class="pdf-ready-btn" onclick="downloadMessagePDF(this, ${index})">${escapeHtml(T.pdfReadyBtn)}</button>
+              <span style="font-size:12.5px;font-weight:600;">&#128196; Your PDF document is ready</span>
+              <button class="pdf-ready-btn" onclick="downloadMessagePDF(this, ${index})">Download PDF</button>
             </div>
           `;
         }
@@ -2153,25 +2722,26 @@ ALL-SUBJECT MASTERY:
             .slice(0, 5)
             .map(s => `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title)}">&#128279; ${escapeHtml(s.title)}</a>`)
             .join("");
-          sourcesHtml = `<div class="sources-box"><span class="sources-label">${escapeHtml(T.webRefs)}</span>${chips}</div>`;
+          sourcesHtml = `<div class="sources-box"><span class="sources-label">Web Refs:</span>${chips}</div>`;
         }
 
-        const prevQ = chats.find(c => c.id === currentChatId)?.messages[index - 1]?.text || "";
+        const activeChat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
+        const prevQ = activeChat?.messages[index - 1]?.text || "";
         const googleLink = `https://www.google.com/search?q=${encodeURIComponent(prevQ.slice(0, 140))}`;
         const badgeHtml = msg.modeBadge ? `<span class="mode-chip-inline">${escapeHtml(msg.modeBadge)}</span>` : "";
 
         const actionButtons = msg.generatedImage
           ? `
-              <button class="msg-btn" onclick="downloadGeneratedImage(${index})">&#8681; ${escapeHtml(T.downloadImg)}</button>
-              <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
+              <button class="msg-btn" onclick="downloadGeneratedImage(${index})">&#8681; Download Image</button>
+              <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
               ${badgeHtml}
             `
           : `
-              <button class="msg-btn" onclick="copyMessage(this, ${index})">${escapeHtml(T.copy)}</button>
-              <button class="msg-btn" onclick="downloadMessagePDF(this, ${index})">&#128196; ${escapeHtml(T.pdfBtn)}</button>
-              <button class="msg-btn" onclick="speakMessage(this, ${index})">${escapeHtml(T.listen)}</button>
-              <button class="msg-btn" onclick="regenerateFrom(${index})">${escapeHtml(T.retry)}</button>
-              <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(T.google)} &#8599;</a>
+              <button class="msg-btn" onclick="copyMessage(this, ${index})">Copy</button>
+              <button class="msg-btn" onclick="downloadMessagePDF(this, ${index})">&#128196; PDF</button>
+              <button class="msg-btn" onclick="speakMessage(this, ${index})">Listen</button>
+              <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
+              <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">Google &#8599;</a>
               ${badgeHtml}
             `;
 
@@ -2187,7 +2757,7 @@ ALL-SUBJECT MASTERY:
       chatInner.appendChild(row);
     }
 
-    function showTyping(statusText = T.thinking) {
+    function showTyping(statusText = "AS AI is thinking...") {
       removeTyping();
       const row = document.createElement("div");
       row.className = "message-row ai";
@@ -2211,8 +2781,7 @@ ALL-SUBJECT MASTERY:
     }
 
     function removeTyping() {
-      const el = document.getElementById("typingIndicator");
-      if (el) el.remove();
+      document.getElementById("typingIndicator")?.remove();
     }
 
     function isNearBottom() {
@@ -2242,12 +2811,11 @@ ALL-SUBJECT MASTERY:
     }
 
     function removeLiveStreamBubble() {
-      const el = document.getElementById("liveStreamRow");
-      if (el) el.remove();
+      document.getElementById("liveStreamRow")?.remove();
     }
 
     // =========================================================
-    // 5. UNIVERSAL FILE READER (IMAGE OCR+VISION, PDF, DOCX, XLSX, TEXT)
+    // 9. UNIVERSAL FILE READER + LARGE COMPOSER PREVIEW CARD
     // =========================================================
     async function compressImageFile(file, maxDim = 800, quality = 0.8) {
       return new Promise((resolve, reject) => {
@@ -2270,8 +2838,11 @@ ALL-SUBJECT MASTERY:
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({ dataUrl, width: img.width, height: img.height });
+            resolve({
+              dataUrl: canvas.toDataURL("image/jpeg", quality),
+              width: img.width,
+              height: img.height
+            });
           };
           img.src = reader.result;
         };
@@ -2295,6 +2866,42 @@ ALL-SUBJECT MASTERY:
       }
     }
 
+    function showLargeComposerPreview(opts) {
+      const card = document.getElementById("insideAttachmentCard");
+      if (opts.thumbUrl) {
+        card.innerHTML = `
+          <div class="att-card-box is-image" title="${escapeHtml(opts.title)}">
+            <img class="att-card-img" src="${opts.thumbUrl}" alt="${escapeHtml(opts.title)}" />
+            <button class="att-remove-btn" onclick="clearAttachment()" title="Remove">&times;</button>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="att-card-box is-doc">
+            <span class="att-doc-icon">${opts.icon || "&#128196;"}</span>
+            <div class="att-doc-meta">
+              <div class="att-doc-title">${escapeHtml(opts.title)}</div>
+              <div class="att-doc-sub">${escapeHtml(opts.subtitle || "Ready")}</div>
+            </div>
+            <button class="att-remove-btn" onclick="clearAttachment()" title="Remove">&times;</button>
+          </div>
+        `;
+      }
+      card.classList.add("active");
+      updateComposerState();
+    }
+
+    function clearAttachment() {
+      currentAttachment = null;
+      fileProcessingPromise = null;
+      const card = document.getElementById("insideAttachmentCard");
+      if (card) {
+        card.innerHTML = "";
+        card.classList.remove("active");
+      }
+      updateComposerState();
+    }
+
     function handleFileUpload(event) {
       const file = event.target.files[0];
       event.target.value = "";
@@ -2303,36 +2910,28 @@ ALL-SUBJECT MASTERY:
 
     function processUploadedFile(file) {
       const lowerName = (file.name || "attachment").toLowerCase();
-      showAttachmentBadge(`${file.name} (${T.readingFile})`, null);
+      showLargeComposerPreview({ title: file.name, subtitle: "Reading file...", icon: "&#128196;" });
 
       fileProcessingPromise = (async () => {
         try {
           if (file.type.startsWith("image/")) {
             const compressed = await compressImageFile(file, 800, 0.8);
-            showAttachmentBadge(`${file.name} — ${T.scanningImg(0)}`, compressed.dataUrl);
+            showLargeComposerPreview({ title: file.name, thumbUrl: compressed.dataUrl });
 
-            const ocrText = await runLocalOCR(compressed.dataUrl, (pct) => {
-              showAttachmentBadge(`${file.name} — ${T.scanningImg(pct)}`, compressed.dataUrl);
-            });
-
+            const ocrText = await runLocalOCR(compressed.dataUrl, () => {});
             currentAttachment = {
-              name: file.name || "pasted-image.jpg",
+              name: file.name || "image.jpg",
               kind: "image",
               mimeType: "image/jpeg",
               dataUrl: compressed.dataUrl,
-              ocrText: ocrText.slice(0, 12000),
-              dimensions: `${compressed.width}x${compressed.height}`
+              ocrText: ocrText.slice(0, 12000)
             };
-
-            const readyLabel = ocrText.length > 8
-              ? `${currentAttachment.name} (${T.imgReadyText})`
-              : `${currentAttachment.name} (${T.imgReadyVisual})`;
-            showAttachmentBadge(readyLabel, compressed.dataUrl);
+            updateComposerState();
             return;
           }
 
           if (file.type === "application/pdf" || lowerName.endsWith(".pdf")) {
-            showAttachmentBadge(`${file.name} (${T.pdfReading})`, null);
+            showLargeComposerPreview({ title: file.name, subtitle: "Reading PDF...", icon: "&#128213;" });
             await loadScriptOnce("pdfjs", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
             window.pdfjsLib.GlobalWorkerOptions.workerSrc =
               "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -2348,7 +2947,6 @@ ALL-SUBJECT MASTERY:
             }
 
             let finalText = fullText.trim();
-
             if (finalText.replace(/---\s*Page\s*\d+\s*---/g, "").trim().length < 30) {
               let ocrPagesText = "";
               const ocrLimit = Math.min(pdf.numPages, 3);
@@ -2360,7 +2958,7 @@ ALL-SUBJECT MASTERY:
                 canvas.height = viewport.height;
                 await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
                 const pageOcr = await runLocalOCR(canvas, (pct) => {
-                  showAttachmentBadge(`${file.name} — ${T.scanningPdf(pct)}`, null);
+                  showLargeComposerPreview({ title: file.name, subtitle: `Scanning PDF OCR (${pct}%)...`, icon: "&#128213;" });
                 });
                 if (pageOcr) ocrPagesText += `\n--- Scanned Page ${p} ---\n${pageOcr}`;
               }
@@ -2372,7 +2970,7 @@ ALL-SUBJECT MASTERY:
               kind: "text",
               content: finalText.slice(0, 22000) || "(PDF contained no readable text)"
             };
-            showAttachmentBadge(`${file.name} (${T.pdfPagesReady(maxPages)})`, null);
+            showLargeComposerPreview({ title: file.name, subtitle: `PDF • ${maxPages} pages ready`, icon: "&#128213;" });
             return;
           }
 
@@ -2385,7 +2983,7 @@ ALL-SUBJECT MASTERY:
               kind: "text",
               content: (res.value || "").trim().slice(0, 22000) || "(Empty Word document)"
             };
-            showAttachmentBadge(`${file.name} (${T.wordReady})`, null);
+            showLargeComposerPreview({ title: file.name, subtitle: "Word Document ready", icon: "&#128216;" });
             return;
           }
 
@@ -2405,7 +3003,7 @@ ALL-SUBJECT MASTERY:
               kind: "text",
               content: sheetText.trim().slice(0, 22000) || "(Empty Excel workbook)"
             };
-            showAttachmentBadge(`${file.name} (${T.excelReady(wb.SheetNames.length)})`, null);
+            showLargeComposerPreview({ title: file.name, subtitle: `Excel • ${wb.SheetNames.length} sheets`, icon: "&#128215;" });
             return;
           }
 
@@ -2415,40 +3013,21 @@ ALL-SUBJECT MASTERY:
             kind: "text",
             content: String(textContent).slice(0, 22000)
           };
-          showAttachmentBadge(file.name, null);
-        } catch (err) {
+          showLargeComposerPreview({ title: file.name, subtitle: "Text / Code file ready", icon: "&#128196;" });
+        } catch (_) {
           clearAttachment();
-          alert(T.fileError);
+          alert("Could not read this file. Please try another file.");
         }
       })();
     }
 
-    function showAttachmentBadge(label, thumbUrl) {
-      document.getElementById("attachmentName").innerText = label;
-      const thumb = document.getElementById("attachmentThumb");
-      if (thumbUrl) {
-        thumb.src = thumbUrl;
-        thumb.style.display = "block";
-      } else {
-        thumb.style.display = "none";
-      }
-      document.getElementById("attachmentPreview").classList.add("active");
-    }
-
-    function clearAttachment() {
-      currentAttachment = null;
-      fileProcessingPromise = null;
-      document.getElementById("attachmentThumb").style.display = "none";
-      document.getElementById("attachmentPreview").classList.remove("active");
-    }
-
     // =========================================================
-    // 6. VOICE INPUT & AUTO-LANGUAGE READ ALOUD
+    // 10. VOICE INPUT & READ ALOUD
     // =========================================================
     function toggleVoiceInput() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        alert(T.micUnsupported);
+        alert("Voice input is supported in Chrome and Edge browsers.");
         return;
       }
       const btn = document.getElementById("micBtn");
@@ -2466,7 +3045,7 @@ ALL-SUBJECT MASTERY:
       recognition.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
         userInput.value = (userInput.value ? userInput.value + " " : "") + transcript;
-        autoResize(userInput);
+        handleInputChange(userInput);
       };
       recognition.onend = () => {
         isListening = false;
@@ -2483,13 +3062,13 @@ ALL-SUBJECT MASTERY:
       if (!("speechSynthesis" in window)) return;
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        if (speakingBtn) speakingBtn.innerText = T.listen;
+        if (speakingBtn) speakingBtn.innerText = "Listen";
         if (speakingBtn === btn) {
           speakingBtn = null;
           return;
         }
       }
-      const chat = chats.find(c => c.id === currentChatId);
+      const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       if (!chat || !chat.messages[index]) return;
       const rawText = chat.messages[index].text;
       const cleanText = rawText.replace(/[#*`_~>-]/g, " ");
@@ -2498,16 +3077,16 @@ ALL-SUBJECT MASTERY:
       const utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = detected.speech || DEVICE_LOCALE;
       speakingBtn = btn;
-      btn.innerText = T.stop;
+      btn.innerText = "Stop";
       utter.onend = () => {
-        btn.innerText = T.listen;
+        btn.innerText = "Listen";
         speakingBtn = null;
       };
       window.speechSynthesis.speak(utter);
     }
 
     // =========================================================
-    // 7. ADAPTIVE STREAMING CLOUDFLARE AI PIPELINE (CHAT + SEARCH + IMAGE)
+    // 11. CLOUDFLARE WORKER PIPELINE (CHAT, LIVE SEARCH, IMAGE GEN)
     // =========================================================
     const WORKER_API_URL = "https://as-ai-api-key.amansingh70231.workers.dev";
 
@@ -2531,9 +3110,7 @@ ALL-SUBJECT MASTERY:
     }
 
     function buildWorkerMessages(chatMessages, allowVision = true, maxHistory = 16) {
-      let recent = chatMessages
-        .filter(m => !m.generatedImage)
-        .slice(-maxHistory);
+      let recent = chatMessages.filter(m => !m.generatedImage).slice(-maxHistory);
       while (recent.length > 1 && recent[0].role !== "user") {
         recent = recent.slice(1);
       }
@@ -2544,7 +3121,6 @@ ALL-SUBJECT MASTERY:
             const ocrBlock = m.attachment.ocrText && m.attachment.ocrText.length > 5
               ? `\n\n[Extracted Text from Image "${m.attachment.name}"]:\n${m.attachment.ocrText}`
               : "";
-
             if (allowVision && m.attachment.dataUrl) {
               return {
                 role: "user",
@@ -2556,12 +3132,9 @@ ALL-SUBJECT MASTERY:
             }
             return {
               role: "user",
-              content: ocrBlock
-                ? `${m.text}${ocrBlock}`
-                : `[Image attached: ${m.attachment.name}]\n${m.text}`
+              content: ocrBlock ? `${m.text}${ocrBlock}` : `[Image attached: ${m.attachment.name}]\n${m.text}`
             };
           }
-
           if (m.attachment.kind === "text" && m.attachment.content) {
             return {
               role: "user",
@@ -2569,14 +3142,10 @@ ALL-SUBJECT MASTERY:
             };
           }
         }
-        return {
-          role: m.role === "user" ? "user" : "assistant",
-          content: m.text
-        };
+        return { role: m.role === "user" ? "user" : "assistant", content: m.text };
       });
     }
 
-    // Supports BOTH real-time NDJSON streaming (new Worker) AND standard JSON (backward-compatible)
     async function callWorkerStream(messages, systemPrompt, mode, webSearch, onDelta) {
       const res = await fetch(WORKER_API_URL, {
         method: "POST",
@@ -2592,8 +3161,6 @@ ALL-SUBJECT MASTERY:
       });
 
       const contentType = (res.headers.get("content-type") || "").toLowerCase();
-
-      // Streaming NDJSON response
       if (res.ok && contentType.includes("application/x-ndjson") && res.body) {
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
@@ -2622,45 +3189,19 @@ ALL-SUBJECT MASTERY:
                 throw new Error(evt.error || "Stream error");
               }
             } catch (parseErr) {
-              if (parseErr.message && parseErr.message !== "Unexpected end of JSON input") {
-                if (trimmed.includes('"type":"error"')) throw parseErr;
-              }
+              if (trimmed.includes('"type":"error"')) throw parseErr;
             }
           }
         }
-
-        if (buffer.trim()) {
-          try {
-            const evt = JSON.parse(buffer.trim());
-            if (evt.type === "delta" && evt.text) {
-              fullText += evt.text;
-              if (onDelta) onDelta(fullText);
-            } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
-              sources = evt.sources;
-            }
-          } catch (_) {}
-        }
-
         return { text: fullText.trim(), sources };
       }
 
-      // Standard JSON response fallback
       let data = null;
-      try {
-        data = await res.json();
-      } catch (_) {
-        throw new Error(`Server HTTP ${res.status}`);
-      }
-
-      if (!res.ok || data.error) {
-        throw new Error(data.error || `HTTP ${res.status}`);
-      }
+      try { data = await res.json(); } catch (_) { throw new Error(`Server HTTP ${res.status}`); }
+      if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
       const text = (data.text || "").trim();
       if (text && onDelta) onDelta(text);
-      return {
-        text,
-        sources: Array.isArray(data.sources) ? data.sources : []
-      };
+      return { text, sources: Array.isArray(data.sources) ? data.sources : [] };
     }
 
     async function callWorkerImageGen(prompt, complexity) {
@@ -2668,31 +3209,16 @@ ALL-SUBJECT MASTERY:
       const res = await fetch(WORKER_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "generate_image",
-          prompt: cleanPrompt,
-          complexity
-        })
+        body: JSON.stringify({ action: "generate_image", prompt: cleanPrompt, complexity })
       });
 
       let data = null;
-      try {
-        data = await res.json();
-      } catch (_) {
-        throw new Error(`Image Server HTTP ${res.status}`);
-      }
-
+      try { data = await res.json(); } catch (_) { throw new Error(`Image Server HTTP ${res.status}`); }
       if (!res.ok || data.error) {
-        if (data.code === "WORKERS_AI_NOT_BOUND") {
-          throw new Error("WORKERS_AI_NOT_BOUND");
-        }
+        if (data.code === "WORKERS_AI_NOT_BOUND") throw new Error("WORKERS_AI_NOT_BOUND");
         throw new Error(data.error || `Image HTTP ${res.status}`);
       }
-
-      return {
-        imageDataUrl: data.imageDataUrl,
-        promptUsed: data.promptUsed || cleanPrompt
-      };
+      return { imageDataUrl: data.imageDataUrl, promptUsed: data.promptUsed || cleanPrompt };
     }
 
     async function runAutoAIRouter(chatMessages) {
@@ -2701,12 +3227,9 @@ ALL-SUBJECT MASTERY:
       const att = lastUserMsg?.attachment || null;
       const hasImage = !!(att && att.kind === "image");
 
-      // 1. ADAPTIVE IMAGE GENERATION ROUTE (Basic = Fast, Long/Complex = Analyzed HD)
       if (lastUserMsg?.isImageGenRequest) {
         const imgProfile = analyzeImageComplexity(userText);
-        updateTypingStatus(
-          imgProfile.complexity === "basic" ? T.generatingImgFast : T.generatingImgHD
-        );
+        updateTypingStatus(imgProfile.complexity === "basic" ? "Creating fast image..." : "Rendering HD image...");
         try {
           const imgRes = await callWorkerImageGen(userText, imgProfile.complexity);
           if (imgRes.imageDataUrl) {
@@ -2719,16 +3242,8 @@ ALL-SUBJECT MASTERY:
             };
           }
         } catch (err) {
-          if (err.message === "WORKERS_AI_NOT_BOUND") {
-            return {
-              text: `**Image Generator Setup 1 Step Baki Hai:**\n1. Cloudflare Dashboard me apna **as-ai-api-key** Worker kholo → **Settings** → **Bindings** → **+ Add binding**.\n2. **Workers AI** select karo, **Variable name** me capital **` + "`AI`" + `** likho aur **Deploy** dabao.\n3. Uske baad yahan **Retry** click karo — free Flux AI image turant ban jayegi!`,
-              sources: [],
-              isPdfReady: false,
-              modeBadge: ""
-            };
-          }
           return {
-            text: `${T.busyMsg}\n\n*(Details: ${err.message})*`,
+            text: `Could not generate image right now. Please try again.\n\n*(Details: ${err.message})*`,
             sources: [],
             isPdfReady: false,
             modeBadge: ""
@@ -2736,27 +3251,23 @@ ALL-SUBJECT MASTERY:
         }
       }
 
-      // 2. ADAPTIVE CHAT + STREAMING + LIVE SEARCH + DEEP ANALYSIS ROUTE
       const msgLang = detectMessageLang(userText);
       const wantsPdf = isPdfIntent(userText);
       const profile = analyzePromptProfile(userText, !!att, wantsPdf);
       const systemPrompt = buildSystemPrompt(msgLang, profile, wantsPdf);
 
-      if (hasImage) updateTypingStatus(T.analyzingImg);
-      else if (profile.mode === "instant" || profile.mode === "quick") updateTypingStatus(T.quickThinking);
-      else if (profile.mode === "search") updateTypingStatus(T.searching);
-      else updateTypingStatus(T.deepThinking);
+      if (hasImage) updateTypingStatus("Analyzing image...");
+      else if (profile.mode === "instant" || profile.mode === "quick") updateTypingStatus("Quick reply...");
+      else if (profile.mode === "search") updateTypingStatus("Searching live web info...");
+      else updateTypingStatus("Deep analysis in progress...");
 
-      // Prepare smooth throttled live-streaming DOM updater
       let liveEl = null;
       let pendingText = "";
       let rafScheduled = false;
 
       const handleDelta = (accumulated) => {
         pendingText = accumulated;
-        if (!liveEl) {
-          liveEl = createLiveStreamBubble();
-        }
+        if (!liveEl) liveEl = createLiveStreamBubble();
         if (!rafScheduled) {
           rafScheduled = true;
           requestAnimationFrame(() => {
@@ -2769,7 +3280,6 @@ ALL-SUBJECT MASTERY:
         }
       };
 
-      // Smaller history window for instant/quick messages makes replies much faster
       const historyLimit = profile.mode === "instant" ? 4 : (profile.mode === "quick" ? 10 : 16);
 
       try {
@@ -2777,34 +3287,23 @@ ALL-SUBJECT MASTERY:
         const result = await callWorkerStream(msgs, systemPrompt, profile.mode, profile.webSearch, handleDelta);
         removeLiveStreamBubble();
         if (result.text) {
-          return {
-            text: result.text,
-            sources: result.sources,
-            isPdfReady: wantsPdf,
-            modeBadge: profile.badge
-          };
+          return { text: result.text, sources: result.sources, isPdfReady: wantsPdf, modeBadge: profile.badge };
         }
       } catch (err) {
         removeLiveStreamBubble();
         liveEl = null;
         try {
-          showTyping(T.backupEngine);
+          showTyping("Switching to backup engine...");
           const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage, 10);
           const retryResult = await callWorkerStream(fallbackMsgs, systemPrompt, "quick", false, handleDelta);
           removeLiveStreamBubble();
           if (retryResult.text) {
-            return {
-              text: retryResult.text,
-              sources: retryResult.sources,
-              isPdfReady: wantsPdf,
-              modeBadge: profile.badge
-            };
+            return { text: retryResult.text, sources: retryResult.sources, isPdfReady: wantsPdf, modeBadge: profile.badge };
           }
         } catch (err2) {
           removeLiveStreamBubble();
-          const reason = err2?.message || err?.message || "Connection error";
           return {
-            text: `${T.busyMsg}\n\n*(Details: ${reason})*`,
+            text: `Servers or connection temporarily busy. Please check your internet and click Retry.\n\n*(Details: ${err2?.message || err?.message})*`,
             sources: [],
             isPdfReady: false,
             modeBadge: ""
@@ -2813,14 +3312,14 @@ ALL-SUBJECT MASTERY:
       }
 
       removeLiveStreamBubble();
-      return { text: T.busyMsg, sources: [], isPdfReady: false, modeBadge: "" };
+      return { text: "Please try again.", sources: [], isPdfReady: false, modeBadge: "" };
     }
 
     // =========================================================
-    // 8. SEND & REGENERATE HANDLERS
+    // 12. SEND & REGENERATE FLOW
     // =========================================================
     async function sendMessage() {
-      if (isGenerating) return;
+      if (isGenerating || sharedReadOnlyChat) return;
 
       if (fileProcessingPromise) {
         sendBtn.disabled = true;
@@ -2836,19 +3335,24 @@ ALL-SUBJECT MASTERY:
 
       let chat = chats.find(c => c.id === currentChatId);
       if (!chat) {
-        const titleBase = text || currentAttachment?.name || T.newChat;
+        const titleBase = text || currentAttachment?.name || "New Chat";
         chat = {
           id: "chat_" + Date.now(),
-          title: titleBase.slice(0, 36) + (titleBase.length > 36 ? "..." : ""),
+          title: titleBase.slice(0, 38) + (titleBase.length > 38 ? "..." : ""),
+          pinned: false,
+          notebookId: activeNotebookFilter || null,
           messages: []
         };
         chats.unshift(chat);
         currentChatId = chat.id;
       }
 
+      const finalUserText = text || "Analyze this attached file in detail and explain the key points.";
+      quickCaptureUserFacts(finalUserText);
+
       const userMsg = {
         role: "user",
-        text: text || T.defaultFilePrompt,
+        text: finalUserText,
         isImageGenRequest: wantImgGen,
         attachmentName: currentAttachment ? currentAttachment.name : null,
         thumbUrl: currentAttachment?.kind === "image" ? currentAttachment.dataUrl : null,
@@ -2860,7 +3364,9 @@ ALL-SUBJECT MASTERY:
       userInput.style.height = "auto";
       clearAttachment();
       if (imageModeActive) toggleImageMode(false);
+
       saveChats();
+      renderNotebooks();
       renderHistory();
       renderChat();
 
@@ -2868,7 +3374,7 @@ ALL-SUBJECT MASTERY:
     }
 
     async function regenerateFrom(aiIndex) {
-      if (isGenerating) return;
+      if (isGenerating || sharedReadOnlyChat) return;
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat) return;
       chat.messages = chat.messages.slice(0, aiIndex);
@@ -2880,8 +3386,9 @@ ALL-SUBJECT MASTERY:
     async function executeAIReply(chat) {
       isGenerating = true;
       sendBtn.disabled = true;
-      showTyping(T.thinking);
+      showTyping("AS AI is thinking...");
 
+      const lastUserText = chat.messages[chat.messages.length - 1]?.text || "";
       const result = await runAutoAIRouter(chat.messages);
 
       removeTyping();
@@ -2896,9 +3403,7 @@ ALL-SUBJECT MASTERY:
       });
 
       chat.messages.forEach(m => {
-        if (m.attachment && m.attachment.kind === "image") {
-          m.attachment.dataUrl = null;
-        }
+        if (m.attachment && m.attachment.kind === "image") m.attachment.dataUrl = null;
         m.thumbUrl = null;
       });
 
@@ -2907,13 +3412,18 @@ ALL-SUBJECT MASTERY:
       isGenerating = false;
       sendBtn.disabled = false;
       userInput.focus();
+
+      // Silently learn new user facts in background for future chats
+      if (result.text && !result.generatedImage) {
+        distillMemoryInBackground(lastUserText, result.text);
+      }
     }
 
     // =========================================================
-    // 9. PDF GENERATOR + IMAGE DOWNLOAD + EXPORT + MARKDOWN
+    // 13. PDF GENERATOR, DOWNLOADS & MARKDOWN FORMATTER
     // =========================================================
     function downloadGeneratedImage(index) {
-      const chat = chats.find(c => c.id === currentChatId);
+      const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       const msg = chat?.messages?.[index];
       if (!msg?.generatedImage) return;
       const ext = msg.generatedImage.startsWith("data:image/png") ? "png" : "jpg";
@@ -2924,12 +3434,7 @@ ALL-SUBJECT MASTERY:
     }
 
     function buildPrintablePdfHtml(docTitle, bodyInnerHtml) {
-      const dateLabel = new Date().toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-
+      const dateLabel = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
       return `
         <div style="font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#0f172a;background:#ffffff;padding:8px 4px;line-height:1.62;font-size:13.5px;">
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1d4ed8;padding-bottom:10px;margin-bottom:16px;">
@@ -2963,16 +3468,12 @@ ALL-SUBJECT MASTERY:
           .pdf-body .code-header, .pdf-body .copy-code-btn { display: none !important; }
           .pdf-body .inline-code { background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }
           .pdf-body img { max-width: 100%; border-radius: 8px; margin: 8px 0; }
-          .pdf-body a { color: #1d4ed8; text-decoration: underline; }
         </style>
         ${buildPrintablePdfHtml(docTitle, innerHtml)}
       `;
 
       try {
-        await loadScriptOnce(
-          "html2pdf",
-          "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
-        );
+        await loadScriptOnce("html2pdf", "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js");
         const wrapper = document.createElement("div");
         wrapper.innerHTML = styledHtml;
         await window.html2pdf()
@@ -2997,13 +3498,13 @@ ALL-SUBJECT MASTERY:
     }
 
     async function downloadMessagePDF(btn, index) {
-      const chat = chats.find(c => c.id === currentChatId);
+      const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       const msg = chat?.messages?.[index];
       if (!msg || !msg.text) return;
 
       const origText = btn.innerText;
       btn.disabled = true;
-      btn.innerText = T.makingPdf;
+      btn.innerText = "Making PDF...";
 
       const title = chat.messages[index - 1]?.text?.slice(0, 60) || chat.title || "AS AI Notes";
       const safeFile = (title.replace(/[^a-z0-9]/gi, "_").toLowerCase().slice(0, 40) || "as_ai_document") + ".pdf";
@@ -3014,9 +3515,9 @@ ALL-SUBJECT MASTERY:
     }
 
     async function exportCurrentChatPDF() {
-      const chat = chats.find(c => c.id === currentChatId);
+      const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       if (!chat || chat.messages.length === 0) {
-        alert(T.noExportChat);
+        alert("No active chat to export.");
         return;
       }
 
@@ -3046,38 +3547,41 @@ ALL-SUBJECT MASTERY:
       await generatePdfFromHtml(safeFile, chat.title, combinedHtml);
     }
 
-    function exportCurrentChat() {
-      const chat = chats.find(c => c.id === currentChatId);
-      if (!chat || chat.messages.length === 0) {
-        alert(T.noExportChat);
-        return;
-      }
-      let md = `# ${chat.title}\n\n`;
-      chat.messages.forEach(m => {
-        md += `### ${m.role === "user" ? "You" : "AS AI"}\n${m.text}\n\n---\n\n`;
-      });
-      const blob = new Blob([md], { type: "text/markdown" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${chat.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "as_ai_chat"}.md`;
-      a.click();
-    }
-
     function copyMessage(btn, index) {
-      const chat = chats.find(c => c.id === currentChatId);
+      const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       if (!chat || !chat.messages[index]) return;
       navigator.clipboard.writeText(chat.messages[index].text).then(() => {
-        btn.innerText = T.copied;
-        setTimeout(() => (btn.innerText = T.copy), 1500);
+        btn.innerText = "Copied";
+        setTimeout(() => (btn.innerText = "Copy"), 1500);
       });
     }
 
     function copyCodeBlock(btn) {
       const code = btn.closest(".code-block").querySelector("code").innerText;
       navigator.clipboard.writeText(code).then(() => {
-        btn.innerText = T.copied;
-        setTimeout(() => (btn.innerText = T.copy), 1500);
+        btn.innerText = "Copied";
+        setTimeout(() => (btn.innerText = "Copy"), 1500);
       });
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("as_ai_theme", isLight ? "light" : "dark");
+      document.getElementById("themeBtn").innerText = isLight ? "Dark" : "Light";
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("open", open);
+      document.getElementById("sidebarBackdrop").classList.toggle("open", open);
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("imageLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("imageLightbox").classList.remove("open");
     }
 
     function escapeHtml(str) {
@@ -3096,7 +3600,7 @@ ALL-SUBJECT MASTERY:
         const index = codeBlocks.length;
         const langLabel = lang || "code";
         codeBlocks.push(
-          `<div class="code-block"><div class="code-header"><span>${langLabel}</span><button class="copy-code-btn" onclick="copyCodeBlock(this)">${escapeHtml(T.copy)}</button></div><pre><code>${code.trim()}</code></pre></div>`
+          `<div class="code-block"><div class="code-header"><span>${langLabel}</span><button class="copy-code-btn" onclick="copyCodeBlock(this)">Copy</button></div><pre><code>${code.trim()}</code></pre></div>`
         );
         return `@@CODEBLOCK_${index}@@`;
       });
@@ -3147,12 +3651,68 @@ ALL-SUBJECT MASTERY:
       return safe;
     }
 
+    function setupGlobalListeners() {
+      document.addEventListener("click", () => {
+        closePlusMenu();
+        closeChatContextMenu();
+      });
+
+      let dragDepth = 0;
+      window.addEventListener("dragenter", (e) => {
+        e.preventDefault();
+        dragDepth++;
+        document.body.classList.add("drag-over");
+      });
+      window.addEventListener("dragover", (e) => e.preventDefault());
+      window.addEventListener("dragleave", () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) document.body.classList.remove("drag-over");
+      });
+      window.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dragDepth = 0;
+        document.body.classList.remove("drag-over");
+        const droppedFile = e.dataTransfer?.files?.[0];
+        if (droppedFile) processUploadedFile(droppedFile);
+      });
+
+      userInput.addEventListener("paste", (e) => {
+        const items = e.clipboardData?.items || [];
+        for (const item of items) {
+          if (item.kind === "file") {
+            const pastedFile = item.getAsFile();
+            if (pastedFile) {
+              e.preventDefault();
+              processUploadedFile(pastedFile);
+              break;
+            }
+          }
+        }
+      });
+    }
+
+    function init() {
+      if (localStorage.getItem("as_ai_theme") === "light") {
+        document.body.classList.add("light-mode");
+        document.getElementById("themeBtn").innerText = "Dark";
+      }
+      if (RTL_LANGS.has(SYS_LANG)) document.documentElement.dir = "rtl";
+
+      updateMemoryBadge();
+      checkUrlForSharedChat();
+      setupGlobalListeners();
+      renderNotebooks();
+      renderHistory();
+      renderChat();
+    }
+
     init();
   </script>
-<noscript>
+
+  <noscript>
     <section style="padding:24px;max-width:760px;margin:auto;color:#f8fafc;">
       <h1>AS AI by Aman Singh — All-in-One AI Assistant</h1>
-      <p>AS AI is a free smart assistant by Aman Singh for Accounting, GST, Income Tax, TallyPrime, Microsoft Excel, Coding, Science, AI Image Generation, 1-Click PDF creation, and PDF/Word/Excel/Image OCR reading. Please enable JavaScript to use AS AI.</p>
+      <p>AS AI is a free smart assistant by Aman Singh for Accounting, GST, Income Tax, TallyPrime, Microsoft Excel, Coding, Science, AI Image Generation, 1-Click PDF creation, and PDF/Word/Excel/Image OCR reading.</p>
     </section>
   </noscript>
 </body>
