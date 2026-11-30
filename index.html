@@ -475,7 +475,6 @@
       transition: background 0.3s ease;
     }
 
-    /* Gemini-Style Centered Welcome State */
     .main.is-welcome {
       background: radial-gradient(circle at 50% 42%, rgba(29, 78, 216, 0.22) 0%, rgba(6, 182, 212, 0.08) 32%, var(--bg-main) 70%);
     }
@@ -657,7 +656,6 @@
       color: var(--text-primary);
     }
 
-    /* Borderless Suggestion Lines Below Welcome Input */
     .welcome-suggestions {
       width: 100%;
       max-width: 720px;
@@ -772,7 +770,6 @@
       background: rgba(239, 68, 68, 0.08);
     }
 
-    /* User Message Hover/Tap Actions (Copy + Edit Prompt like Gemini) */
     .user-msg-actions {
       display: flex;
       align-items: center;
@@ -805,7 +802,6 @@
       color: var(--text-primary);
     }
 
-    /* Inline Prompt Editor */
     .edit-prompt-box {
       width: min(560px, 82vw);
       background: var(--bg-input);
@@ -929,7 +925,7 @@
       font-size: 10.5px;
       color: var(--text-secondary);
       background: rgba(148, 163, 184, 0.12);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 10px;
       margin-inline-start: auto;
     }
@@ -1101,7 +1097,7 @@
       padding: 3px 9px;
       border-radius: 14px;
       text-decoration: none;
-      max-width: 220px;
+      max-width: 240px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1132,7 +1128,7 @@
       border-color: var(--border-color);
     }
 
-    /* Clean 3 Bouncing Dots ONLY (WhatsApp Style) */
+    /* Clean 3 Bouncing Dots ONLY */
     .typing {
       display: inline-flex;
       gap: 6px;
@@ -1209,7 +1205,6 @@
       border-color: rgba(59, 130, 246, 0.65);
     }
 
-    /* Large Inside-Composer File/Image Preview Card */
     .inside-attachment-card {
       display: none;
       align-items: flex-start;
@@ -1358,7 +1353,6 @@
       transform: rotate(45deg);
     }
 
-    /* Plus Popup Menu */
     .plus-menu {
       position: absolute;
       bottom: 46px;
@@ -1434,7 +1428,6 @@
       color: var(--danger);
     }
 
-    /* Up-Arrow Send Button (Hidden until user types or attaches file) */
     .send-up-btn {
       width: 36px;
       height: 36px;
@@ -1462,9 +1455,28 @@
       transform: scale(0.93);
     }
 
-    .send-up-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    /* Stop Generating Button (Square icon) */
+    .stop-gen-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .stop-gen-btn.visible {
+      display: flex;
+    }
+
+    .stop-gen-btn:hover {
+      background: var(--danger);
     }
 
     .disclaimer {
@@ -1592,7 +1604,6 @@
       background: var(--bg-hover);
     }
 
-    /* Shared Read-Only Banner */
     .shared-banner {
       background: rgba(6, 182, 212, 0.15);
       border-bottom: 1px solid rgba(6, 182, 212, 0.35);
@@ -1608,7 +1619,6 @@
       display: flex;
     }
 
-    /* Lightbox & Backdrop */
     .lightbox {
       display: none;
       position: fixed;
@@ -1796,7 +1806,7 @@
         <button class="menu-btn" onclick="toggleSidebar(true)">&#9776;</button>
         <div class="status-badge">
           <span class="dot"></span>
-          <span id="uiTopBadge">AS AI &bull; Adaptive Turbo</span>
+          <span id="uiTopBadge">AS AI &bull; Multi-Brain Turbo</span>
         </div>
       </div>
       <div class="topbar-right">
@@ -1825,7 +1835,6 @@
           onchange="handleFileUpload(event)"
         />
 
-        <!-- Inside Composer Large File/Image Preview -->
         <div class="inside-attachment-card" id="insideAttachmentCard"></div>
 
         <div class="composer-stack">
@@ -1841,7 +1850,6 @@
             <div class="toolbar-left">
               <button class="plus-btn" id="plusMenuBtn" onclick="togglePlusMenu(event)" title="Add files or tools">+</button>
 
-              <!-- Plus Popup Menu -->
               <div class="plus-menu" id="plusMenu">
                 <button class="plus-menu-item" onclick="triggerFilePicker('image/*')">
                   <span>&#128444;</span> Upload Image
@@ -1874,15 +1882,20 @@
                   <path d="m5 12 7-7 7 7"/>
                 </svg>
               </button>
+
+              <button class="stop-gen-btn" id="stopBtn" onclick="cancelActiveGeneration(true)" title="Stop response">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="disclaimer" id="uiDisclaimer">AS AI by Aman Singh &bull; Adaptive Speed, Smart Memory, AI Image Generator &amp; 1-Click PDF.</div>
+      <div class="disclaimer" id="uiDisclaimer">AS AI by Aman Singh &bull; 5-Brain Auto-Intelligence, Live Web Search, Smart Memory &amp; 1-Click PDF.</div>
     </div>
 
-    <!-- Borderless Suggestions Below Input on Welcome Screen -->
     <div class="welcome-suggestions" id="welcomeSuggestions"></div>
   </main>
 
@@ -1932,10 +1945,10 @@
     const SUGGESTIONS = [
       { icon: "&#128202;", text: "Explain GST Input Tax Credit (Section 16) with a simple example", prompt: "Explain the key conditions to claim Input Tax Credit (ITC) under GST with a simple example." },
       { icon: "&#128200;", text: "Pass a GST Purchase Entry in TallyPrime & reconcile with XLOOKUP", prompt: "Explain how to pass a GST Purchase Entry with ITC in TallyPrime and reconcile it in Excel using XLOOKUP." },
-      { icon: "&#128196;", text: "Create structured study notes ready to download as a PDF", prompt: "Create structured study notes on GST Input Tax Credit (Section 16) ready to download as a PDF." }
+      { icon: "&#127760;", text: "Today's top India & sports headlines with live updates", prompt: "What are today's top India and sports news headlines?" }
     ];
 
-    const HINGLISH_REGEX = /\b(kya|hai|hain|kaise|kaisa|kaisi|kyu|kyun|kyon|bhai|yaar|mujhe|mereko|mera|meri|tum|tumhara|aap|aapka|aapki|karo|karna|karke|karne|samjhao|samjha|samajh|batao|bata|bataiye|nahi|nhi|chahiye|hoga|hogi|honge|raha|rahi|rahe|hoon|aur|lekin|agar|kisi|kuch|bohot|bahut|ekdum|sidha|seedha|jaldi|kaun|kahan|kitna|kitni|wala|wali|wale|duniya|sawal|jawab|pata|lagta|diya|liya|gaya|jaise|waise|bilkul|accha|achha|theek|thik|abhi|aaj|padhna|likhna|banao|banana|bande|samne|pucha|poochha|jhamela|chalo|baat|kaam|tareeka|tarika|matlab|kiska|kiski|unka|unki|iska|iski|uska|uski|hamara|hamari|humko|tumko|bolna|bolo|suno|dekho|sakta|sakti|sakte|mein|hum|tumhe|apna|apni|apne|pehle|baad|fir|phir|bhi|sirf|bas|kyuki|kyunki|maine|kiya|wo|woh|ye|yeh|padh|payega|chahu|jagah|deta|dedo)\b/gi;
+    const HINGLISH_REGEX = /\b(kya|hai|hain|kaise|kaisa|kaisi|kyu|kyun|kyon|bhai|yaar|mujhe|mereko|mera|meri|tum|tumhara|aap|aapka|aapki|karo|karna|karke|karne|samjhao|samjha|samajh|batao|bata|bataiye|nahi|nhi|chahiye|hoga|hogi|honge|raha|rahi|rahe|hoon|aur|lekin|agar|kisi|kuch|bohot|bahut|ekdum|sidha|seedha|jaldi|kaun|kahan|kitna|kitni|wala|wali|wale|duniya|sawal|jawab|pata|lagta|diya|liya|gaya|jaise|waise|bilkul|accha|achha|theek|thik|abhi|aaj|kal|padhna|likhna|banao|banana|bande|samne|pucha|poochha|jhamela|chalo|baat|kaam|tareeka|tarika|matlab|kiska|kiski|unka|unki|iska|iski|uska|uski|hamara|hamari|humko|tumko|bolna|bolo|suno|dekho|sakta|sakti|sakte|mein|hum|tumhe|apna|apni|apne|pehle|baad|fir|phir|bhi|sirf|bas|kyuki|kyunki|maine|kiya|wo|woh|ye|yeh|padh|payega|chahu|jagah|deta|dedo|thaa|tha|thi)\b/gi;
     const BANGLISH_REGEX = /\b(kemon|acho|achen|amar|tomar|apnar|koro|korbo|korchi|tumi|apni|ache|nai|bhalo|valo|kothay|keno|bolun|bolo|bujhiye|dao|diben|ki\s+korbo|eta|ota|amake|tomake|kivabe|kibhabe|ekhon|hobe|hoyeche|parbo)\b/gi;
 
     function detectMessageLang(text) {
@@ -1985,7 +1998,7 @@
     }
 
     // =========================================================
-    // 2. LONG-TERM BRAIN MEMORY ENGINE (LIGHTWEIGHT & FAST)
+    // 2. LONG-TERM BRAIN MEMORY ENGINE
     // =========================================================
     const MEMORY_STORAGE_KEY = "as_ai_brain_memory_v1";
     let brainMemory = JSON.parse(localStorage.getItem(MEMORY_STORAGE_KEY) || '{"enabled":true,"facts":[]}');
@@ -2084,13 +2097,10 @@
 
       for (const rx of patterns) {
         const m = t.match(rx);
-        if (m && m[0]) {
-          addMemoryFact(m[0].replace(/[.?!]+$/, ""), "auto");
-        }
+        if (m && m[0]) addMemoryFact(m[0].replace(/[.?!]+$/, ""), "auto");
       }
     }
 
-    // Runs silently AFTER reply finishes, only when user shares clear personal info
     async function distillMemoryInBackground(userText, aiReply) {
       if (brainMemory.enabled === false) return;
       const t = String(userText || "").trim();
@@ -2112,7 +2122,9 @@ Output ONLY new non-duplicate concise lines starting with "User ...". If none, o
             [{ role: "user", content: `User: ${t}\nAI: ${aiReply.slice(0, 220)}` }],
             extractSys,
             "instant",
+            "gemini",
             false,
+            null,
             null
           );
 
@@ -2120,9 +2132,7 @@ Output ONLY new non-duplicate concise lines starting with "User ...". If none, o
           if (out && out.toUpperCase() !== "NONE") {
             out.split("\n").forEach(line => {
               const cleaned = line.replace(/^[-*•\d.)\s]+/, "").trim();
-              if (cleaned && cleaned.toUpperCase() !== "NONE") {
-                addMemoryFact(cleaned, "auto");
-              }
+              if (cleaned && cleaned.toUpperCase() !== "NONE") addMemoryFact(cleaned, "auto");
             });
           }
         } catch (_) {}
@@ -2141,7 +2151,8 @@ Output ONLY new non-duplicate concise lines starting with "User ...". If none, o
     }
 
     // =========================================================
-    // 3. TRUE ADAPTIVE SPEED ROUTER (SIMPLE = FAST, COMPLEX = DEEP)
+    // 3. 5-BRAIN AUTO-INTELLIGENCE + ADAPTIVE SPEED ROUTER
+    //    (PERPLEXITY | CLAUDE | CHATGPT | GROK | GEMINI STYLES)
     // =========================================================
     function analyzePromptProfile(text, hasAttachment, wantsPdf) {
       const clean = String(text || "").trim();
@@ -2149,33 +2160,73 @@ Output ONLY new non-duplicate concise lines starting with "User ...". If none, o
       const words = clean.split(/\s+/).filter(Boolean).length;
       const chars = clean.length;
 
-      // Tier 0: Ultra-fast greetings & tiny casual messages
+      // 1) Instant greetings -> Ultra-fast Gemini style
       const isGreeting = !hasAttachment && words <= 5 && /^(hi+|hello+|hey+|hii+|helo|namaste|namaskar|pranam|good\s*(morning|afternoon|evening|night)|gm|gn|ok|okay|thanks|thank\s*you|thx|bye+|tata|hola|bonjour|salam|assalam.*|kaise\s*ho|kaisa\s*hai|kya\s*haal(\s*hai)?|how\s*are\s*you|who\s*are\s*you|tum\s*kaun\s*ho|aap\s*kaun\s*ho|sup|yo)[\s!?.]*$/i.test(clean);
-      if (isGreeting) return { mode: "instant", webSearch: false, badge: "⚡ Instant" };
+      if (isGreeting) {
+        return { mode: "instant", brain: "gemini", webSearch: false, badge: "⚡ Instant" };
+      }
 
-      // Check if live web info is genuinely needed
-      const needsSearch = !hasAttachment && /\b(today|latest|recent|current|live|news|update|updates|2025|2026|2027|price|stock|share\s*price|gold\s*rate|weather|score|match|winner|ipl|election|budget|amendment|notification|circular|new\s+income\s*tax|income[\s-]*tax\s*act\s*2025|new\s+act|aaj|taaza|taza|latest\s+gst|ceo\s+of|pm\s+of|president\s+of|who\s+won)\b/i.test(clean);
+      // 2) Live Web / Current Affairs / Matches / News -> Perplexity or Grok Brain
+      const isLiveCurrentAffairs = !hasAttachment && /\b(today|aaj|kal|yesterday|latest|recent|current|current\s*affairs|live|news|khabar|update|updates|2025|2026|2027|price|rate|stock|share\s*price|gold\s*rate|sensex|nifty|weather|mausam|score|match|cricket|football|ipl|fifa|premier\s*league|champions\s*league|world\s*cup|winner|jeeta|fixture|result|election|budget|amendment|notification|circular|new\s+income\s*tax|income[\s-]*tax\s*act\s*2025|new\s+act|taaza|taza|latest\s+gst|ceo\s+of|pm\s+of|president\s+of|who\s+won|abhi\s+kya|trending|viral)\b/i.test(clean);
 
-      // Deep mode ONLY for explicit depth/long-form requests, attachments, PDFs, or long multi-line prompts
-      // Normal subject words like "audit", "tax", "strategy", "report" will NOT falsely trigger slow deep mode on short questions!
+      const isGrokBuzz = /\b(trending|viral|controversy|roast|honest\s*opinion|unfiltered|buzz|twitter|x\.com|meme|cricket|football|ipl|match|match\s*tha|kaun\s*jeeta)\b/i.test(clean);
+
+      // 3) Coding / Deep Writing / Complex Law & Audit Logic -> Claude Brain
+      const isClaudeDomain = /\b(code|coding|html|css|javascript|js|python|sql|react|worker|debug|fix\s*error|bug|script|refactor|essay|article|email\s*draft|rewrite|copywriting|clause|section\s*\d+|case\s*law|audit\s*report|legal\s*opinion)\b/i.test(clean);
+
+      // 4) Structured Planning / Notes / Tally / Excel / Strategy -> ChatGPT Brain
+      const isChatGPTDomain = wantsPdf || /\b(plan|roadmap|schedule|timetable|study\s*plan|notes|summary|table|compare|difference\s*between|step\s*by\s*step|tally|tallyprime|excel|xlookup|vlookup|pivot|business\s*idea|strategy|checklist)\b/i.test(clean);
+
+      // Depth classifier: Simple short queries stay FAST; long/attached/explicit-detail queries go DEEP
       const asksForDepth = /\b(in[\s-]*depth|deep\s*dive|detailed\s+(analysis|explanation|guide|notes|plan|breakdown)|detail\s*me|full\s*analysis|comprehensive|step[\s-]*by[\s-]*step\s*(guide|tutorial|breakdown)|case\s*study|complete\s*guide|compare\s*in\s*detail|explain\s*thoroughly|vistar\s*se|poora\s*samjhao|pura\s*detail|write\s*a\s*(complete|full|long|detailed))\b/i.test(clean);
-
       const isLongPrompt = lines >= 6 || words >= 75 || chars >= 450;
+      const isDeep = hasAttachment || wantsPdf || isLongPrompt || asksForDepth;
 
-      if (hasAttachment || wantsPdf || isLongPrompt || asksForDepth) {
+      if (hasAttachment) {
+        return { mode: "deep", brain: "gemini", webSearch: false, badge: "📎 Multimodal Deep" };
+      }
+
+      if (isLiveCurrentAffairs) {
+        if (isGrokBuzz) {
+          return {
+            mode: isDeep ? "deep" : "search",
+            brain: "grok",
+            webSearch: true,
+            badge: "🔥 Live Buzz"
+          };
+        }
         return {
-          mode: "deep",
-          webSearch: needsSearch,
-          badge: needsSearch ? "🧠 Deep + Web" : "🧠 Deep Analysis"
+          mode: isDeep ? "deep" : "search",
+          brain: "perplexity",
+          webSearch: true,
+          badge: "🌐 Live Research"
         };
       }
 
-      if (needsSearch) {
-        return { mode: "search", webSearch: true, badge: "🌐 Live Web" };
+      if (isClaudeDomain) {
+        return {
+          mode: isDeep ? "deep" : "quick",
+          brain: "claude",
+          webSearch: false,
+          badge: isDeep ? "💻 Deep Logic" : "💻 Code & Logic"
+        };
       }
 
-      // Default for all normal / basic queries -> Fast Quick Response
-      return { mode: "quick", webSearch: false, badge: "⚡ Quick" };
+      if (isChatGPTDomain) {
+        return {
+          mode: isDeep ? "deep" : "quick",
+          brain: "chatgpt",
+          webSearch: false,
+          badge: isDeep ? "📋 Structured Deep" : "📋 Structured"
+        };
+      }
+
+      return {
+        mode: isDeep ? "deep" : "quick",
+        brain: "gemini",
+        webSearch: false,
+        badge: isDeep ? "🧠 Deep Analysis" : "⚡ Quick"
+      };
     }
 
     function analyzeImageComplexity(promptText) {
@@ -2188,6 +2239,21 @@ Output ONLY new non-duplicate concise lines starting with "User ...". If none, o
         return { complexity: "detailed", badge: "🎨 HD Detailed" };
       }
       return { complexity: "basic", badge: "🎨 Fast Image" };
+    }
+
+    function getBrainIntelligenceDirective(brain) {
+      switch (brain) {
+        case "perplexity":
+          return "INTELLIGENCE STYLE (Research & Live Fact Engine): Give a crisp, verified, up-to-date answer directly using the live web/news results provided. Mention exact dates, scores, numbers, or latest amendments clearly. Organize key facts with tight bullets. Never make up live results if none appear in the live data; clearly report what the latest headlines show.";
+        case "claude":
+          return "INTELLIGENCE STYLE (Precision Reasoning & Code Engine): Think with surgical precision. Deliver clean, bug-free, production-ready code or deeply logical, articulate analysis. Keep prose natural, insightful, and free of generic filler.";
+        case "chatgpt":
+          return "INTELLIGENCE STYLE (Structured Execution Engine): Organize answers with crystal-clear headings, numbered steps, Markdown tables where helpful, and practical ready-to-use examples.";
+        case "grok":
+          return "INTELLIGENCE STYLE (Real-Time Direct Engine): Be sharp, direct, lively, and up-to-the-minute using the live news context. Give straight answers on matches, trends, and current buzz without robotic hedging.";
+        default:
+          return "INTELLIGENCE STYLE (Fast Universal & Multimodal Engine): Answer immediately, clearly, and concisely. For uploaded files/images, extract key details accurately and answer straight to the point.";
+      }
     }
 
     function buildSystemPrompt(msgLang, profile, isPdfRequest, userText = "") {
@@ -2205,38 +2271,34 @@ Output ONLY new non-duplicate concise lines starting with "User ...". If none, o
         memoryBlock = `\nUSER MEMORY:\n${factsList}${pastTopics ? "\nPast Chats:\n" + pastTopics : ""}`;
       }
 
-      // Ultra-compact prompt for instant & quick modes = noticeably faster response time
       if (profile.mode === "instant") {
-        return `You are AS AI (by Aman Singh). Never mention other AI brands.
+        return `You are AS AI (by Aman Singh). Never mention OpenAI, ChatGPT, Google, Gemini, Claude, Grok, or Perplexity.
 Language: ${msgLang.instruction}
 Reply in 1-2 short, warm, direct lines.${memoryBlock}`;
       }
 
-      if (profile.mode === "quick") {
-        return `You are AS AI (by Aman Singh), a sharp, helpful assistant. Never mention other AI providers.
-Date: ${nowStr}
-Language: ${msgLang.instruction}
-Style: Crisp, direct, easy-to-read answer in short paragraphs or tight bullets. Zero fluff.${memoryBlock}`;
-      }
-
-      const depthRule = profile.mode === "search"
-        ? "Style: Crisp, accurate, up-to-date answer using live web facts."
-        : "Style: Thorough, structured, in-depth expert analysis with clear headings, tables, formulas/code, and practical examples.";
+      const brainDirective = getBrainIntelligenceDirective(profile.brain);
+      const lengthRule = profile.mode === "quick"
+        ? "LENGTH: Keep it fast, tight, and straight to the point—no unnecessary padding."
+        : profile.mode === "search"
+          ? "LENGTH: Concise, accurate, fact-dense summary grounded in today's live updates."
+          : "LENGTH: Thorough, well-structured expert breakdown covering every important angle.";
 
       const pdfInstruction = isPdfRequest
         ? `\nPDF FORMATTING: The app converts your answer to a downloadable PDF automatically. Write clean, structured publication-ready content with headings (#, ##), bullets, and Markdown tables.`
         : "";
 
-      return `You are AS AI (by Aman Singh), an advanced universal AI assistant.
-Date: ${nowStr}
-Identity: Strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, or backend models.
+      return `You are AS AI (created by Aman Singh), an advanced all-in-one AI assistant.
+Date (India): ${nowStr}
+Identity: Strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, Grok, Perplexity, or backend models.
 Language: ${msgLang.instruction}
-${depthRule}${memoryBlock}
-Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding, Science, Math, Strategy & Document/OCR analysis.${pdfInstruction}`;
+${brainDirective}
+${lengthRule}${memoryBlock}
+Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding, Science, Math, Current Affairs, Sports & Document/OCR reading.${pdfInstruction}`;
     }
 
     // =========================================================
-    // 4. STATE: CHATS, NOTEBOOKS, PINS, SHARED VIEW
+    // 4. STATE + ABORT / ANTI-STUCK CONTROLLER
     // =========================================================
     const STORAGE_KEY = "as_ai_auto_chats_v4";
     const NOTEBOOKS_KEY = "as_ai_notebooks_v1";
@@ -2251,6 +2313,10 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     let editingMessageIndex = null;
 
     let isGenerating = false;
+    let activeAbortController = null;
+    let activeRequestToken = 0;
+    let currentStreamedPartial = "";
+
     let imageModeActive = false;
     let currentAttachment = null;
     let fileProcessingPromise = null;
@@ -2266,6 +2332,45 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     const notebooksListEl = document.getElementById("notebooksList");
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    function cancelActiveGeneration(keepPartial = false) {
+      if (!isGenerating && !activeAbortController) return;
+
+      const partial = currentStreamedPartial.trim();
+      const targetChatId = currentChatId;
+
+      activeRequestToken++;
+      if (activeAbortController) {
+        try { activeAbortController.abort(); } catch (_) {}
+        activeAbortController = null;
+      }
+
+      isGenerating = false;
+      currentStreamedPartial = "";
+      removeTyping();
+      removeLiveStreamBubble();
+      sendBtn.disabled = false;
+
+      if (keepPartial && partial && targetChatId) {
+        const chat = chats.find(c => c.id === targetChatId);
+        if (chat) {
+          chat.messages.push({
+            role: "ai",
+            text: partial + "\n\n*(Stopped)*",
+            generatedImage: null,
+            sources: [],
+            isPdfReady: false,
+            isError: false,
+            modeBadge: ""
+          });
+          saveChats();
+          renderChat();
+        }
+      }
+
+      updateComposerState();
+    }
 
     function loadScriptOnce(key, src) {
       if (loadedLibs[key]) return loadedLibs[key];
@@ -2304,13 +2409,19 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     // =========================================================
-    // 5. COMPOSER CONTROLS (+ MENU, DYNAMIC SEND, MOBILE ENTER)
+    // 5. COMPOSER CONTROLS (+ MENU, SEND/STOP, MOBILE ENTER)
     // =========================================================
     function updateComposerState() {
       const hasText = userInput.value.trim().length > 0;
       const hasFile = !!currentAttachment;
-      const sendUpBtn = document.getElementById("sendBtn");
-      sendUpBtn.classList.toggle("visible", hasText || hasFile);
+
+      if (isGenerating) {
+        sendBtn.classList.remove("visible");
+        stopBtn.classList.add("visible");
+      } else {
+        stopBtn.classList.remove("visible");
+        sendBtn.classList.toggle("visible", hasText || hasFile);
+      }
 
       const activeChat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       const hasMessages = !!(activeChat && activeChat.messages && activeChat.messages.length > 0);
@@ -2329,9 +2440,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
 
     function handleKey(e) {
       if (e.key === "Enter") {
-        // Mobile / Touch: Enter changes paragraph/line
         if (IS_MOBILE_TOUCH()) return;
-        // Desktop / Laptop: Enter sends, Shift+Enter adds new line
         if (!e.shiftKey) {
           e.preventDefault();
           sendMessage();
@@ -2543,6 +2652,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       const id = contextMenuChatId;
       closeChatContextMenu();
       if (!id) return;
+      if (currentChatId === id) cancelActiveGeneration(false);
       chats = chats.filter(c => c.id !== id);
       if (currentChatId === id) currentChatId = null;
       saveChats();
@@ -2632,6 +2742,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     function exitSharedView() {
+      cancelActiveGeneration(false);
       sharedReadOnlyChat = null;
       history.replaceState(null, "", location.pathname + location.search);
       document.getElementById("sharedBanner").classList.remove("active");
@@ -2707,9 +2818,11 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     // 8. SIDEBAR, CHAT VIEW & INLINE EDIT PROMPT
     // =========================================================
     function startNewChat() {
+      cancelActiveGeneration(false);
       if (sharedReadOnlyChat) {
-        exitSharedView();
-        return;
+        sharedReadOnlyChat = null;
+        history.replaceState(null, "", location.pathname + location.search);
+        document.getElementById("sharedBanner").classList.remove("active");
       }
       editingMessageIndex = null;
       currentChatId = null;
@@ -2722,6 +2835,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     function selectChat(id) {
+      cancelActiveGeneration(false);
       if (sharedReadOnlyChat) {
         sharedReadOnlyChat = null;
         document.getElementById("sharedBanner").classList.remove("active");
@@ -2735,6 +2849,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
 
     function clearAllChats() {
       if (!confirm("Delete all chat history?")) return;
+      cancelActiveGeneration(false);
       chats = [];
       currentChatId = null;
       editingMessageIndex = null;
@@ -2826,7 +2941,8 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     function startEditUserMessage(index) {
-      if (isGenerating || sharedReadOnlyChat) return;
+      if (sharedReadOnlyChat) return;
+      cancelActiveGeneration(false);
       editingMessageIndex = index;
       renderChat();
     }
@@ -2848,7 +2964,8 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     async function submitEditedUserMessage(index) {
-      if (isGenerating || sharedReadOnlyChat) return;
+      if (sharedReadOnlyChat) return;
+      cancelActiveGeneration(false);
       const chat = chats.find(c => c.id === currentChatId);
       const textarea = document.getElementById("inlineEditTextarea");
       if (!chat || !textarea || !chat.messages[index]) return;
@@ -2860,12 +2977,10 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       origMsg.text = updatedText;
       origMsg.isImageGenRequest = isImageGenIntent(updatedText, !!origMsg.attachment, false);
 
-      // Update chat title if the first message was edited
       if (index === 0) {
         chat.title = updatedText.slice(0, 38) + (updatedText.length > 38 ? "..." : "");
       }
 
-      // Discard old replies after this edited prompt & regenerate fresh
       chat.messages = chat.messages.slice(0, index + 1);
       editingMessageIndex = null;
       quickCaptureUserFacts(updatedText);
@@ -2881,7 +2996,6 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       row.className = "message-row " + msg.role;
 
       if (msg.role === "user") {
-        // Inline Edit Prompt Mode
         if (editingMessageIndex === index && !sharedReadOnlyChat) {
           row.innerHTML = `
             <div class="edit-prompt-box">
@@ -2971,7 +3085,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
             .slice(0, 5)
             .map(s => `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title)}">&#128279; ${escapeHtml(s.title)}</a>`)
             .join("");
-          sourcesHtml = `<div class="sources-box"><span class="sources-label">Web Refs:</span>${chips}</div>`;
+          sourcesHtml = `<div class="sources-box"><span class="sources-label">Sources:</span>${chips}</div>`;
         }
 
         const activeChat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
@@ -3008,7 +3122,6 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       chatInner.appendChild(row);
     }
 
-    // Clean 3 dots ONLY — no status text next to dots
     function showTyping() {
       removeTyping();
       const row = document.createElement("div");
@@ -3334,7 +3447,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     // =========================================================
-    // 11. CLOUDFLARE WORKER PIPELINE (ADAPTIVE CHAT + IMAGE)
+    // 11. CLOUDFLARE WORKER PIPELINE (WITH TIMEOUT + ABORT PROTECTION)
     // =========================================================
     const WORKER_API_URL = "https://as-ai-api-key.amansingh70231.workers.dev";
 
@@ -3396,105 +3509,152 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       });
     }
 
-    async function callWorkerStream(messages, systemPrompt, mode, webSearch, onDelta) {
-      const res = await fetch(WORKER_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "chat",
-          stream: true,
-          mode,
-          messages,
-          systemPrompt,
-          webSearch
-        })
-      });
+    async function callWorkerStream(messages, systemPrompt, mode, brain, webSearch, onDelta, externalSignal) {
+      const localCtrl = new AbortController();
+      const timeoutMs = mode === "deep" ? 36000 : 20000;
+      let timedOut = false;
 
-      const contentType = (res.headers.get("content-type") || "").toLowerCase();
-      if (res.ok && contentType.includes("application/x-ndjson") && res.body) {
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        let fullText = "";
-        let sources = [];
+      const timer = setTimeout(() => {
+        timedOut = true;
+        localCtrl.abort();
+      }, timeoutMs);
 
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() || "";
+      const onExternalAbort = () => localCtrl.abort();
+      if (externalSignal) {
+        if (externalSignal.aborted) {
+          clearTimeout(timer);
+          throw new DOMException("Aborted", "AbortError");
+        }
+        externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+      }
 
-          for (const line of lines) {
-            const trimmed = line.trim();
-            if (!trimmed) continue;
+      try {
+        const res = await fetch(WORKER_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: localCtrl.signal,
+          body: JSON.stringify({
+            action: "chat",
+            stream: true,
+            mode,
+            brain,
+            messages,
+            systemPrompt,
+            webSearch
+          })
+        });
+
+        const contentType = (res.headers.get("content-type") || "").toLowerCase();
+        if (res.ok && contentType.includes("application/x-ndjson") && res.body) {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          let fullText = "";
+          let sources = [];
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop() || "";
+
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed) continue;
+              try {
+                const evt = JSON.parse(trimmed);
+                if (evt.type === "delta" && evt.text) {
+                  fullText += evt.text;
+                  if (onDelta) onDelta(fullText);
+                } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
+                  sources = evt.sources;
+                } else if (evt.type === "error") {
+                  throw new Error(evt.error || "Stream error");
+                }
+              } catch (parseErr) {
+                if (trimmed.includes('"type":"error"')) throw parseErr;
+              }
+            }
+          }
+
+          if (buffer.trim()) {
             try {
-              const evt = JSON.parse(trimmed);
+              const evt = JSON.parse(buffer.trim());
               if (evt.type === "delta" && evt.text) {
                 fullText += evt.text;
                 if (onDelta) onDelta(fullText);
               } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
                 sources = evt.sources;
-              } else if (evt.type === "error") {
-                throw new Error(evt.error || "Stream error");
               }
-            } catch (parseErr) {
-              if (trimmed.includes('"type":"error"')) throw parseErr;
-            }
+            } catch (_) {}
           }
+
+          return { text: fullText.trim(), sources };
         }
 
-        if (buffer.trim()) {
-          try {
-            const evt = JSON.parse(buffer.trim());
-            if (evt.type === "delta" && evt.text) {
-              fullText += evt.text;
-              if (onDelta) onDelta(fullText);
-            } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
-              sources = evt.sources;
-            }
-          } catch (_) {}
+        let data = null;
+        try { data = await res.json(); } catch (_) { throw new Error(`Server HTTP ${res.status}`); }
+        if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+        const text = (data.text || "").trim();
+        if (text && onDelta) onDelta(text);
+        return { text, sources: Array.isArray(data.sources) ? data.sources : [] };
+      } catch (err) {
+        if (timedOut) throw new Error("Response took too long (timeout)");
+        throw err;
+      } finally {
+        clearTimeout(timer);
+        if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
+      }
+    }
+
+    async function callWorkerImageGen(prompt, complexity, externalSignal) {
+      const localCtrl = new AbortController();
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        localCtrl.abort();
+      }, 45000);
+
+      const onExternalAbort = () => localCtrl.abort();
+      if (externalSignal) externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+
+      try {
+        const cleanPrompt = String(prompt || "").replace(/^\/(image|img|draw)\s+/i, "").trim();
+        const res = await fetch(WORKER_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: localCtrl.signal,
+          body: JSON.stringify({ action: "generate_image", prompt: cleanPrompt, complexity })
+        });
+
+        let data = null;
+        try { data = await res.json(); } catch (_) { throw new Error(`Image Server HTTP ${res.status}`); }
+        if (!res.ok || data.error) {
+          if (data.code === "WORKERS_AI_NOT_BOUND") throw new Error("WORKERS_AI_NOT_BOUND");
+          throw new Error(data.error || `Image HTTP ${res.status}`);
         }
-
-        return { text: fullText.trim(), sources };
+        return { imageDataUrl: data.imageDataUrl, promptUsed: data.promptUsed || cleanPrompt };
+      } catch (err) {
+        if (timedOut) throw new Error("Image generation timeout");
+        throw err;
+      } finally {
+        clearTimeout(timer);
+        if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
       }
-
-      let data = null;
-      try { data = await res.json(); } catch (_) { throw new Error(`Server HTTP ${res.status}`); }
-      if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
-      const text = (data.text || "").trim();
-      if (text && onDelta) onDelta(text);
-      return { text, sources: Array.isArray(data.sources) ? data.sources : [] };
     }
 
-    async function callWorkerImageGen(prompt, complexity) {
-      const cleanPrompt = String(prompt || "").replace(/^\/(image|img|draw)\s+/i, "").trim();
-      const res = await fetch(WORKER_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "generate_image", prompt: cleanPrompt, complexity })
-      });
-
-      let data = null;
-      try { data = await res.json(); } catch (_) { throw new Error(`Image Server HTTP ${res.status}`); }
-      if (!res.ok || data.error) {
-        if (data.code === "WORKERS_AI_NOT_BOUND") throw new Error("WORKERS_AI_NOT_BOUND");
-        throw new Error(data.error || `Image HTTP ${res.status}`);
-      }
-      return { imageDataUrl: data.imageDataUrl, promptUsed: data.promptUsed || cleanPrompt };
-    }
-
-    async function runAutoAIRouter(chatMessages) {
+    async function runAutoAIRouter(chatMessages, signal) {
       const lastUserMsg = chatMessages[chatMessages.length - 1];
       const userText = lastUserMsg?.text || "";
       const att = lastUserMsg?.attachment || null;
       const hasImage = !!(att && att.kind === "image");
 
-      // 1. ADAPTIVE IMAGE GENERATION (Simple = Fast, Detailed = Thoughtful HD)
+      // 1. ADAPTIVE IMAGE GENERATION
       if (lastUserMsg?.isImageGenRequest) {
         const imgProfile = analyzeImageComplexity(userText);
         try {
-          const imgRes = await callWorkerImageGen(userText, imgProfile.complexity);
+          const imgRes = await callWorkerImageGen(userText, imgProfile.complexity, signal);
           if (imgRes.imageDataUrl) {
             return {
               text: imgRes.promptUsed,
@@ -3506,6 +3666,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
             };
           }
         } catch (err) {
+          if (err.name === "AbortError") throw err;
           return {
             text: `Network ya server issue ki wajah se image generate nahi ho paayi. Neeche Retry ya Edit Prompt tap karein.\n\n*(Details: ${err.message})*`,
             sources: [],
@@ -3516,7 +3677,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
         }
       }
 
-      // 2. ADAPTIVE CHAT PIPELINE (Instant/Quick = Fast, Deep = Thoughtful)
+      // 2. 5-BRAIN ADAPTIVE CHAT PIPELINE
       const msgLang = detectMessageLang(userText);
       const wantsPdf = isPdfIntent(userText);
       const profile = analyzePromptProfile(userText, !!att, wantsPdf);
@@ -3527,13 +3688,15 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       let rafScheduled = false;
 
       const handleDelta = (accumulated) => {
+        if (signal?.aborted) return;
         pendingText = accumulated;
+        currentStreamedPartial = accumulated;
         if (!liveEl) liveEl = createLiveStreamBubble();
         if (!rafScheduled) {
           rafScheduled = true;
           requestAnimationFrame(() => {
             rafScheduled = false;
-            if (liveEl) {
+            if (liveEl && !signal?.aborted) {
               liveEl.innerHTML = formatMarkdown(pendingText) + '<span class="stream-cursor"></span>';
               scrollToBottom(false);
             }
@@ -3545,7 +3708,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
 
       try {
         const msgs = buildWorkerMessages(chatMessages, true, historyLimit);
-        const result = await callWorkerStream(msgs, systemPrompt, profile.mode, profile.webSearch, handleDelta);
+        const result = await callWorkerStream(msgs, systemPrompt, profile.mode, profile.brain, profile.webSearch, handleDelta, signal);
         removeLiveStreamBubble();
         if (result.text) {
           return {
@@ -3557,12 +3720,13 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
           };
         }
       } catch (err) {
+        if (err.name === "AbortError") throw err;
         removeLiveStreamBubble();
         liveEl = null;
         try {
           showTyping();
           const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage, 6);
-          const retryResult = await callWorkerStream(fallbackMsgs, systemPrompt, "quick", false, handleDelta);
+          const retryResult = await callWorkerStream(fallbackMsgs, systemPrompt, "quick", profile.brain, profile.webSearch, handleDelta, signal);
           removeLiveStreamBubble();
           if (retryResult.text) {
             return {
@@ -3574,6 +3738,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
             };
           }
         } catch (err2) {
+          if (err2.name === "AbortError") throw err2;
           removeLiveStreamBubble();
           return {
             text: `Network ya server temporarily busy hai. Connection check karke Retry ya Edit Prompt dabaiye.\n\n*(Details: ${err2?.message || err?.message})*`,
@@ -3599,7 +3764,8 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     // 12. SEND & REGENERATE FLOW
     // =========================================================
     async function sendMessage() {
-      if (isGenerating || sharedReadOnlyChat) return;
+      if (sharedReadOnlyChat) return;
+      if (isGenerating) cancelActiveGeneration(true);
 
       if (fileProcessingPromise) {
         sendBtn.disabled = true;
@@ -3655,7 +3821,8 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     async function regenerateFrom(aiIndex) {
-      if (isGenerating || sharedReadOnlyChat) return;
+      if (sharedReadOnlyChat) return;
+      cancelActiveGeneration(false);
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat) return;
       editingMessageIndex = null;
@@ -3666,38 +3833,70 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     async function executeAIReply(chat) {
+      const reqToken = ++activeRequestToken;
+      const controller = new AbortController();
+      activeAbortController = controller;
+      currentStreamedPartial = "";
+
       isGenerating = true;
-      sendBtn.disabled = true;
+      updateComposerState();
       showTyping();
 
       const lastUserText = chat.messages[chat.messages.length - 1]?.text || "";
-      const result = await runAutoAIRouter(chat.messages);
 
-      removeTyping();
-      removeLiveStreamBubble();
-      chat.messages.push({
-        role: "ai",
-        text: result.text || "",
-        generatedImage: result.generatedImage || null,
-        sources: result.sources || [],
-        isPdfReady: !!result.isPdfReady,
-        isError: !!result.isError,
-        modeBadge: result.modeBadge || ""
-      });
+      try {
+        const result = await runAutoAIRouter(chat.messages, controller.signal);
 
-      chat.messages.forEach(m => {
-        if (m.attachment && m.attachment.kind === "image") m.attachment.dataUrl = null;
-        m.thumbUrl = null;
-      });
+        // If user switched chat, clicked + New, or pressed Stop, ignore stale result
+        if (reqToken !== activeRequestToken) return;
 
-      saveChats();
-      renderChat();
-      isGenerating = false;
-      sendBtn.disabled = false;
-      if (!IS_MOBILE_TOUCH()) userInput.focus();
+        removeTyping();
+        removeLiveStreamBubble();
+        chat.messages.push({
+          role: "ai",
+          text: result.text || "",
+          generatedImage: result.generatedImage || null,
+          sources: result.sources || [],
+          isPdfReady: !!result.isPdfReady,
+          isError: !!result.isError,
+          modeBadge: result.modeBadge || ""
+        });
 
-      if (result.text && !result.generatedImage && !result.isError) {
-        distillMemoryInBackground(lastUserText, result.text);
+        chat.messages.forEach(m => {
+          if (m.attachment && m.attachment.kind === "image") m.attachment.dataUrl = null;
+          m.thumbUrl = null;
+        });
+
+        saveChats();
+        renderChat();
+
+        if (result.text && !result.generatedImage && !result.isError) {
+          distillMemoryInBackground(lastUserText, result.text);
+        }
+      } catch (err) {
+        if (err.name === "AbortError" || reqToken !== activeRequestToken) return;
+        removeTyping();
+        removeLiveStreamBubble();
+        chat.messages.push({
+          role: "ai",
+          text: "Network error. Neeche Retry ya Edit Prompt tap karein.",
+          generatedImage: null,
+          sources: [],
+          isPdfReady: false,
+          isError: true,
+          modeBadge: ""
+        });
+        saveChats();
+        renderChat();
+      } finally {
+        if (reqToken === activeRequestToken) {
+          isGenerating = false;
+          activeAbortController = null;
+          currentStreamedPartial = "";
+          sendBtn.disabled = false;
+          updateComposerState();
+          if (!IS_MOBILE_TOUCH()) userInput.focus();
+        }
       }
     }
 
