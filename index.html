@@ -715,6 +715,13 @@
       justify-content: flex-end;
     }
 
+    .user-msg-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      max-width: 85%;
+    }
+
     .avatar {
       width: 32px;
       height: 32px;
@@ -743,6 +750,10 @@
       word-wrap: break-word;
     }
 
+    .user-msg-col .bubble {
+      max-width: 100%;
+    }
+
     .message-row.user .bubble {
       background: var(--user-bubble);
       color: #ffffff;
@@ -754,6 +765,136 @@
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       border-start-start-radius: 4px;
+    }
+
+    .message-row.ai .bubble.error-bubble {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    /* User Message Hover/Tap Actions (Copy + Edit Prompt like Gemini) */
+    .user-msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      opacity: 0.72;
+      transition: opacity 0.15s ease;
+    }
+
+    .message-row.user:hover .user-msg-actions {
+      opacity: 1;
+    }
+
+    .user-action-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .user-action-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* Inline Prompt Editor */
+    .edit-prompt-box {
+      width: min(560px, 82vw);
+      background: var(--bg-input);
+      border: 1.5px solid var(--accent-1);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-prompt-textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 14.5px;
+      line-height: 1.55;
+      resize: vertical;
+      min-height: 54px;
+      max-height: 220px;
+    }
+
+    .edit-prompt-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .edit-cancel-btn {
+      padding: 6px 13px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .edit-cancel-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .edit-send-btn {
+      padding: 6px 15px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent-1);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .edit-send-btn:hover {
+      background: #2563eb;
+    }
+
+    .error-retry-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .error-action-btn {
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .error-action-btn.primary {
+      background: var(--accent-1);
+      border-color: var(--accent-1);
+      color: #ffffff;
+    }
+
+    .error-action-btn:hover {
+      opacity: 0.9;
     }
 
     .msg-thumb {
@@ -991,32 +1132,28 @@
       border-color: var(--border-color);
     }
 
+    /* Clean 3 Bouncing Dots ONLY (WhatsApp Style) */
     .typing {
-      display: flex;
-      gap: 5px;
+      display: inline-flex;
+      gap: 6px;
       padding: 6px 4px;
       align-items: center;
     }
 
-    .typing span {
-      width: 7px;
-      height: 7px;
+    .typing-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent-2);
+      display: inline-block;
       animation: bounce 1.2s infinite ease-in-out;
     }
 
-    .typing span:nth-child(2) { animation-delay: 0.2s; }
-    .typing span:nth-child(3) { animation-delay: 0.4s; }
-
-    .typing-status {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-inline-start: 8px;
-    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
     @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.35; }
       40% { transform: scale(1); opacity: 1; }
     }
 
@@ -1072,7 +1209,7 @@
       border-color: rgba(59, 130, 246, 0.65);
     }
 
-    /* Large Inside-Composer File/Image Preview Card (Like Gemini) */
+    /* Large Inside-Composer File/Image Preview Card */
     .inside-attachment-card {
       display: none;
       align-items: flex-start;
@@ -1157,14 +1294,6 @@
       background: var(--danger);
     }
 
-    /* Composer Textarea & Bottom Control Row */
-    .composer-main-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      width: 100%;
-    }
-
     .composer-stack {
       display: flex;
       flex-direction: column;
@@ -1229,7 +1358,7 @@
       transform: rotate(45deg);
     }
 
-    /* Plus Popup Menu (Gemini Style) */
+    /* Plus Popup Menu */
     .plus-menu {
       position: absolute;
       bottom: 46px;
@@ -1349,7 +1478,7 @@
       display: none;
     }
 
-    /* ================= MODALS (MEMORY / NOTEBOOK / SHARE) ================= */
+    /* ================= MODALS ================= */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -1531,7 +1660,8 @@
       .menu-btn {
         display: inline-block;
       }
-      .bubble {
+      .bubble,
+      .user-msg-col {
         max-width: 93%;
       }
       .welcome-hero h1 {
@@ -1666,7 +1796,7 @@
         <button class="menu-btn" onclick="toggleSidebar(true)">&#9776;</button>
         <div class="status-badge">
           <span class="dot"></span>
-          <span id="uiTopBadge">AS AI &bull; Smart Memory</span>
+          <span id="uiTopBadge">AS AI &bull; Adaptive Turbo</span>
         </div>
       </div>
       <div class="topbar-right">
@@ -1749,7 +1879,7 @@
         </div>
       </div>
 
-      <div class="disclaimer" id="uiDisclaimer">AS AI by Aman Singh &bull; Smart Memory, AI Image Generator, 1-Click PDF &amp; Live Search.</div>
+      <div class="disclaimer" id="uiDisclaimer">AS AI by Aman Singh &bull; Adaptive Speed, Smart Memory, AI Image Generator &amp; 1-Click PDF.</div>
     </div>
 
     <!-- Borderless Suggestions Below Input on Welcome Screen -->
@@ -1855,7 +1985,7 @@
     }
 
     // =========================================================
-    // 2. LONG-TERM BRAIN MEMORY ENGINE (CROSS-CHAT HUMAN MEMORY)
+    // 2. LONG-TERM BRAIN MEMORY ENGINE (LIGHTWEIGHT & FAST)
     // =========================================================
     const MEMORY_STORAGE_KEY = "as_ai_brain_memory_v1";
     let brainMemory = JSON.parse(localStorage.getItem(MEMORY_STORAGE_KEY) || '{"enabled":true,"facts":[]}');
@@ -1941,15 +2071,14 @@
       `).join("");
     }
 
-    // Fast local extraction + background AI memory distillation
     function quickCaptureUserFacts(userText) {
       if (brainMemory.enabled === false) return;
       const t = String(userText || "").trim();
       if (t.length < 6 || t.length > 500) return;
 
       const patterns = [
-        /(?:my name is|i am|mera naam|main)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})/i,
-        /(?:i live in|i am from|main\s+([a-zA-Z]+)\s+se\s+hu|rehta\s+hu)\s*([a-zA-Z\s,]{2,30})/i,
+        /(?:my name is|mera naam)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})/i,
+        /(?:i live in|i am from)\s+([a-zA-Z\s,]{2,35})/i,
         /(?:remember that|yaad rakhna|note that|keep in mind)\s+(.{6,160})/i
       ];
 
@@ -1961,44 +2090,43 @@
       }
     }
 
+    // Runs silently AFTER reply finishes, only when user shares clear personal info
     async function distillMemoryInBackground(userText, aiReply) {
       if (brainMemory.enabled === false) return;
       const t = String(userText || "").trim();
-      if (t.length < 8) return;
+      if (t.length < 12) return;
 
-      // Only invoke background extractor when message looks personal, factual about the user, or explicit
-      const looksPersonal = /\b(i\b|my\b|me\b|mine\b|mera|meri|mere|main|mujhe|hum|hamara|name|naam|work|job|business|study|studying|course|exam|ca\b|b\.?com|teacher|trainer|live|city|from|like|love|prefer|hate|project|goal|remember|yaad)\b/i.test(t);
-      if (!looksPersonal) return;
+      const sharesPersonalFact = /\b(my name|mera naam|i am a|i work|my job|my business|i study|i live|i am from|i teach|my channel|my exam|remember|yaad rakh|main\s+\w+\s+(hu|hoon|karta|karti|rehta|rehti|padhta|padhti|padhata))\b/i.test(t);
+      if (!sharesPersonalFact) return;
 
-      try {
-        const existingSummary = brainMemory.facts.slice(0, 25).map(f => "- " + f.text).join("\n") || "None";
-        const extractSys = `You are a silent memory extractor. Extract ONLY durable personal facts, preferences, profession, education, location, projects, or explicit instructions stated by the USER in this turn.
-Already saved facts:
+      setTimeout(async () => {
+        if (isGenerating) return;
+        try {
+          const existingSummary = brainMemory.facts.slice(0, 20).map(f => "- " + f.text).join("\n") || "None";
+          const extractSys = `Silent memory extractor. Extract ONLY durable personal facts stated by the USER (name, profession, study, location, projects, preferences).
+Already saved:
 ${existingSummary}
+Output ONLY new non-duplicate concise lines starting with "User ...". If none, output strictly: NONE`;
 
-Rules:
-- Output ONLY new, non-duplicate concise facts (one per line, third-person "User ...").
-- If there are NO new durable personal facts to save, output strictly: NONE
-- Never invent anything.`;
+          const res = await callWorkerStream(
+            [{ role: "user", content: `User: ${t}\nAI: ${aiReply.slice(0, 220)}` }],
+            extractSys,
+            "instant",
+            false,
+            null
+          );
 
-        const res = await callWorkerStream(
-          [{ role: "user", content: `User message: ${t}\nAssistant reply: ${aiReply.slice(0, 300)}` }],
-          extractSys,
-          "instant",
-          false,
-          null
-        );
-
-        const out = (res?.text || "").trim();
-        if (out && out.toUpperCase() !== "NONE") {
-          out.split("\n").forEach(line => {
-            const cleaned = line.replace(/^[-*•\d.)\s]+/, "").trim();
-            if (cleaned && cleaned.toUpperCase() !== "NONE") {
-              addMemoryFact(cleaned, "auto");
-            }
-          });
-        }
-      } catch (_) {}
+          const out = (res?.text || "").trim();
+          if (out && out.toUpperCase() !== "NONE") {
+            out.split("\n").forEach(line => {
+              const cleaned = line.replace(/^[-*•\d.)\s]+/, "").trim();
+              if (cleaned && cleaned.toUpperCase() !== "NONE") {
+                addMemoryFact(cleaned, "auto");
+              }
+            });
+          }
+        } catch (_) {}
+      }, 1500);
     }
 
     function getRecentCrossChatContext() {
@@ -2008,12 +2136,12 @@ Rules:
       if (otherChats.length === 0) return "";
       return otherChats.map(c => {
         const firstUser = c.messages.find(m => m.role === "user")?.text || "";
-        return `- [${c.title}]: ${firstUser.slice(0, 110)}`;
+        return `- [${c.title}]: ${firstUser.slice(0, 100)}`;
       }).join("\n");
     }
 
     // =========================================================
-    // 3. ADAPTIVE COMPLEXITY & SYSTEM PROMPT BUILDER
+    // 3. TRUE ADAPTIVE SPEED ROUTER (SIMPLE = FAST, COMPLEX = DEEP)
     // =========================================================
     function analyzePromptProfile(text, hasAttachment, wantsPdf) {
       const clean = String(text || "").trim();
@@ -2021,17 +2149,32 @@ Rules:
       const words = clean.split(/\s+/).filter(Boolean).length;
       const chars = clean.length;
 
+      // Tier 0: Ultra-fast greetings & tiny casual messages
       const isGreeting = !hasAttachment && words <= 5 && /^(hi+|hello+|hey+|hii+|helo|namaste|namaskar|pranam|good\s*(morning|afternoon|evening|night)|gm|gn|ok|okay|thanks|thank\s*you|thx|bye+|tata|hola|bonjour|salam|assalam.*|kaise\s*ho|kaisa\s*hai|kya\s*haal(\s*hai)?|how\s*are\s*you|who\s*are\s*you|tum\s*kaun\s*ho|aap\s*kaun\s*ho|sup|yo)[\s!?.]*$/i.test(clean);
       if (isGreeting) return { mode: "instant", webSearch: false, badge: "⚡ Instant" };
 
-      const needsSearch = !hasAttachment && /\b(today|latest|recent|current|currently|now|live|news|update|updates|2025|2026|2027|price|stock|share\s*price|gold\s*rate|weather|score|match|winner|ipl|election|budget|amendment|notification|circular|new\s+income\s*tax|income[\s-]*tax\s*act\s*2025|new\s+act|new\s+law|new\s+rule|section\s*\d+|aaj|abhi|taaza|taza|naya|naye|latest\s+gst|ceo\s+of|pm\s+of|president\s+of|who\s+won)\b/i.test(clean);
-      const asksForDepth = /\b(in[\s-]*depth|deep\s*dive|detailed|detail\s*me|full\s*analysis|analyze|analyse|analysis|comprehensive|step[\s-]*by[\s-]*step|case\s*study|complete\s*guide|audit|compare\s*in\s*detail|full\s*notes|study\s*notes|research|report|explain\s*thoroughly|vistar\s*se|poora\s*samjhao|pura\s*detail|write\s*a\s*(complete|full|long)|essay|project|business\s*plan|strategy|roadmap)\b/i.test(clean);
-      const isLongPrompt = lines >= 8 || words >= 95 || chars >= 550;
+      // Check if live web info is genuinely needed
+      const needsSearch = !hasAttachment && /\b(today|latest|recent|current|live|news|update|updates|2025|2026|2027|price|stock|share\s*price|gold\s*rate|weather|score|match|winner|ipl|election|budget|amendment|notification|circular|new\s+income\s*tax|income[\s-]*tax\s*act\s*2025|new\s+act|aaj|taaza|taza|latest\s+gst|ceo\s+of|pm\s+of|president\s+of|who\s+won)\b/i.test(clean);
+
+      // Deep mode ONLY for explicit depth/long-form requests, attachments, PDFs, or long multi-line prompts
+      // Normal subject words like "audit", "tax", "strategy", "report" will NOT falsely trigger slow deep mode on short questions!
+      const asksForDepth = /\b(in[\s-]*depth|deep\s*dive|detailed\s+(analysis|explanation|guide|notes|plan|breakdown)|detail\s*me|full\s*analysis|comprehensive|step[\s-]*by[\s-]*step\s*(guide|tutorial|breakdown)|case\s*study|complete\s*guide|compare\s*in\s*detail|explain\s*thoroughly|vistar\s*se|poora\s*samjhao|pura\s*detail|write\s*a\s*(complete|full|long|detailed))\b/i.test(clean);
+
+      const isLongPrompt = lines >= 6 || words >= 75 || chars >= 450;
 
       if (hasAttachment || wantsPdf || isLongPrompt || asksForDepth) {
-        return { mode: "deep", webSearch: needsSearch, badge: needsSearch ? "🧠 Deep + Web" : "🧠 Deep Analysis" };
+        return {
+          mode: "deep",
+          webSearch: needsSearch,
+          badge: needsSearch ? "🧠 Deep + Web" : "🧠 Deep Analysis"
+        };
       }
-      if (needsSearch) return { mode: "search", webSearch: true, badge: "🌐 Live Web" };
+
+      if (needsSearch) {
+        return { mode: "search", webSearch: true, badge: "🌐 Live Web" };
+      }
+
+      // Default for all normal / basic queries -> Fast Quick Response
       return { mode: "quick", webSearch: false, badge: "⚡ Quick" };
     }
 
@@ -2039,62 +2182,57 @@ Rules:
       const clean = String(promptText || "").replace(/^\/(image|img|draw)\s+/i, "").trim();
       const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0).length;
       const words = clean.split(/\s+/).filter(Boolean).length;
-      const hasRichArtDirectives = /\b(cinematic|hyper[\s-]*realistic|photorealistic|8k|4k|lighting|volumetric|composition|perspective|background|foreground|camera|lens|bokeh|cyberpunk|portrait\s+of|infographic|poster|thumbnail|banner|detailed|intricate|ultra|dramatic|studio\s+light|isometric|architectural|oil\s+painting|watercolor|scene\s+where|with\s+multiple)\b/i.test(clean);
-      if (lines >= 3 || words >= 16 || clean.length >= 100 || hasRichArtDirectives) {
+      const hasRichArtDirectives = /\b(cinematic|hyper[\s-]*realistic|photorealistic|8k|4k|lighting|volumetric|composition|perspective|background|foreground|camera|lens|bokeh|cyberpunk|infographic|poster|thumbnail|banner|detailed|intricate|ultra|dramatic|studio\s+light|isometric|architectural|oil\s+painting|watercolor|scene\s+where|with\s+multiple)\b/i.test(clean);
+
+      if (lines >= 3 || words >= 15 || clean.length >= 95 || hasRichArtDirectives) {
         return { complexity: "detailed", badge: "🎨 HD Detailed" };
       }
       return { complexity: "basic", badge: "🎨 Fast Image" };
     }
 
-    function buildSystemPrompt(msgLang, profile, isPdfRequest) {
+    function buildSystemPrompt(msgLang, profile, isPdfRequest, userText = "") {
       const nowStr = new Date().toLocaleString("en-IN", {
         weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
 
-      let depthRule = "";
-      if (profile.mode === "instant") {
-        depthRule = "RESPONSE STYLE: Ultra-brief, warm, natural 1-2 line reply. Be direct.";
-      } else if (profile.mode === "quick") {
-        depthRule = "RESPONSE STYLE: Concise, crystal-clear, straight to the point. Answer directly in short paragraphs or tight bullets.";
-      } else if (profile.mode === "search") {
-        depthRule = "RESPONSE STYLE: Accurate, crisp, up-to-date answer grounded in live Google Search facts.";
-      } else {
-        depthRule = "RESPONSE STYLE: Thorough, in-depth, structured expert analysis with clear headings, Markdown tables, formulas/code, and practical examples.";
-      }
+      const asksAboutSelf = /\b(about me|know about me|who am i|mere bare|mere baare|mujhe jante|mera naam|remember|yaad hai|previous chat|pichla chat|last chat)\b/i.test(userText);
 
       let memoryBlock = "";
-      if (brainMemory.enabled !== false) {
-        const factsList = brainMemory.facts.slice(0, 35).map(f => `- ${f.text}`).join("\n");
-        const pastTopics = getRecentCrossChatContext();
-        if (factsList || pastTopics) {
-          memoryBlock = `\n\nLONG-TERM USER MEMORY (Remembered across past conversations — use naturally like a human assistant whenever relevant or if the user asks what you know about them):\n${factsList ? "Known Facts About User:\n" + factsList : ""}${pastTopics ? "\nRecent Past Chat Topics:\n" + pastTopics : ""}`;
-        }
+      if (brainMemory.enabled !== false && brainMemory.facts.length > 0) {
+        const limit = (profile.mode === "deep" || asksAboutSelf) ? 35 : (profile.mode === "instant" ? 5 : 12);
+        const factsList = brainMemory.facts.slice(0, limit).map(f => `- ${f.text}`).join("\n");
+        const pastTopics = (profile.mode === "deep" || asksAboutSelf) ? getRecentCrossChatContext() : "";
+        memoryBlock = `\nUSER MEMORY:\n${factsList}${pastTopics ? "\nPast Chats:\n" + pastTopics : ""}`;
       }
 
+      // Ultra-compact prompt for instant & quick modes = noticeably faster response time
+      if (profile.mode === "instant") {
+        return `You are AS AI (by Aman Singh). Never mention other AI brands.
+Language: ${msgLang.instruction}
+Reply in 1-2 short, warm, direct lines.${memoryBlock}`;
+      }
+
+      if (profile.mode === "quick") {
+        return `You are AS AI (by Aman Singh), a sharp, helpful assistant. Never mention other AI providers.
+Date: ${nowStr}
+Language: ${msgLang.instruction}
+Style: Crisp, direct, easy-to-read answer in short paragraphs or tight bullets. Zero fluff.${memoryBlock}`;
+      }
+
+      const depthRule = profile.mode === "search"
+        ? "Style: Crisp, accurate, up-to-date answer using live web facts."
+        : "Style: Thorough, structured, in-depth expert analysis with clear headings, tables, formulas/code, and practical examples.";
+
       const pdfInstruction = isPdfRequest
-        ? `\n\nPDF OUTPUT FORMATTING:\n- The user wants a downloadable PDF. Do NOT say you cannot generate PDFs (the app converts your reply into a PDF automatically). Use clean headings (#, ##, ###), bullets, and Markdown tables.`
+        ? `\nPDF FORMATTING: The app converts your answer to a downloadable PDF automatically. Write clean, structured publication-ready content with headings (#, ##), bullets, and Markdown tables.`
         : "";
 
-      return `You are AS AI (created by Aman Singh), an intelligent, warm, human-like AI assistant.
-
-CURRENT DATE & TIME:
-- ${nowStr}.
-
-IDENTITY:
-- Your name is strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, or any backend model/provider.
-- Start directly with the answer—zero robotic filler.
-
-STRICT LANGUAGE MIRRORING RULE:
-- User's current message language/script: ${msgLang.instruction}
-- Follow that language and script strictly for your ENTIRE response.
-
+      return `You are AS AI (by Aman Singh), an advanced universal AI assistant.
+Date: ${nowStr}
+Identity: Strictly "AS AI". Never mention OpenAI, ChatGPT, Google, Gemini, Claude, or backend models.
+Language: ${msgLang.instruction}
 ${depthRule}${memoryBlock}
-
-DOCUMENT & IMAGE READING:
-- When extracted text from an uploaded PDF, Word (.docx), Excel (.xlsx), code file, or Image OCR is provided, read it carefully and answer directly based on that content.
-
-ALL-SUBJECT EXPERTISE:
-- Authoritative expert across Accounting (AS, Ind AS, IFRS), Finance, GST, Income Tax, Auditing, Corporate Law, TallyPrime, Microsoft Excel, Science, Mathematics, Coding (HTML/CSS/JS/Python/SQL), Business Strategy, History, Geography & GK.${pdfInstruction}`;
+Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding, Science, Math, Strategy & Document/OCR analysis.${pdfInstruction}`;
     }
 
     // =========================================================
@@ -2110,6 +2248,7 @@ ALL-SUBJECT EXPERTISE:
     let notebooksCollapsed = false;
     let contextMenuChatId = null;
     let sharedReadOnlyChat = null;
+    let editingMessageIndex = null;
 
     let isGenerating = false;
     let imageModeActive = false;
@@ -2173,7 +2312,6 @@ ALL-SUBJECT EXPERTISE:
       const sendUpBtn = document.getElementById("sendBtn");
       sendUpBtn.classList.toggle("visible", hasText || hasFile);
 
-      // Dynamic Placeholder: "Ask AS AI" on empty/new chat -> "Reply AS AI" after 1st message
       const activeChat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       const hasMessages = !!(activeChat && activeChat.messages && activeChat.messages.length > 0);
       if (imageModeActive) {
@@ -2191,11 +2329,9 @@ ALL-SUBJECT EXPERTISE:
 
     function handleKey(e) {
       if (e.key === "Enter") {
-        // On Mobile / Touch devices: Enter inserts a new paragraph/line instead of sending
-        if (IS_MOBILE_TOUCH()) {
-          return;
-        }
-        // On Desktop / Laptop: Enter sends, Shift+Enter inserts a new line
+        // Mobile / Touch: Enter changes paragraph/line
+        if (IS_MOBILE_TOUCH()) return;
+        // Desktop / Laptop: Enter sends, Shift+Enter adds new line
         if (!e.shiftKey) {
           e.preventDefault();
           sendMessage();
@@ -2237,7 +2373,7 @@ ALL-SUBJECT EXPERTISE:
     }
 
     // =========================================================
-    // 6. NOTEBOOKS & 3-DOT CHAT MENU (SHARE, PIN, RENAME, NOTEBOOK, DELETE)
+    // 6. NOTEBOOKS & 3-DOT CHAT MENU
     // =========================================================
     function toggleNotebooksCollapse() {
       notebooksCollapsed = !notebooksCollapsed;
@@ -2248,8 +2384,7 @@ ALL-SUBJECT EXPERTISE:
     function promptCreateNotebook() {
       const name = prompt("Enter new notebook name (e.g., GST & Tax, Tally Notes, Website Dev):");
       if (!name || !name.trim()) return;
-      const nb = { id: "nb_" + Date.now(), name: name.trim() };
-      notebooks.push(nb);
+      notebooks.push({ id: "nb_" + Date.now(), name: name.trim() });
       saveNotebooks();
       renderNotebooks();
     }
@@ -2258,8 +2393,7 @@ ALL-SUBJECT EXPERTISE:
       const inp = document.getElementById("newNotebookInlineInput");
       const name = (inp?.value || "").trim();
       if (!name) return;
-      const nb = { id: "nb_" + Date.now(), name };
-      notebooks.push(nb);
+      notebooks.push({ id: "nb_" + Date.now(), name });
       saveNotebooks();
       inp.value = "";
       renderNotebooks();
@@ -2417,7 +2551,6 @@ ALL-SUBJECT EXPERTISE:
       renderChat();
     }
 
-    // Encode conversation cleanly into a shareable URL + readable text
     function encodeSharePayload(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -2510,7 +2643,7 @@ ALL-SUBJECT EXPERTISE:
     }
 
     // =========================================================
-    // 7. BACKUP & RESTORE (TRANSFER BRAIN + CHATS ACROSS DEVICES)
+    // 7. BACKUP & RESTORE
     // =========================================================
     function exportBackupJSON() {
       const payload = {
@@ -2571,13 +2704,14 @@ ALL-SUBJECT EXPERTISE:
     }
 
     // =========================================================
-    // 8. SIDEBAR & CHAT VIEW RENDERING
+    // 8. SIDEBAR, CHAT VIEW & INLINE EDIT PROMPT
     // =========================================================
     function startNewChat() {
       if (sharedReadOnlyChat) {
         exitSharedView();
         return;
       }
+      editingMessageIndex = null;
       currentChatId = null;
       clearAttachment();
       toggleImageMode(false);
@@ -2592,6 +2726,7 @@ ALL-SUBJECT EXPERTISE:
         sharedReadOnlyChat = null;
         document.getElementById("sharedBanner").classList.remove("active");
       }
+      editingMessageIndex = null;
       currentChatId = id;
       renderHistory();
       renderChat();
@@ -2602,6 +2737,7 @@ ALL-SUBJECT EXPERTISE:
       if (!confirm("Delete all chat history?")) return;
       chats = [];
       currentChatId = null;
+      editingMessageIndex = null;
       saveChats();
       renderNotebooks();
       renderHistory();
@@ -2616,7 +2752,6 @@ ALL-SUBJECT EXPERTISE:
         .filter(c => !activeNotebookFilter || c.notebookId === activeNotebookFilter)
         .filter(c => c.title.toLowerCase().includes(q));
 
-      // Pinned chats stay fixed on top
       const sorted = [
         ...filtered.filter(c => c.pinned),
         ...filtered.filter(c => !c.pinned)
@@ -2670,7 +2805,16 @@ ALL-SUBJECT EXPERTISE:
       chatInner.innerHTML = "";
       chat.messages.forEach((msg, index) => appendMessageDOM(msg, index));
       updateComposerState();
-      scrollToBottom(true);
+
+      if (editingMessageIndex !== null) {
+        const editBox = document.getElementById("inlineEditTextarea");
+        if (editBox) {
+          editBox.focus();
+          editBox.setSelectionRange(editBox.value.length, editBox.value.length);
+        }
+      } else {
+        scrollToBottom(true);
+      }
     }
 
     function quickPromptByIndex(idx) {
@@ -2681,11 +2825,81 @@ ALL-SUBJECT EXPERTISE:
       sendMessage();
     }
 
+    function startEditUserMessage(index) {
+      if (isGenerating || sharedReadOnlyChat) return;
+      editingMessageIndex = index;
+      renderChat();
+    }
+
+    function cancelEditUserMessage() {
+      editingMessageIndex = null;
+      renderChat();
+    }
+
+    function handleEditKey(e, index) {
+      if (e.key === "Escape") {
+        cancelEditUserMessage();
+        return;
+      }
+      if (e.key === "Enter" && !IS_MOBILE_TOUCH() && !e.shiftKey) {
+        e.preventDefault();
+        submitEditedUserMessage(index);
+      }
+    }
+
+    async function submitEditedUserMessage(index) {
+      if (isGenerating || sharedReadOnlyChat) return;
+      const chat = chats.find(c => c.id === currentChatId);
+      const textarea = document.getElementById("inlineEditTextarea");
+      if (!chat || !textarea || !chat.messages[index]) return;
+
+      const updatedText = textarea.value.trim();
+      if (!updatedText) return;
+
+      const origMsg = chat.messages[index];
+      origMsg.text = updatedText;
+      origMsg.isImageGenRequest = isImageGenIntent(updatedText, !!origMsg.attachment, false);
+
+      // Update chat title if the first message was edited
+      if (index === 0) {
+        chat.title = updatedText.slice(0, 38) + (updatedText.length > 38 ? "..." : "");
+      }
+
+      // Discard old replies after this edited prompt & regenerate fresh
+      chat.messages = chat.messages.slice(0, index + 1);
+      editingMessageIndex = null;
+      quickCaptureUserFacts(updatedText);
+
+      saveChats();
+      renderHistory();
+      renderChat();
+      await executeAIReply(chat);
+    }
+
     function appendMessageDOM(msg, index) {
       const row = document.createElement("div");
       row.className = "message-row " + msg.role;
 
       if (msg.role === "user") {
+        // Inline Edit Prompt Mode
+        if (editingMessageIndex === index && !sharedReadOnlyChat) {
+          row.innerHTML = `
+            <div class="edit-prompt-box">
+              <textarea
+                id="inlineEditTextarea"
+                class="edit-prompt-textarea"
+                onkeydown="handleEditKey(event, ${index})"
+              >${escapeHtml(msg.text)}</textarea>
+              <div class="edit-prompt-controls">
+                <button class="edit-cancel-btn" onclick="cancelEditUserMessage()">Cancel</button>
+                <button class="edit-send-btn" onclick="submitEditedUserMessage(${index})">Save &amp; Send</button>
+              </div>
+            </div>
+          `;
+          chatInner.appendChild(row);
+          return;
+        }
+
         const thumbHtml = msg.thumbUrl ? `<img class="msg-thumb" src="${msg.thumbUrl}" alt="" />` : "";
         const fileTag = msg.attachmentName
           ? `<div style="font-size:12px;opacity:0.88;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
@@ -2693,7 +2907,32 @@ ALL-SUBJECT EXPERTISE:
         const imgTag = msg.isImageGenRequest
           ? `<div style="font-size:11.5px;opacity:0.88;margin-bottom:4px;">&#127912; AI Image Request</div>`
           : "";
-        row.innerHTML = `<div class="bubble">${thumbHtml}${fileTag}${imgTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>`;
+
+        const userActionsHtml = !sharedReadOnlyChat
+          ? `
+            <div class="user-msg-actions">
+              <button class="user-action-btn" onclick="copyMessage(this, ${index})" title="Copy prompt">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+              </button>
+              <button class="user-action-btn" onclick="startEditUserMessage(${index})" title="Edit prompt">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                </svg>
+                <span>Edit</span>
+              </button>
+            </div>
+          `
+          : "";
+
+        row.innerHTML = `
+          <div class="user-msg-col">
+            <div class="bubble">${thumbHtml}${fileTag}${imgTag}${escapeHtml(msg.text).replace(/\n/g, "<br>")}</div>
+            ${userActionsHtml}
+          </div>
+        `;
       } else {
         let contentHtml = "";
         if (msg.generatedImage) {
@@ -2707,7 +2946,17 @@ ALL-SUBJECT EXPERTISE:
           contentHtml += `<div class="msg-content">${formatMarkdown(msg.text)}</div>`;
         }
 
-        if (msg.isPdfReady && !msg.generatedImage) {
+        if (msg.isError && !sharedReadOnlyChat) {
+          const prevUserIdx = Math.max(0, index - 1);
+          contentHtml += `
+            <div class="error-retry-bar">
+              <button class="error-action-btn primary" onclick="regenerateFrom(${index})">&#8635; Retry</button>
+              <button class="error-action-btn" onclick="startEditUserMessage(${prevUserIdx})">&#9998; Edit Prompt</button>
+            </div>
+          `;
+        }
+
+        if (msg.isPdfReady && !msg.generatedImage && !msg.isError) {
           contentHtml += `
             <div class="pdf-ready-bar">
               <span style="font-size:12.5px;font-weight:600;">&#128196; Your PDF document is ready</span>
@@ -2730,34 +2979,37 @@ ALL-SUBJECT EXPERTISE:
         const googleLink = `https://www.google.com/search?q=${encodeURIComponent(prevQ.slice(0, 140))}`;
         const badgeHtml = msg.modeBadge ? `<span class="mode-chip-inline">${escapeHtml(msg.modeBadge)}</span>` : "";
 
-        const actionButtons = msg.generatedImage
-          ? `
-              <button class="msg-btn" onclick="downloadGeneratedImage(${index})">&#8681; Download Image</button>
-              <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
-              ${badgeHtml}
-            `
-          : `
-              <button class="msg-btn" onclick="copyMessage(this, ${index})">Copy</button>
-              <button class="msg-btn" onclick="downloadMessagePDF(this, ${index})">&#128196; PDF</button>
-              <button class="msg-btn" onclick="speakMessage(this, ${index})">Listen</button>
-              <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
-              <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">Google &#8599;</a>
-              ${badgeHtml}
-            `;
+        const actionButtons = msg.isError
+          ? ""
+          : msg.generatedImage
+            ? `
+                <button class="msg-btn" onclick="downloadGeneratedImage(${index})">&#8681; Download Image</button>
+                <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
+                ${badgeHtml}
+              `
+            : `
+                <button class="msg-btn" onclick="copyMessage(this, ${index})">Copy</button>
+                <button class="msg-btn" onclick="downloadMessagePDF(this, ${index})">&#128196; PDF</button>
+                <button class="msg-btn" onclick="speakMessage(this, ${index})">Listen</button>
+                <button class="msg-btn" onclick="regenerateFrom(${index})">Retry</button>
+                <a class="msg-btn" href="${googleLink}" target="_blank" rel="noopener noreferrer">Google &#8599;</a>
+                ${badgeHtml}
+              `;
 
         row.innerHTML = `
           <div class="avatar ai">${logoImgTag()}</div>
-          <div class="bubble">
+          <div class="bubble${msg.isError ? " error-bubble" : ""}">
             ${contentHtml}
             ${sourcesHtml}
-            <div class="msg-actions">${actionButtons}</div>
+            ${actionButtons ? `<div class="msg-actions">${actionButtons}</div>` : ""}
           </div>
         `;
       }
       chatInner.appendChild(row);
     }
 
-    function showTyping(statusText = "AS AI is thinking...") {
+    // Clean 3 dots ONLY — no status text next to dots
+    function showTyping() {
       removeTyping();
       const row = document.createElement("div");
       row.className = "message-row ai";
@@ -2765,19 +3017,15 @@ ALL-SUBJECT EXPERTISE:
       row.innerHTML = `
         <div class="avatar ai">${logoImgTag()}</div>
         <div class="bubble">
-          <div class="typing">
-            <span></span><span></span><span></span>
-            <span class="typing-status" id="typingStatusText">${escapeHtml(statusText)}</span>
+          <div class="typing" aria-label="Thinking">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
           </div>
         </div>
       `;
       chatInner.appendChild(row);
       scrollToBottom(true);
-    }
-
-    function updateTypingStatus(text) {
-      const el = document.getElementById("typingStatusText");
-      if (el) el.innerText = text;
     }
 
     function removeTyping() {
@@ -3086,7 +3334,7 @@ ALL-SUBJECT EXPERTISE:
     }
 
     // =========================================================
-    // 11. CLOUDFLARE WORKER PIPELINE (CHAT, LIVE SEARCH, IMAGE GEN)
+    // 11. CLOUDFLARE WORKER PIPELINE (ADAPTIVE CHAT + IMAGE)
     // =========================================================
     const WORKER_API_URL = "https://as-ai-api-key.amansingh70231.workers.dev";
 
@@ -3109,8 +3357,10 @@ ALL-SUBJECT EXPERTISE:
       return /\b(pdf\s+(banao|bana\s*do|generate|create|make|download|export|ready|बनाओ|बनाएँ)|make\s+a\s+pdf|create\s+a\s+pdf|generate\s+a\s+pdf|as\s+a\s+pdf|in\s+pdf|into\s+pdf)\b/i.test(text);
     }
 
-    function buildWorkerMessages(chatMessages, allowVision = true, maxHistory = 16) {
-      let recent = chatMessages.filter(m => !m.generatedImage).slice(-maxHistory);
+    function buildWorkerMessages(chatMessages, allowVision = true, maxHistory = 14) {
+      let recent = chatMessages
+        .filter(m => !m.generatedImage && !m.isError)
+        .slice(-maxHistory);
       while (recent.length > 1 && recent[0].role !== "user") {
         recent = recent.slice(1);
       }
@@ -3193,6 +3443,19 @@ ALL-SUBJECT EXPERTISE:
             }
           }
         }
+
+        if (buffer.trim()) {
+          try {
+            const evt = JSON.parse(buffer.trim());
+            if (evt.type === "delta" && evt.text) {
+              fullText += evt.text;
+              if (onDelta) onDelta(fullText);
+            } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
+              sources = evt.sources;
+            }
+          } catch (_) {}
+        }
+
         return { text: fullText.trim(), sources };
       }
 
@@ -3227,9 +3490,9 @@ ALL-SUBJECT EXPERTISE:
       const att = lastUserMsg?.attachment || null;
       const hasImage = !!(att && att.kind === "image");
 
+      // 1. ADAPTIVE IMAGE GENERATION (Simple = Fast, Detailed = Thoughtful HD)
       if (lastUserMsg?.isImageGenRequest) {
         const imgProfile = analyzeImageComplexity(userText);
-        updateTypingStatus(imgProfile.complexity === "basic" ? "Creating fast image..." : "Rendering HD image...");
         try {
           const imgRes = await callWorkerImageGen(userText, imgProfile.complexity);
           if (imgRes.imageDataUrl) {
@@ -3238,28 +3501,26 @@ ALL-SUBJECT EXPERTISE:
               generatedImage: imgRes.imageDataUrl,
               sources: [],
               isPdfReady: false,
+              isError: false,
               modeBadge: imgProfile.badge
             };
           }
         } catch (err) {
           return {
-            text: `Could not generate image right now. Please try again.\n\n*(Details: ${err.message})*`,
+            text: `Network ya server issue ki wajah se image generate nahi ho paayi. Neeche Retry ya Edit Prompt tap karein.\n\n*(Details: ${err.message})*`,
             sources: [],
             isPdfReady: false,
+            isError: true,
             modeBadge: ""
           };
         }
       }
 
+      // 2. ADAPTIVE CHAT PIPELINE (Instant/Quick = Fast, Deep = Thoughtful)
       const msgLang = detectMessageLang(userText);
       const wantsPdf = isPdfIntent(userText);
       const profile = analyzePromptProfile(userText, !!att, wantsPdf);
-      const systemPrompt = buildSystemPrompt(msgLang, profile, wantsPdf);
-
-      if (hasImage) updateTypingStatus("Analyzing image...");
-      else if (profile.mode === "instant" || profile.mode === "quick") updateTypingStatus("Quick reply...");
-      else if (profile.mode === "search") updateTypingStatus("Searching live web info...");
-      else updateTypingStatus("Deep analysis in progress...");
+      const systemPrompt = buildSystemPrompt(msgLang, profile, wantsPdf, userText);
 
       let liveEl = null;
       let pendingText = "";
@@ -3280,39 +3541,58 @@ ALL-SUBJECT EXPERTISE:
         }
       };
 
-      const historyLimit = profile.mode === "instant" ? 4 : (profile.mode === "quick" ? 10 : 16);
+      const historyLimit = profile.mode === "instant" ? 2 : (profile.mode === "quick" ? 6 : 14);
 
       try {
         const msgs = buildWorkerMessages(chatMessages, true, historyLimit);
         const result = await callWorkerStream(msgs, systemPrompt, profile.mode, profile.webSearch, handleDelta);
         removeLiveStreamBubble();
         if (result.text) {
-          return { text: result.text, sources: result.sources, isPdfReady: wantsPdf, modeBadge: profile.badge };
+          return {
+            text: result.text,
+            sources: result.sources,
+            isPdfReady: wantsPdf,
+            isError: false,
+            modeBadge: profile.badge
+          };
         }
       } catch (err) {
         removeLiveStreamBubble();
         liveEl = null;
         try {
-          showTyping("Switching to backup engine...");
-          const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage, 10);
+          showTyping();
+          const fallbackMsgs = buildWorkerMessages(chatMessages, !hasImage, 6);
           const retryResult = await callWorkerStream(fallbackMsgs, systemPrompt, "quick", false, handleDelta);
           removeLiveStreamBubble();
           if (retryResult.text) {
-            return { text: retryResult.text, sources: retryResult.sources, isPdfReady: wantsPdf, modeBadge: profile.badge };
+            return {
+              text: retryResult.text,
+              sources: retryResult.sources,
+              isPdfReady: wantsPdf,
+              isError: false,
+              modeBadge: profile.badge
+            };
           }
         } catch (err2) {
           removeLiveStreamBubble();
           return {
-            text: `Servers or connection temporarily busy. Please check your internet and click Retry.\n\n*(Details: ${err2?.message || err?.message})*`,
+            text: `Network ya server temporarily busy hai. Connection check karke Retry ya Edit Prompt dabaiye.\n\n*(Details: ${err2?.message || err?.message})*`,
             sources: [],
             isPdfReady: false,
+            isError: true,
             modeBadge: ""
           };
         }
       }
 
       removeLiveStreamBubble();
-      return { text: "Please try again.", sources: [], isPdfReady: false, modeBadge: "" };
+      return {
+        text: "Response nahi aa paya. Neeche Retry ya Edit Prompt tap karein.",
+        sources: [],
+        isPdfReady: false,
+        isError: true,
+        modeBadge: ""
+      };
     }
 
     // =========================================================
@@ -3359,6 +3639,7 @@ ALL-SUBJECT EXPERTISE:
         attachment: currentAttachment ? { ...currentAttachment } : null
       };
 
+      editingMessageIndex = null;
       chat.messages.push(userMsg);
       userInput.value = "";
       userInput.style.height = "auto";
@@ -3377,6 +3658,7 @@ ALL-SUBJECT EXPERTISE:
       if (isGenerating || sharedReadOnlyChat) return;
       const chat = chats.find(c => c.id === currentChatId);
       if (!chat) return;
+      editingMessageIndex = null;
       chat.messages = chat.messages.slice(0, aiIndex);
       saveChats();
       renderChat();
@@ -3386,7 +3668,7 @@ ALL-SUBJECT EXPERTISE:
     async function executeAIReply(chat) {
       isGenerating = true;
       sendBtn.disabled = true;
-      showTyping("AS AI is thinking...");
+      showTyping();
 
       const lastUserText = chat.messages[chat.messages.length - 1]?.text || "";
       const result = await runAutoAIRouter(chat.messages);
@@ -3399,6 +3681,7 @@ ALL-SUBJECT EXPERTISE:
         generatedImage: result.generatedImage || null,
         sources: result.sources || [],
         isPdfReady: !!result.isPdfReady,
+        isError: !!result.isError,
         modeBadge: result.modeBadge || ""
       });
 
@@ -3411,10 +3694,9 @@ ALL-SUBJECT EXPERTISE:
       renderChat();
       isGenerating = false;
       sendBtn.disabled = false;
-      userInput.focus();
+      if (!IS_MOBILE_TOUCH()) userInput.focus();
 
-      // Silently learn new user facts in background for future chats
-      if (result.text && !result.generatedImage) {
+      if (result.text && !result.generatedImage && !result.isError) {
         distillMemoryInBackground(lastUserText, result.text);
       }
     }
@@ -3530,7 +3812,7 @@ ALL-SUBJECT EXPERTISE:
               <div>${escapeHtml(m.text).replace(/\n/g, "<br>")}</div>
             </div>
           `;
-        } else {
+        } else if (!m.isError) {
           const body = m.generatedImage
             ? `<img src="${m.generatedImage}" alt="Generated Image" /><div style="font-size:11px;color:#475569;">${escapeHtml(m.text)}</div>`
             : formatMarkdown(m.text);
@@ -3551,8 +3833,9 @@ ALL-SUBJECT EXPERTISE:
       const chat = sharedReadOnlyChat || chats.find(c => c.id === currentChatId);
       if (!chat || !chat.messages[index]) return;
       navigator.clipboard.writeText(chat.messages[index].text).then(() => {
+        const origHtml = btn.innerHTML;
         btn.innerText = "Copied";
-        setTimeout(() => (btn.innerText = "Copy"), 1500);
+        setTimeout(() => (btn.innerHTML = origHtml), 1400);
       });
     }
 
