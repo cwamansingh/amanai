@@ -99,7 +99,7 @@
     }
 
     body.drag-over::after {
-      content: "Drop your Image, PDF, Word, Excel, or Code file here";
+      content: "Drop your Images, PDFs, Word, Excel, or Code files here";
       position: fixed;
       inset: 14px;
       border: 2.5px dashed var(--accent-2);
@@ -893,12 +893,19 @@
       opacity: 0.9;
     }
 
-    .msg-thumb {
-      max-width: 240px;
-      max-height: 180px;
-      border-radius: 12px;
+    .msg-thumbs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .msg-thumb {
+      max-width: 200px;
+      max-height: 150px;
+      border-radius: 12px;
       display: block;
+      object-fit: cover;
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
@@ -1207,9 +1214,12 @@
 
     .inside-attachment-card {
       display: none;
+      flex-wrap: wrap;
       align-items: flex-start;
       gap: 10px;
       padding-top: 2px;
+      max-height: 230px;
+      overflow-y: auto;
     }
 
     .inside-attachment-card.active {
@@ -1225,6 +1235,7 @@
       border: 1px solid var(--border-color);
       border-radius: 16px;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .att-card-box.is-image {
@@ -1234,7 +1245,7 @@
 
     .att-card-box.is-doc {
       padding: 12px 36px 12px 14px;
-      max-width: 300px;
+      max-width: 260px;
     }
 
     .att-card-img {
@@ -1831,6 +1842,7 @@
           type="file"
           id="fileInput"
           hidden
+          multiple
           accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.json,.md,.xml,.html,.js,.py,.css"
           onchange="handleFileUpload(event)"
         />
@@ -2318,8 +2330,9 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     let currentStreamedPartial = "";
 
     let imageModeActive = false;
-    let currentAttachment = null;
-    let fileProcessingPromise = null;
+    let currentAttachments = [];
+    let pendingFileTasks = new Set();
+    const MAX_ATTACHMENTS = 10;
     let recognition = null;
     let isListening = false;
     let speakingBtn = null;
@@ -2413,7 +2426,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     // =========================================================
     function updateComposerState() {
       const hasText = userInput.value.trim().length > 0;
-      const hasFile = !!currentAttachment;
+      const hasFile = currentAttachments.length > 0;
 
       if (isGenerating) {
         sendBtn.classList.remove("visible");
@@ -2465,6 +2478,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       closePlusMenu();
       const inp = document.getElementById("fileInput");
       inp.accept = acceptStr;
+      inp.multiple = true;
       inp.click();
     }
 
@@ -2975,7 +2989,8 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
 
       const origMsg = chat.messages[index];
       origMsg.text = updatedText;
-      origMsg.isImageGenRequest = isImageGenIntent(updatedText, !!origMsg.attachment, false);
+      const hasAtt = !!(origMsg.attachment || (Array.isArray(origMsg.attachments) && origMsg.attachments.length > 0));
+      origMsg.isImageGenRequest = isImageGenIntent(updatedText, hasAtt, false);
 
       if (index === 0) {
         chat.title = updatedText.slice(0, 38) + (updatedText.length > 38 ? "..." : "");
@@ -3014,9 +3029,17 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
           return;
         }
 
-        const thumbHtml = msg.thumbUrl ? `<img class="msg-thumb" src="${msg.thumbUrl}" alt="" />` : "";
-        const fileTag = msg.attachmentName
-          ? `<div style="font-size:12px;opacity:0.88;margin-bottom:4px;">&#128206; ${escapeHtml(msg.attachmentName)}</div>`
+        const thumbList = Array.isArray(msg.thumbUrls) && msg.thumbUrls.length > 0
+          ? msg.thumbUrls
+          : (msg.thumbUrl ? [msg.thumbUrl] : []);
+        const thumbHtml = thumbList.length > 0
+          ? `<div class="msg-thumbs-grid">${thumbList.map(u => `<img class="msg-thumb" src="${u}" alt="" />`).join("")}</div>`
+          : "";
+        const attNames = Array.isArray(msg.attachmentNames) && msg.attachmentNames.length > 0
+          ? msg.attachmentNames
+          : (msg.attachmentName ? [msg.attachmentName] : []);
+        const fileTag = attNames.length > 0
+          ? `<div style="font-size:12px;opacity:0.88;margin-bottom:4px;">&#128206; ${attNames.map(n => escapeHtml(n)).join(" &bull; ")}</div>`
           : "";
         const imgTag = msg.isImageGenRequest
           ? `<div style="font-size:11.5px;opacity:0.88;margin-bottom:4px;">&#127912; AI Image Request</div>`
@@ -3176,7 +3199,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     }
 
     // =========================================================
-    // 9. UNIVERSAL FILE READER + LARGE COMPOSER PREVIEW CARD
+    // 9. UNIVERSAL MULTI-FILE READER + LARGE COMPOSER PREVIEW CARDS
     // =========================================================
     async function compressImageFile(file, maxDim = 800, quality = 0.8) {
       return new Promise((resolve, reject) => {
@@ -3227,72 +3250,115 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       }
     }
 
-    function showLargeComposerPreview(opts) {
+    function renderComposerAttachments() {
       const card = document.getElementById("insideAttachmentCard");
-      if (opts.thumbUrl) {
-        card.innerHTML = `
-          <div class="att-card-box is-image" title="${escapeHtml(opts.title)}">
-            <img class="att-card-img" src="${opts.thumbUrl}" alt="${escapeHtml(opts.title)}" />
-            <button class="att-remove-btn" onclick="clearAttachment()" title="Remove">&times;</button>
-          </div>
-        `;
-      } else {
-        card.innerHTML = `
-          <div class="att-card-box is-doc">
-            <span class="att-doc-icon">${opts.icon || "&#128196;"}</span>
-            <div class="att-doc-meta">
-              <div class="att-doc-title">${escapeHtml(opts.title)}</div>
-              <div class="att-doc-sub">${escapeHtml(opts.subtitle || "Ready")}</div>
-            </div>
-            <button class="att-remove-btn" onclick="clearAttachment()" title="Remove">&times;</button>
-          </div>
-        `;
+      if (!card) return;
+
+      if (currentAttachments.length === 0) {
+        card.innerHTML = "";
+        card.classList.remove("active");
+        updateComposerState();
+        return;
       }
+
+      card.innerHTML = currentAttachments.map(item => {
+        if (item.thumbUrl) {
+          return `
+            <div class="att-card-box is-image" title="${escapeHtml(item.name)}">
+              <img class="att-card-img" src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" />
+              <button class="att-remove-btn" onclick="removeAttachment('${item.id}')" title="Remove">&times;</button>
+            </div>
+          `;
+        }
+        return `
+          <div class="att-card-box is-doc" title="${escapeHtml(item.name)}">
+            <span class="att-doc-icon">${item.icon || "&#128196;"}</span>
+            <div class="att-doc-meta">
+              <div class="att-doc-title">${escapeHtml(item.name)}</div>
+              <div class="att-doc-sub">${escapeHtml(item.subtitle || "Ready")}</div>
+            </div>
+            <button class="att-remove-btn" onclick="removeAttachment('${item.id}')" title="Remove">&times;</button>
+          </div>
+        `;
+      }).join("");
+
       card.classList.add("active");
       updateComposerState();
     }
 
+    function removeAttachment(id) {
+      currentAttachments = currentAttachments.filter(item => item.id !== id);
+      renderComposerAttachments();
+    }
+
     function clearAttachment() {
-      currentAttachment = null;
-      fileProcessingPromise = null;
-      const card = document.getElementById("insideAttachmentCard");
-      if (card) {
-        card.innerHTML = "";
-        card.classList.remove("active");
-      }
-      updateComposerState();
+      currentAttachments = [];
+      pendingFileTasks.clear();
+      renderComposerAttachments();
     }
 
     function handleFileUpload(event) {
-      const file = event.target.files[0];
+      const files = Array.from(event.target.files || []);
       event.target.value = "";
-      if (file) processUploadedFile(file);
+      if (files.length > 0) processUploadedFiles(files);
+    }
+
+    function processUploadedFiles(files) {
+      const remainingSlots = MAX_ATTACHMENTS - currentAttachments.length;
+      if (remainingSlots <= 0) {
+        alert(`You can attach up to ${MAX_ATTACHMENTS} files at once.`);
+        return;
+      }
+      const list = Array.from(files).slice(0, remainingSlots);
+      if (files.length > remainingSlots) {
+        alert(`Only the first ${remainingSlots} file(s) were added (max ${MAX_ATTACHMENTS} files per message).`);
+      }
+      list.forEach(file => processUploadedFile(file));
     }
 
     function processUploadedFile(file) {
       const lowerName = (file.name || "attachment").toLowerCase();
-      showLargeComposerPreview({ title: file.name, subtitle: "Reading file...", icon: "&#128196;" });
+      const itemId = "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
 
-      fileProcessingPromise = (async () => {
+      const entry = {
+        id: itemId,
+        name: file.name || "attachment",
+        kind: file.type.startsWith("image/") ? "image" : "text",
+        icon: lowerName.endsWith(".pdf") ? "&#128213;" : lowerName.endsWith(".docx") ? "&#128216;" : (lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls")) ? "&#128215;" : "&#128196;",
+        subtitle: "Reading file...",
+        thumbUrl: null,
+        dataUrl: null,
+        ocrText: "",
+        content: "",
+        loading: true
+      };
+
+      currentAttachments.push(entry);
+      renderComposerAttachments();
+
+      const task = (async () => {
         try {
           if (file.type.startsWith("image/")) {
             const compressed = await compressImageFile(file, 800, 0.8);
-            showLargeComposerPreview({ title: file.name, thumbUrl: compressed.dataUrl });
+            if (!currentAttachments.some(x => x.id === itemId)) return;
+            entry.thumbUrl = compressed.dataUrl;
+            entry.dataUrl = compressed.dataUrl;
+            entry.mimeType = "image/jpeg";
+            entry.subtitle = "Scanning...";
+            renderComposerAttachments();
 
             const ocrText = await runLocalOCR(compressed.dataUrl, () => {});
-            currentAttachment = {
-              name: file.name || "image.jpg",
-              kind: "image",
-              mimeType: "image/jpeg",
-              dataUrl: compressed.dataUrl,
-              ocrText: ocrText.slice(0, 12000)
-            };
-            updateComposerState();
+            if (!currentAttachments.some(x => x.id === itemId)) return;
+            entry.ocrText = ocrText.slice(0, 10000);
+            entry.subtitle = "Image ready";
+            entry.loading = false;
+            renderComposerAttachments();
             return;
           }
 
           if (file.type === "application/pdf" || lowerName.endsWith(".pdf")) {
-            showLargeComposerPreview({ title: file.name, subtitle: "Reading PDF...", icon: "&#128213;" });
+            entry.subtitle = "Reading PDF...";
+            renderComposerAttachments();
             await loadScriptOnce("pdfjs", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
             window.pdfjsLib.GlobalWorkerOptions.workerSrc =
               "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -3319,19 +3385,20 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
                 canvas.height = viewport.height;
                 await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
                 const pageOcr = await runLocalOCR(canvas, (pct) => {
-                  showLargeComposerPreview({ title: file.name, subtitle: `Scanning PDF OCR (${pct}%)...`, icon: "&#128213;" });
+                  if (!currentAttachments.some(x => x.id === itemId)) return;
+                  entry.subtitle = `Scanning PDF OCR (${pct}%)...`;
+                  renderComposerAttachments();
                 });
                 if (pageOcr) ocrPagesText += `\n--- Scanned Page ${p} ---\n${pageOcr}`;
               }
               if (ocrPagesText.trim()) finalText = ocrPagesText.trim();
             }
 
-            currentAttachment = {
-              name: file.name,
-              kind: "text",
-              content: finalText.slice(0, 22000) || "(PDF contained no readable text)"
-            };
-            showLargeComposerPreview({ title: file.name, subtitle: `PDF • ${maxPages} pages ready`, icon: "&#128213;" });
+            if (!currentAttachments.some(x => x.id === itemId)) return;
+            entry.content = finalText.slice(0, 22000) || "(PDF contained no readable text)";
+            entry.subtitle = `PDF • ${maxPages} pages ready`;
+            entry.loading = false;
+            renderComposerAttachments();
             return;
           }
 
@@ -3339,12 +3406,11 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
             await loadScriptOnce("mammoth", "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
             const buf = await file.arrayBuffer();
             const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
-            currentAttachment = {
-              name: file.name,
-              kind: "text",
-              content: (res.value || "").trim().slice(0, 22000) || "(Empty Word document)"
-            };
-            showLargeComposerPreview({ title: file.name, subtitle: "Word Document ready", icon: "&#128216;" });
+            if (!currentAttachments.some(x => x.id === itemId)) return;
+            entry.content = (res.value || "").trim().slice(0, 22000) || "(Empty Word document)";
+            entry.subtitle = "Word Document ready";
+            entry.loading = false;
+            renderComposerAttachments();
             return;
           }
 
@@ -3359,27 +3425,29 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
               const csv = window.XLSX.utils.sheet_to_csv(wb.Sheets[name]);
               sheetText += `\n=== Sheet: ${name} ===\n${csv}`;
             }
-            currentAttachment = {
-              name: file.name,
-              kind: "text",
-              content: sheetText.trim().slice(0, 22000) || "(Empty Excel workbook)"
-            };
-            showLargeComposerPreview({ title: file.name, subtitle: `Excel • ${wb.SheetNames.length} sheets`, icon: "&#128215;" });
+            if (!currentAttachments.some(x => x.id === itemId)) return;
+            entry.content = sheetText.trim().slice(0, 22000) || "(Empty Excel workbook)";
+            entry.subtitle = `Excel • ${wb.SheetNames.length} sheets`;
+            entry.loading = false;
+            renderComposerAttachments();
             return;
           }
 
           const textContent = await file.text();
-          currentAttachment = {
-            name: file.name,
-            kind: "text",
-            content: String(textContent).slice(0, 22000)
-          };
-          showLargeComposerPreview({ title: file.name, subtitle: "Text / Code file ready", icon: "&#128196;" });
+          if (!currentAttachments.some(x => x.id === itemId)) return;
+          entry.content = String(textContent).slice(0, 22000);
+          entry.subtitle = "Text / Code file ready";
+          entry.loading = false;
+          renderComposerAttachments();
         } catch (_) {
-          clearAttachment();
-          alert("Could not read this file. Please try another file.");
+          removeAttachment(itemId);
+          alert(`Could not read "${file.name}". Please try another file.`);
+        } finally {
+          pendingFileTasks.delete(task);
         }
       })();
+
+      pendingFileTasks.add(task);
     }
 
     // =========================================================
@@ -3470,6 +3538,12 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       return /\b(pdf\s+(banao|bana\s*do|generate|create|make|download|export|ready|बनाओ|बनाएँ)|make\s+a\s+pdf|create\s+a\s+pdf|generate\s+a\s+pdf|as\s+a\s+pdf|in\s+pdf|into\s+pdf)\b/i.test(text);
     }
 
+    function getMessageAttachments(m) {
+      if (Array.isArray(m?.attachments) && m.attachments.length > 0) return m.attachments;
+      if (m?.attachment) return [m.attachment];
+      return [];
+    }
+
     function buildWorkerMessages(chatMessages, allowVision = true, maxHistory = 14) {
       let recent = chatMessages
         .filter(m => !m.generatedImage && !m.isError)
@@ -3479,31 +3553,40 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       }
 
       return recent.map(m => {
-        if (m.role === "user" && m.attachment) {
-          if (m.attachment.kind === "image") {
-            const ocrBlock = m.attachment.ocrText && m.attachment.ocrText.length > 5
-              ? `\n\n[Extracted Text from Image "${m.attachment.name}"]:\n${m.attachment.ocrText}`
-              : "";
-            if (allowVision && m.attachment.dataUrl) {
-              return {
-                role: "user",
-                content: [
-                  { type: "text", text: `${m.text}${ocrBlock}` },
-                  { type: "image_url", image_url: { url: m.attachment.dataUrl } }
-                ]
-              };
+        const atts = m.role === "user" ? getMessageAttachments(m) : [];
+        if (atts.length > 0) {
+          const docAtts = atts.filter(a => a.kind === "text" && a.content);
+          const perDocBudget = docAtts.length > 1 ? Math.max(4000, Math.floor(28000 / docAtts.length)) : 22000;
+
+          const textSections = [];
+          const imageParts = [];
+
+          atts.forEach((att, idx) => {
+            if (att.kind === "image") {
+              if (att.ocrText && att.ocrText.length > 5) {
+                textSections.push(`[Extracted Text from Image ${idx + 1} "${att.name}"]:\n${att.ocrText}`);
+              } else if (!allowVision || !att.dataUrl) {
+                textSections.push(`[Image attached: ${att.name}]`);
+              }
+              if (allowVision && att.dataUrl) {
+                imageParts.push({ type: "image_url", image_url: { url: att.dataUrl } });
+              }
+            } else if (att.kind === "text" && att.content) {
+              textSections.push(`[Attached Document ${idx + 1}: ${att.name}]\n${att.content.slice(0, perDocBudget)}`);
             }
+          });
+
+          const combinedText = textSections.length > 0
+            ? `${textSections.join("\n\n")}\n\nUser Question: ${m.text}`
+            : m.text;
+
+          if (imageParts.length > 0) {
             return {
               role: "user",
-              content: ocrBlock ? `${m.text}${ocrBlock}` : `[Image attached: ${m.attachment.name}]\n${m.text}`
+              content: [{ type: "text", text: combinedText }, ...imageParts]
             };
           }
-          if (m.attachment.kind === "text" && m.attachment.content) {
-            return {
-              role: "user",
-              content: `[Attached Document: ${m.attachment.name}]\n${m.attachment.content}\n\nUser Question: ${m.text}`
-            };
-          }
+          return { role: "user", content: combinedText };
         }
         return { role: m.role === "user" ? "user" : "assistant", content: m.text };
       });
@@ -3647,8 +3730,9 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
     async function runAutoAIRouter(chatMessages, signal) {
       const lastUserMsg = chatMessages[chatMessages.length - 1];
       const userText = lastUserMsg?.text || "";
-      const att = lastUserMsg?.attachment || null;
-      const hasImage = !!(att && att.kind === "image");
+      const attList = getMessageAttachments(lastUserMsg);
+      const hasAtt = attList.length > 0;
+      const hasImage = attList.some(a => a.kind === "image");
 
       // 1. ADAPTIVE IMAGE GENERATION
       if (lastUserMsg?.isImageGenRequest) {
@@ -3680,7 +3764,7 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       // 2. 5-BRAIN ADAPTIVE CHAT PIPELINE
       const msgLang = detectMessageLang(userText);
       const wantsPdf = isPdfIntent(userText);
-      const profile = analyzePromptProfile(userText, !!att, wantsPdf);
+      const profile = analyzePromptProfile(userText, hasAtt, wantsPdf);
       const systemPrompt = buildSystemPrompt(msgLang, profile, wantsPdf, userText);
 
       let liveEl = null;
@@ -3767,21 +3851,31 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       if (sharedReadOnlyChat) return;
       if (isGenerating) cancelActiveGeneration(true);
 
-      if (fileProcessingPromise) {
+      if (pendingFileTasks.size > 0) {
         sendBtn.disabled = true;
-        await fileProcessingPromise;
-        fileProcessingPromise = null;
+        await Promise.allSettled([...pendingFileTasks]);
         sendBtn.disabled = false;
       }
 
       const text = userInput.value.trim();
-      if (!text && !currentAttachment) return;
+      const readyAttachments = currentAttachments.map(a => ({
+        name: a.name,
+        kind: a.kind,
+        mimeType: a.mimeType || "",
+        dataUrl: a.dataUrl || null,
+        ocrText: a.ocrText || "",
+        content: a.content || ""
+      }));
 
-      const wantImgGen = isImageGenIntent(text, !!currentAttachment, imageModeActive);
+      if (!text && readyAttachments.length === 0) return;
+
+      const wantImgGen = isImageGenIntent(text, readyAttachments.length > 0, imageModeActive);
 
       let chat = chats.find(c => c.id === currentChatId);
       if (!chat) {
-        const titleBase = text || currentAttachment?.name || "New Chat";
+        const titleBase = text || (readyAttachments.length > 1
+          ? `${readyAttachments.length} files: ${readyAttachments[0].name}`
+          : readyAttachments[0]?.name) || "New Chat";
         chat = {
           id: "chat_" + Date.now(),
           title: titleBase.slice(0, 38) + (titleBase.length > 38 ? "..." : ""),
@@ -3793,16 +3887,19 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
         currentChatId = chat.id;
       }
 
-      const finalUserText = text || "Analyze this attached file in detail and explain the key points.";
+      const defaultPrompt = readyAttachments.length > 1
+        ? "Analyze all these attached files in detail and explain the key points."
+        : "Analyze this attached file in detail and explain the key points.";
+      const finalUserText = text || defaultPrompt;
       quickCaptureUserFacts(finalUserText);
 
       const userMsg = {
         role: "user",
         text: finalUserText,
         isImageGenRequest: wantImgGen,
-        attachmentName: currentAttachment ? currentAttachment.name : null,
-        thumbUrl: currentAttachment?.kind === "image" ? currentAttachment.dataUrl : null,
-        attachment: currentAttachment ? { ...currentAttachment } : null
+        attachmentNames: readyAttachments.map(a => a.name),
+        thumbUrls: readyAttachments.filter(a => a.kind === "image" && a.dataUrl).map(a => a.dataUrl),
+        attachments: readyAttachments
       };
 
       editingMessageIndex = null;
@@ -3847,7 +3944,6 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
       try {
         const result = await runAutoAIRouter(chat.messages, controller.signal);
 
-        // If user switched chat, clicked + New, or pressed Stop, ignore stale result
         if (reqToken !== activeRequestToken) return;
 
         removeTyping();
@@ -3864,7 +3960,13 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
 
         chat.messages.forEach(m => {
           if (m.attachment && m.attachment.kind === "image") m.attachment.dataUrl = null;
+          if (Array.isArray(m.attachments)) {
+            m.attachments.forEach(a => {
+              if (a.kind === "image") a.dataUrl = null;
+            });
+          }
           m.thumbUrl = null;
+          m.thumbUrls = null;
         });
 
         saveChats();
@@ -4154,21 +4256,22 @@ Expertise: Accounting, GST, Income Tax, Auditing, Law, TallyPrime, Excel, Coding
         e.preventDefault();
         dragDepth = 0;
         document.body.classList.remove("drag-over");
-        const droppedFile = e.dataTransfer?.files?.[0];
-        if (droppedFile) processUploadedFile(droppedFile);
+        const droppedFiles = Array.from(e.dataTransfer?.files || []);
+        if (droppedFiles.length > 0) processUploadedFiles(droppedFiles);
       });
 
       userInput.addEventListener("paste", (e) => {
         const items = e.clipboardData?.items || [];
+        const pastedFiles = [];
         for (const item of items) {
           if (item.kind === "file") {
             const pastedFile = item.getAsFile();
-            if (pastedFile) {
-              e.preventDefault();
-              processUploadedFile(pastedFile);
-              break;
-            }
+            if (pastedFile) pastedFiles.push(pastedFile);
           }
+        }
+        if (pastedFiles.length > 0) {
+          e.preventDefault();
+          processUploadedFiles(pastedFiles);
         }
       });
     }
